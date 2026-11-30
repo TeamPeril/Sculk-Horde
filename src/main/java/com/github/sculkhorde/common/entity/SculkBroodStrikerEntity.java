@@ -31,12 +31,8 @@ import net.minecraft.world.entity.ai.navigation.WallClimberNavigation;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-<<<<<<< HEAD
-import net.minecraft.world.level.pathfinder.BlockPathTypes;
-import net.minecraft.world.phys.AABB;
-=======
 import net.minecraft.world.level.pathfinder.PathType;
->>>>>>> origin/1.21.1
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.animatable.GeoEntity;
@@ -187,13 +183,7 @@ public class SculkBroodStrikerEntity extends Monster implements GeoEntity, IScul
                         //new LeapAtTargetGoal(this, 0.5F),
                         //new AttackGoal(),
                         new AttackSequenceGoal(this, TickUnits.convertSecondsToTicks(1),
-<<<<<<< HEAD
                                 new ChaseAndAttackGoal(this)
-=======
-                                new GetInRangeAttackStep(this),
-                                new GetInRangeAttackStep(this),
-                                new LeapTowardsAttackStep(this)
->>>>>>> origin/1.21.1
                         ),
                         new ImprovedRandomStrollGoal(this, 1.0D).setToAvoidWater(true),
                         new OpenDoorGoal(this, true)
