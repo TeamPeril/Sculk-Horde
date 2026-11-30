@@ -124,7 +124,7 @@ public class SpikeBlock extends SculkFloraBlock {
             if (d0 >= (double)0.003F || d1 >= (double)0.003F)
             {
                 entity.hurt(entity.damageSources().generic(), 1.0F);
-                EntityAlgorithms.applyEffectToTarget(((LivingEntity) entity), ModMobEffects.SCULK_INFECTION.get(), INFECT_DURATION, INFECT_LEVEL);
+                EntityAlgorithms.applyEffectToTarget(((LivingEntity) entity), ModMobEffects.SCULK_INFECTION, INFECT_DURATION, INFECT_LEVEL);
             }
         }
 

@@ -152,15 +152,15 @@ public class SculkCreeperEntity extends Creeper implements ISculkSmartEntity, Ge
 
             if(DifficultyUtil.isCurrentDifficultyEasy())
             {
-                EntityAlgorithms.applyEffectToTarget(victim, ModMobEffects.SCULK_INFECTION.value(), TickUnits.convertSecondsToTicks(60), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
+                EntityAlgorithms.applyEffectToTarget(victim, ModMobEffects.SCULK_INFECTION, TickUnits.convertSecondsToTicks(60), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
             }
             else if(DifficultyUtil.isCurrentDifficultyNormal())
             {
-                EntityAlgorithms.applyEffectToTarget(victim, ModMobEffects.DISEASED_CYSTS.value(), TickUnits.convertSecondsToTicks(20), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
+                EntityAlgorithms.applyEffectToTarget(victim, ModMobEffects.DISEASED_CYSTS, TickUnits.convertSecondsToTicks(20), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
             }
             else if(DifficultyUtil.isCurrentDifficultyHard())
             {
-                EntityAlgorithms.applyEffectToTarget(victim, ModMobEffects.DISEASED_CYSTS.value(), TickUnits.convertSecondsToTicks(40), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
+                EntityAlgorithms.applyEffectToTarget(victim, ModMobEffects.DISEASED_CYSTS, TickUnits.convertSecondsToTicks(40), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
             }
 
         });

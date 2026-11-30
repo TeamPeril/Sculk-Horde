@@ -77,12 +77,12 @@ public class DiseasedCystsEffect extends MobEffect {
                 //victim.hurtMarked = true;
 
                 EntityAlgorithms.reducePurityEffectDuration(victim, TickUnits.convertSecondsToTicks(15));
-                EntityAlgorithms.applyEffectToTarget(victim, ModMobEffects.DISEASED_CYSTS.get(), TickUnits.convertSecondsToTicks(60), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
+                EntityAlgorithms.applyEffectToTarget(victim, ModMobEffects.DISEASED_CYSTS, TickUnits.convertSecondsToTicks(60), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
 
 
                 if(victim.getHealth() <= victim.getMaxHealth() * 0.5)
                 {
-                    EntityAlgorithms.applyEffectToTarget(victim, ModMobEffects.SCULK_INFECTION.get(), TickUnits.convertSecondsToTicks(10), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
+                    EntityAlgorithms.applyEffectToTarget(victim, ModMobEffects.SCULK_INFECTION, TickUnits.convertSecondsToTicks(10), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
                     continue;
                 }
                 float damage = (victim.getMaxHealth() * 0.1F);

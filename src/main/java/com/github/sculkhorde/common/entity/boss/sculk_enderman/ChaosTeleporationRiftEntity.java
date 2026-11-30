@@ -125,7 +125,7 @@ public class ChaosTeleporationRiftEntity extends SpecialEffectEntity implements 
                     entity.playSound(soundevent, 1.0F, 1.0F);
                     entity.hurt(this.damageSources().magic(), 2.0F);
                     // Give entity darkness potion effect
-                    EntityAlgorithms.applyEffectToTarget(entity, MobEffects.DARKNESS.value(), TickUnits.convertSecondsToTicks(5), 0);
+                    EntityAlgorithms.applyEffectToTarget(entity, MobEffects.DARKNESS, TickUnits.convertSecondsToTicks(5), 0);
                     break;
                 }
             }

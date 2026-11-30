@@ -196,9 +196,9 @@ public class InfestationPurifierEntity extends PathfinderMob implements GeoEntit
                 // Set entity on fire
                 entity.setRemainingFireTicks((int)(20 * (60)));
                 // Give entity potion effects
-                EntityAlgorithms.applyEffectToTarget(entity, MobEffects.MOVEMENT_SLOWDOWN.value(), 60, 3);
-                EntityAlgorithms.applyEffectToTarget(entity, MobEffects.WEAKNESS.value(), 60, 3);
-                EntityAlgorithms.applyEffectToTarget(entity, MobEffects.POISON.value(), 60, 3);
+                EntityAlgorithms.applyEffectToTarget(entity, MobEffects.MOVEMENT_SLOWDOWN, 60, 3);
+                EntityAlgorithms.applyEffectToTarget(entity, MobEffects.WEAKNESS, 60, 3);
+                EntityAlgorithms.applyEffectToTarget(entity, MobEffects.POISON, 60, 3);
             }
         }
 

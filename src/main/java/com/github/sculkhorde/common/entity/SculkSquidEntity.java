@@ -186,7 +186,7 @@ public class SculkSquidEntity extends WaterAnimal implements GeoEntity, ISculkSm
 
             if(getTarget() != null)
             {
-                EntityAlgorithms.applyEffectToTarget(getTarget(), MobEffects.GLOWING.value(), TickUnits.convertSecondsToTicks(10), 0);
+                EntityAlgorithms.applyEffectToTarget(getTarget(), MobEffects.GLOWING, TickUnits.convertSecondsToTicks(10), 0);
             }
 
             return InteractionResult.PASS;
@@ -402,7 +402,7 @@ public class SculkSquidEntity extends WaterAnimal implements GeoEntity, ISculkSm
 
         @Override
         public void start() {
-            EntityAlgorithms.applyEffectToTarget(mob, MobEffects.MOVEMENT_SPEED.value(), TickUnits.convertSecondsToTicks(CHARGE_DURATION), 4);
+            EntityAlgorithms.applyEffectToTarget(mob, MobEffects.MOVEMENT_SPEED, TickUnits.convertSecondsToTicks(CHARGE_DURATION), 4);
             lastTimeOfAttack = level().getGameTime();
             attackStartTime = level().getGameTime();
             triggerAnim("boost_controller", "boost");
@@ -448,7 +448,7 @@ public class SculkSquidEntity extends WaterAnimal implements GeoEntity, ISculkSm
 
             if(this.mob instanceof SculkSquidEntity squid && DifficultyUtil.isCurrentDifficultyHard())
             {
-                EntityAlgorithms.applyEffectToTarget(target, MobEffects.BLINDNESS.value(), TickUnits.convertSecondsToTicks(3), 0);
+                EntityAlgorithms.applyEffectToTarget(target, MobEffects.BLINDNESS, TickUnits.convertSecondsToTicks(3), 0);
                 squid.spawnInk();
             }
         }
@@ -502,7 +502,7 @@ public class SculkSquidEntity extends WaterAnimal implements GeoEntity, ISculkSm
 
             if(targetMob.getHealth() < ATTACK_DAMAGE)
             {
-                EntityAlgorithms.applyEffectToTarget(targetMob, ModMobEffects.SCULK_INFECTION.value(), TickUnits.convertSecondsToTicks(30), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
+                EntityAlgorithms.applyEffectToTarget(targetMob, ModMobEffects.SCULK_INFECTION, TickUnits.convertSecondsToTicks(30), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
                 spawnInk();
             }
             else

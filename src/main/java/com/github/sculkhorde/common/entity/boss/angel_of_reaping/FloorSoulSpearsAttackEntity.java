@@ -67,7 +67,7 @@ public class FloorSoulSpearsAttackEntity extends SpecialEffectEntity implements 
 
             targetEntity.hurt(this.damageSources().indirectMagic(this, livingentity), finalDamage);
             // Give weakness and levitation
-            EntityAlgorithms.applyEffectToTarget(targetEntity, MobEffects.WEAKNESS.value(), TickUnits.convertMinutesToTicks(1), 0);
+            EntityAlgorithms.applyEffectToTarget(targetEntity, MobEffects.WEAKNESS, TickUnits.convertMinutesToTicks(1), 0);
         }
     }
 

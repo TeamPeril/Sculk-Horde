@@ -244,7 +244,7 @@ public class DiseasedKelpBlock extends Block implements LiquidBlockContainer {
 
             livingEntity.makeStuckInBlock(blockState, new Vec3(0.8F, 0.75D, (double)0.8F));
             livingEntity.hurt(livingEntity.damageSources().generic(), 1.0F);
-            EntityAlgorithms.applyEffectToTarget((livingEntity), ModMobEffects.SCULK_INFECTION.get(), TickUnits.convertSecondsToTicks(30), 0);
+            EntityAlgorithms.applyEffectToTarget((livingEntity), ModMobEffects.SCULK_INFECTION, TickUnits.convertSecondsToTicks(30), 0);
 
         }
         else if(entity instanceof ItemEntity item)

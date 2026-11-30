@@ -57,8 +57,8 @@ public class SculkVesselEffect extends MobEffect {
         boolean inRangeOfNode = BlockAlgorithms.getBlockDistance(entity.blockPosition(), nearestNode.get().getPosition()) <= 200;
         if(isInSameDimension && inRangeOfNode)
         {
-            EntityAlgorithms.applyEffectToTarget(entity, MobEffects.MOVEMENT_SPEED.value(), TickUnits.convertMinutesToTicks(2), 0);
-            EntityAlgorithms.applyEffectToTarget(entity, MobEffects.DAMAGE_BOOST.value(), TickUnits.convertMinutesToTicks(2), 0);
+            EntityAlgorithms.applyEffectToTarget(entity, MobEffects.MOVEMENT_SPEED, TickUnits.convertMinutesToTicks(2), 0);
+            EntityAlgorithms.applyEffectToTarget(entity, MobEffects.DAMAGE_BOOST, TickUnits.convertMinutesToTicks(2), 0);
         }
         return true;
 

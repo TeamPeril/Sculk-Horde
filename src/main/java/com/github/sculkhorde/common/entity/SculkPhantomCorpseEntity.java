@@ -269,7 +269,7 @@ public class SculkPhantomCorpseEntity extends Monster implements GeoEntity, IScu
                 if(DifficultyUtil.isCurrentDifficultyGreaterThanEasy())
                 {
                     EntityAlgorithms.reducePurityEffectDuration(victim, TickUnits.convertMinutesToTicks(1));
-                    EntityAlgorithms.applyEffectToTarget(victim, ModMobEffects.SCULK_LURE.value(), TickUnits.convertMinutesToTicks(10), 0);
+                    EntityAlgorithms.applyEffectToTarget(victim, ModMobEffects.SCULK_LURE, TickUnits.convertMinutesToTicks(10), 0);
                 }
 
                 if(DifficultyUtil.isCurrentDifficultyEasy())
@@ -282,7 +282,7 @@ public class SculkPhantomCorpseEntity extends Monster implements GeoEntity, IScu
                 }
                 else if(DifficultyUtil.isCurrentDifficultyHard())
                 {
-                    EntityAlgorithms.applyEffectToTarget(victim, ModMobEffects.DISEASED_CYSTS.value(), TickUnits.convertSecondsToTicks(30), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
+                    EntityAlgorithms.applyEffectToTarget(victim, ModMobEffects.DISEASED_CYSTS, TickUnits.convertSecondsToTicks(30), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
                 }
             }
         }

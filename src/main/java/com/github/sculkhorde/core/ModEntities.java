@@ -38,10 +38,8 @@ public class ModEntities {
     }
 
     public static <T extends Mob> DeferredHolder<EntityType<?>, EntityType<T>> registerMob(String name, EntityType.EntityFactory<T> entity, float width, float height, int primaryEggColor, int secondaryEggColor) {
-        DeferredHolder<EntityType<?>, EntityType<T>> entityType = ENTITY_TYPES.register(name,
+        return ENTITY_TYPES.register(name,
                 () -> EntityType.Builder.of(entity, SCULK_HORDE_CATEGORY).sized(width, height).build(name));
-
-        return entityType;
     }
 
     public static final DeferredHolder<EntityType<?>, EntityType<SculkZombieEntity>> SCULK_ZOMBIE = registerMob("sculk_zombie", SculkZombieEntity::new, 0.6f, 1.95f, 0x000000, 0x000000);

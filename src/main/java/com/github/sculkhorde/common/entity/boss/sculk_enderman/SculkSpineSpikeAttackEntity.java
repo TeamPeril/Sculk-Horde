@@ -61,8 +61,8 @@ public class SculkSpineSpikeAttackEntity extends SpecialEffectEntity implements 
 
             targetEntity.hurt(this.damageSources().indirectMagic(this, livingentity), 6.0F);
             // Give weakness and levitation
-            EntityAlgorithms.applyEffectToTarget(targetEntity, MobEffects.WEAKNESS.value(), TickUnits.convertMinutesToTicks(1), 0);
-            EntityAlgorithms.applyEffectToTarget(targetEntity, MobEffects.LEVITATION.value(), TickUnits.convertSecondsToTicks(20), 0);
+            EntityAlgorithms.applyEffectToTarget(targetEntity, MobEffects.WEAKNESS, TickUnits.convertMinutesToTicks(1), 0);
+            EntityAlgorithms.applyEffectToTarget(targetEntity, MobEffects.LEVITATION, TickUnits.convertSecondsToTicks(20), 0);
         }
     }
 

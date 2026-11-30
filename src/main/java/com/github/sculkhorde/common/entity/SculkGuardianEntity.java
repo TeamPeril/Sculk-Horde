@@ -188,7 +188,7 @@ public class SculkGuardianEntity extends WaterAnimal implements GeoEntity, IScul
 
             if(getTarget() != null)
             {
-                EntityAlgorithms.applyEffectToTarget(getTarget(), MobEffects.GLOWING.value(), TickUnits.convertSecondsToTicks(10), 0);
+                EntityAlgorithms.applyEffectToTarget(getTarget(), MobEffects.GLOWING, TickUnits.convertSecondsToTicks(10), 0);
             }
 
             return InteractionResult.PASS;
