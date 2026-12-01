@@ -84,7 +84,7 @@ public class DevWand extends Item {
 
 		//InfestationUtil.infestArea((ServerLevel) level, hitPosBlock, hitPosBlock);
 
-		NodeUtil.tryMoveOldestNodeTo((ServerLevel) level, hitPosBlock, true);
+		//NodeUtil.tryMoveOldestNodeTo((ServerLevel) level, hitPosBlock, true);
 		SculkPopulationSystem.trySpawnScoutingPhantom(level, hitPosBlock, true);
 
 		return InteractionResultHolder.pass(itemstack);

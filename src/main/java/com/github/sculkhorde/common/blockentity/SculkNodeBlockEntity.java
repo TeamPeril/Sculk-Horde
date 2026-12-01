@@ -131,39 +131,37 @@ public class SculkNodeBlockEntity extends BlockEntity
 
     public void createOrUpdateNodeEntryIfAbsent()
     {
-        Optional<ModSavedData.NodeEntry> nodeEntryAtPos = NodeUtil.getNodeEntry((ServerLevel) getLevel(), getBlockPos());
+        if (!(getLevel() instanceof ServerLevel serverLevel)) return;
 
-        // IF this block does not already have an assigned entry
-        if(nodeEntryUUID == null)
+        Optional<ModSavedData.NodeEntry> nodeEntryAtPos = NodeUtil.getNodeEntry(serverLevel, getBlockPos());
+
+        if (nodeEntryUUID == null)
         {
-            // If no entry exists for the current position, create one
-            if(nodeEntryAtPos.isEmpty())
+            if (nodeEntryAtPos.isEmpty())
             {
-                ModSavedData.getSaveData().addNodeToMemory((ServerLevel) getLevel(), getBlockPos());
-                nodeEntryUUID = NodeUtil.getNodeEntry(this).get().uuid;
+                ModSavedData.getSaveData().addNodeToMemory(serverLevel, getBlockPos());
+                NodeUtil.getNodeEntry(serverLevel, getBlockPos()).ifPresent(entry -> {
+                    this.nodeEntryUUID = entry.uuid;
+                    setChanged();
+                });
             }
-            // If a node already exists with this UUID, and the level / pos is not the same, update the entry.
-            else if(!nodeEntryAtPos.get().getPosition().equals(getBlockPos()) || !BlockAlgorithms.areTheseDimensionsEqual(nodeEntryAtPos.get().getDimension(), (ServerLevel) getLevel()))
+            else
             {
-                // Kill the old node if it exists
-                if(NodeUtil.getNodeBlockEntity(nodeEntryAtPos.get()).isPresent())
-                {
-                    nodeEntryAtPos.get().setIsBeingMoved(true);
-                    nodeEntryAtPos.get().getDimension().destroyBlock(nodeEntryAtPos.get().getPosition(), true);
-                    nodeEntryAtPos.get().setIsBeingMoved(false);
-                }
+                // Entry already exists at this position — link this BlockEntity to it
+                this.nodeEntryUUID = nodeEntryAtPos.get().uuid;
+                setChanged();
             }
         }
-        // If this block has an assigned entry
         else
         {
-            if(NodeUtil.getNodeEntry(nodeEntryUUID).isEmpty())
+            // BlockEntity has a UUID, ensure ModSavedData has a matching entry
+            if (NodeUtil.getNodeEntry(nodeEntryUUID).isEmpty() && nodeEntryAtPos.isEmpty())
             {
-                ModSavedData.getSaveData().addNodeToMemory((ServerLevel) getLevel(), getBlockPos());
-            }
-            else if(NodeUtil.getNodeEntry((ServerLevel) getLevel(), getBlockPos()).isEmpty())
-            {
-                ModSavedData.getSaveData().addNodeToMemory((ServerLevel) getLevel(), getBlockPos());
+                ModSavedData.getSaveData().addNodeToMemory(serverLevel, getBlockPos());
+                NodeUtil.getNodeEntry(serverLevel, getBlockPos()).ifPresent(entry -> {
+                    this.nodeEntryUUID = entry.uuid;
+                    setChanged();
+                });
             }
         }
     }
