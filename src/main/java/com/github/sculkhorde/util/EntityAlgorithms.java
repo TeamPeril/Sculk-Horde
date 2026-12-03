@@ -10,6 +10,7 @@ import com.github.sculkhorde.core.*;
 import com.github.sculkhorde.misc.ModColaborationHelper;
 import com.github.sculkhorde.util.hitboxes.HitboxUtil;
 import com.google.common.base.Predicates;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
@@ -729,6 +730,13 @@ public class EntityAlgorithms {
     {
         List<LivingEntity> list = serverLevel.getEntitiesOfClass(LivingEntity.class, boundingBox, isHostileEntity);
         return list;
+    }
+
+    public static List<LivingEntity> getAllLivingEntitiesAtBlockPos(ServerLevel level, BlockPos origin, int squareLength)
+    {
+        AABB boundingBox = HitboxUtil.createBoundingBoxCubeAtBlockPos(origin.getCenter(), squareLength);
+        List<LivingEntity> livingEntitiesInRange = level.getEntitiesOfClass(LivingEntity.class, boundingBox, Predicates.alwaysTrue());
+        return livingEntitiesInRange;
     }
 
     public static List<LivingEntity> getEntitiesExceptOwnerInBoundingBox(LivingEntity entity, ServerLevel serverLevel, AABB boundingBox)
