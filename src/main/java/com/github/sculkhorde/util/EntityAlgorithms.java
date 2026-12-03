@@ -777,13 +777,6 @@ public class EntityAlgorithms {
         return livingEntitiesInRange;
     }
 
-    public static List<LivingEntity> getAllLivingEntitiesAtBlockPos(ServerLevel level, BlockPos origin, int squareLength)
-    {
-        AABB boundingBox = HitboxUtil.createBoundingBoxCubeAtBlockPos(origin.getCenter(), squareLength);
-        List<LivingEntity> livingEntitiesInRange = level.getEntitiesOfClass(LivingEntity.class, boundingBox, Predicates.alwaysTrue());
-        return livingEntitiesInRange;
-    }
-
     public static HitResult getHitScan(Entity entity, Vec3 origin, float xRot, float yRot, float maxDistance) {
         // Calculate direction vectors
         float cosYaw = Mth.cos(-yRot * ((float) Math.PI / 180F) - (float) Math.PI);

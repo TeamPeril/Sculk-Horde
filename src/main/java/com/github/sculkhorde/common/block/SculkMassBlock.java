@@ -197,7 +197,7 @@ public class SculkMassBlock extends BaseEntityBlock implements SimpleWaterlogged
         }
         catch (Exception e)
         {
-            System.out.println(e);
+            // Block entity may not exist at position
         }
         return thisTile;
     }

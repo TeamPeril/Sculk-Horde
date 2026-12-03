@@ -334,8 +334,6 @@ public class EntityFactory {
      */
     public void createReinforcementRequestFromSummoner(Level world, BlockPos spawnPosition, boolean noCost, ReinforcementRequest context)
     {
-        boolean DEBUG_THIS = false;
-        if(DEBUG_THIS) System.out.println("Reinforcement Request Recieved.");
         //Only continue if Sculk Mass > 0, the entries list is not empty, and if we have a budget
 
         if(ModSavedData.getSaveData() == null) { return; }

@@ -105,7 +105,6 @@ public class TargetAttacker extends TargetGoal {
 
     protected void alertSculkLivingEntities()
     {
-        boolean DEBUG_THIS = false;
         double d0 = this.getFollowDistance();
         AABB axisalignedbb = AABB.unitCubeFromLowerCorner(this.mob.position()).inflate(d0, 10.0D, d0);
         List<Mob> list = this.mob.level().getEntitiesOfClass(Mob.class, axisalignedbb);
@@ -128,14 +127,6 @@ public class TargetAttacker extends TargetGoal {
                 boolean isAlertingSelf = this.mob == mobentity;
                 boolean hasTargetAlready = mobentity.getTarget() != null;
                 boolean isProtector = EntityAlgorithms.isSculkLivingEntity.test(mobentity);
-
-                if(DEBUG_THIS)
-                {
-                    System.out.println("Attempting to Call Protectors");
-                    System.out.println("[ isAlertingSelf? = " + isAlertingSelf
-                            + " hasTargetAlready? =" + hasTargetAlready
-                            + " isProtector? =" + isProtector + "]");
-                }
 
                 //If we arent trying to alert ourself & if protectors dont already have a target
                 if (!isAlertingSelf && !hasTargetAlready && isProtector)
