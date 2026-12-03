@@ -6,7 +6,7 @@ import com.github.sculkhorde.common.entity.components.TargetRetention;
 import com.github.sculkhorde.common.entity.goal.*;
 import com.github.sculkhorde.core.ModMobEffects;
 import com.github.sculkhorde.core.SculkHorde;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.TickUnits;
 import com.github.sculkhorde.util.hitboxes.HitboxUtil;
 import net.minecraft.core.BlockPos;
@@ -188,7 +188,7 @@ public class SculkPufferfishEntity extends WaterAnimal implements GeoEntity, ISc
 
             if(getTarget() != null)
             {
-                EntityAlgorithms.applyEffectToTarget(getTarget(), MobEffects.GLOWING, TickUnits.convertSecondsToTicks(10), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
+                EntityUtil.applyEffectToTarget(getTarget(), MobEffects.GLOWING, TickUnits.convertSecondsToTicks(10), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
             }
 
             return InteractionResult.PASS;
@@ -438,7 +438,7 @@ public class SculkPufferfishEntity extends WaterAnimal implements GeoEntity, ISc
 
             if(hasEnoughTimeElapsed)
             {
-                hurtSculkUnits = EntityAlgorithms.getHurtSculkHordeEntitiesInBoundingBox((ServerLevel) getMob().level(), HitboxUtil.createBoundingBoxCubeAtBlockPos(position(), 15));
+                hurtSculkUnits = EntityUtil.getHurtSculkHordeEntitiesInBoundingBox((ServerLevel) getMob().level(), HitboxUtil.createBoundingBoxCubeAtBlockPos(position(), 15));
                 if(!hurtSculkUnits.isEmpty()) { targetToHeal = hurtSculkUnits.get(0); }
             }
 
@@ -475,7 +475,7 @@ public class SculkPufferfishEntity extends WaterAnimal implements GeoEntity, ISc
                 addEffect(new MobEffectInstance(MobEffects.REGENERATION, TickUnits.convertSecondsToTicks(60)), getTarget());
                 getMob().hurt(damageSources().genericKill(), Integer.MAX_VALUE);
                 AABB hithox = HitboxUtil.createBoundingBoxCubeAtBlockPos(getEyePosition(), 8);
-                List<LivingEntity> mobsToHeal = EntityAlgorithms.getSculkHordeEntitiesInBoundingBox((ServerLevel) level(), hithox);
+                List<LivingEntity> mobsToHeal = EntityUtil.getSculkHordeEntitiesInBoundingBox((ServerLevel) level(), hithox);
                 for(LivingEntity e : mobsToHeal)
                 {
                     e.addEffect(new MobEffectInstance(MobEffects.REGENERATION, TickUnits.convertSecondsToTicks(60), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState()));

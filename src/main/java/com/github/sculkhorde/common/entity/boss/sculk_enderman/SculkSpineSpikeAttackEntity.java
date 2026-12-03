@@ -2,7 +2,7 @@ package com.github.sculkhorde.common.entity.boss.sculk_enderman;
 
 import com.github.sculkhorde.common.entity.boss.SpecialEffectEntity;
 import com.github.sculkhorde.core.ModEntities;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
@@ -54,15 +54,15 @@ public class SculkSpineSpikeAttackEntity extends SpecialEffectEntity implements 
                 return;
             }
 
-            if(EntityAlgorithms.isSculkLivingEntity.test(targetEntity))
+            if(EntityUtil.isSculkLivingEntity.test(targetEntity))
             {
                 return;
             }
 
             targetEntity.hurt(this.damageSources().indirectMagic(this, livingentity), 6.0F);
             // Give weakness and levitation
-            EntityAlgorithms.applyEffectToTarget(targetEntity, MobEffects.WEAKNESS, TickUnits.convertMinutesToTicks(1), 0);
-            EntityAlgorithms.applyEffectToTarget(targetEntity, MobEffects.LEVITATION, TickUnits.convertSecondsToTicks(20), 0);
+            EntityUtil.applyEffectToTarget(targetEntity, MobEffects.WEAKNESS, TickUnits.convertMinutesToTicks(1), 0);
+            EntityUtil.applyEffectToTarget(targetEntity, MobEffects.LEVITATION, TickUnits.convertSecondsToTicks(20), 0);
         }
     }
 

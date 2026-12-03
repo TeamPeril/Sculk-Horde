@@ -1,13 +1,9 @@
 package com.github.sculkhorde.common.item;
 
-import com.github.sculkhorde.common.advancement.GravemindEvolveImmatureTrigger;
-import com.github.sculkhorde.core.ModConfig;
 import com.github.sculkhorde.core.SculkHorde;
-import com.github.sculkhorde.util.AdvancementUtil;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
@@ -21,7 +17,6 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.List;
 
@@ -68,7 +63,7 @@ public class WardenBeefItem extends Item {
         if(!level.isClientSide())
         {
             SculkHorde.setDebugMode(!SculkHorde.isDebugMode());
-            EntityAlgorithms.announceToAllPlayers((ServerLevel) level, Component.literal("Debug Mode is now: " + SculkHorde.isDebugMode()));
+            EntityUtil.announceToAllPlayers((ServerLevel) level, Component.literal("Debug Mode is now: " + SculkHorde.isDebugMode()));
         }
         return entity.eat(level, itemStack);
     }

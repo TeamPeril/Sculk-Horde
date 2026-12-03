@@ -3,7 +3,7 @@ package com.github.sculkhorde.common.entity.boss.angel_of_reaping;
 import com.github.sculkhorde.common.entity.boss.SpecialEffectEntity;
 import com.github.sculkhorde.core.ModEntities;
 import com.github.sculkhorde.core.ModSounds;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.ParticleUtil;
 import com.github.sculkhorde.util.TickUnits;
 import com.github.sculkhorde.util.hitboxes.BeamHitbox;
@@ -125,19 +125,19 @@ public class ZoltraakAttackEntity extends SpecialEffectEntity implements GeoEnti
         zoltraak.setPos(spawnPos);
         zoltraak.setOwner(owner);
         zoltraak.setTarget(target);
-        EntityAlgorithms.lookAt(zoltraak, target);
+        EntityUtil.lookAt(zoltraak, target);
         target.level().addFreshEntity(zoltraak);
         return zoltraak;
     }
 
     public static ZoltraakAttackEntity castZoltraakFromPlayer(Player owner)
     {
-        Vec3 playerLookPos = EntityAlgorithms.playerTargetBlockPos(owner, false).getCenter();
+        Vec3 playerLookPos = EntityUtil.playerTargetBlockPos(owner, false).getCenter();
 
         ZoltraakAttackEntity zoltraak = new ZoltraakAttackEntity(owner.level());
         zoltraak.setPos(owner.getEyePosition());
         zoltraak.setOwner(owner);
-        EntityAlgorithms.lookAt(zoltraak, playerLookPos);
+        EntityUtil.lookAt(zoltraak, playerLookPos);
         owner.level().addFreshEntity(zoltraak);
         return zoltraak;
     }
@@ -153,7 +153,7 @@ public class ZoltraakAttackEntity extends SpecialEffectEntity implements GeoEnti
         }
         if(target.isPresent() && !completedAttack)
         {
-            EntityAlgorithms.lookAt(this, target.get());
+            EntityUtil.lookAt(this, target.get());
         }
 
         attackDelayRemaining--;
@@ -218,7 +218,7 @@ public class ZoltraakAttackEntity extends SpecialEffectEntity implements GeoEnti
     public void performTargetedZoltraakAttack(Entity target)
     {
         // Perform ray trace
-        HitResult hitResult = EntityAlgorithms.getHitScanAtTarget(this, this.position(), target, 128);
+        HitResult hitResult = EntityUtil.getHitScanAtTarget(this, this.position(), target, 128);
 
         performZoltraakAttack(hitResult, this.position(), DAMAGE);
     }
@@ -235,7 +235,7 @@ public class ZoltraakAttackEntity extends SpecialEffectEntity implements GeoEnti
 
         float radius = 0.3F;
         float thickness = 10F;
-        float finalDamage = damage + (EntityAlgorithms.getStrengthOfLivingEntity(getOwner()) * 2);
+        float finalDamage = damage + (EntityUtil.getStrengthOfLivingEntity(getOwner()) * 2);
 
         // Make Sound
         level().playSound(this,this.blockPosition(), ModSounds.ZOLTRAAK_ATTACK.get(), SoundSource.HOSTILE, 1.0F, 1.0F);
@@ -312,7 +312,7 @@ public class ZoltraakAttackEntity extends SpecialEffectEntity implements GeoEnti
 
         if(sourceEntity == null)
         {
-            entitiesHit = hitbox.getLivingEntitiesInHitbox(level, sourceEntity, EntityAlgorithms.isNotSculkHordeLivingEntity);
+            entitiesHit = hitbox.getLivingEntitiesInHitbox(level, sourceEntity, EntityUtil.isNotSculkHordeLivingEntity);
         }
         else if(sourceEntity instanceof Player)
         {
@@ -320,7 +320,7 @@ public class ZoltraakAttackEntity extends SpecialEffectEntity implements GeoEnti
         }
         else
         {
-            entitiesHit = hitbox.getLivingEntitiesInHitbox(level, sourceEntity, EntityAlgorithms.isNotSculkHordeLivingEntity);
+            entitiesHit = hitbox.getLivingEntitiesInHitbox(level, sourceEntity, EntityUtil.isNotSculkHordeLivingEntity);
         }
 
         entitiesHit.sort(Comparator.comparingDouble(sourceEntity::distanceTo));
@@ -339,7 +339,7 @@ public class ZoltraakAttackEntity extends SpecialEffectEntity implements GeoEnti
         }
         else
         {
-            entitiesHit = hitbox.getLivingEntitiesInHitbox(sourceEntity.level(), sourceEntity, EntityAlgorithms.isNotSculkHordeLivingEntity);
+            entitiesHit = hitbox.getLivingEntitiesInHitbox(sourceEntity.level(), sourceEntity, EntityUtil.isNotSculkHordeLivingEntity);
         }
 
         for (LivingEntity entity : entitiesHit) {

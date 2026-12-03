@@ -102,7 +102,7 @@ public class ForgeEventSubscriber {
             return;
         }
 
-        if(EntityAlgorithms.isSculkLivingEntity.test(event.getEntity()))
+        if(EntityUtil.isSculkLivingEntity.test(event.getEntity()))
         {
             ModSavedData.getSaveData().reportDeath((ServerLevel) event.getEntity().level(), event.getEntity().blockPosition());
             ModSavedData.getSaveData().addHostileToMemory(event.getEntity().getLastHurtByMob());
@@ -128,7 +128,7 @@ public class ForgeEventSubscriber {
         Entity killerEntity = event.getSource().getEntity();
         if(killerEntity instanceof LivingEntity killerLivingEntity)
         {
-            if(EntityAlgorithms.isSculkLivingEntity.test(killerLivingEntity))
+            if(EntityUtil.isSculkLivingEntity.test(killerLivingEntity))
             {
                 FleshyCompostBlock.placeBlock(event.getEntity());
             }
@@ -137,7 +137,7 @@ public class ForgeEventSubscriber {
         // If a player kills an entity (That is not sculk)
         if(killerEntity instanceof ServerPlayer player)
         {
-            if(EntityAlgorithms.isSculkLivingEntity.test(event.getEntity()))
+            if(EntityUtil.isSculkLivingEntity.test(event.getEntity()))
             {
                 return;
             }
@@ -178,7 +178,7 @@ public class ForgeEventSubscriber {
         Entity damageSourceEntity = event.getSource().getEntity();
         LivingEntity targetEntity = event.getEntity();
 
-        if(EntityAlgorithms.isSculkLivingEntity.test(targetEntity) && damageSourceEntity instanceof LivingEntity livingEntity)
+        if(EntityUtil.isSculkLivingEntity.test(targetEntity) && damageSourceEntity instanceof LivingEntity livingEntity)
         {
             ModSavedData.getSaveData().addHostileToMemory(livingEntity);
         }
@@ -188,7 +188,7 @@ public class ForgeEventSubscriber {
         if (damageSourceEntity instanceof LivingEntity attackingEntity && event.getSource().getDirectEntity() == attackingEntity)
         {
             itemStack = attackingEntity.getMainHandItem();
-            if (itemStack.is(ModItems.SCULK_SWEEPER_SWORD.get()) && EntityAlgorithms.isSculkLivingEntity.test(targetEntity))
+            if (itemStack.is(ModItems.SCULK_SWEEPER_SWORD.get()) && EntityUtil.isSculkLivingEntity.test(targetEntity))
             {
                 int repairAmount = Math.round(event.getNewDamage());
                 if (repairAmount > 0)
@@ -219,7 +219,7 @@ public class ForgeEventSubscriber {
 
     public static void checkAndApplyIllamentsToPlayer(Player player)
     {
-        if(player == null || EntityAlgorithms.isInvalidTargetForSculkHorde(player) || player.isDeadOrDying())
+        if(player == null || EntityUtil.isInvalidTargetForSculkHorde(player) || player.isDeadOrDying())
         {
             return;
         }
@@ -301,7 +301,7 @@ public class ForgeEventSubscriber {
 
         if(event.getEntity() instanceof Mob mob)
         {
-            if(!EntityAlgorithms.isInvalidTargetForSculkHorde(mob) && mob.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE))
+            if(!EntityUtil.isInvalidTargetForSculkHorde(mob) && mob.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE))
             {
                 mob.targetSelector.addGoal(0, new NearestAttackableTargetGoal<>(mob, LivingEntity.class, true, shouldEntitiesAttackTheSculkHorde));
             }
@@ -309,7 +309,7 @@ public class ForgeEventSubscriber {
 
         if(event.getEntity() instanceof Animal animal)
         {
-            if(!EntityAlgorithms.isSculkLivingEntity.test(animal) && !EntityAlgorithms.isLivingEntityAllyToSculkHorde(animal))
+            if(!EntityUtil.isSculkLivingEntity.test(animal) && !EntityUtil.isLivingEntityAllyToSculkHorde(animal))
             {
                 animal.targetSelector.addGoal(0, new AvoidEntityGoal<LivingEntity>(animal, LivingEntity.class, 6.0F, 1.0F, 1.2F, shouldEntitiesAvoidTheSculkHorde));
             }
@@ -317,7 +317,7 @@ public class ForgeEventSubscriber {
 
         if(event.getEntity() instanceof Villager villager)
         {
-            if(!EntityAlgorithms.isSculkLivingEntity.test(villager) && !EntityAlgorithms.isLivingEntityAllyToSculkHorde(villager))
+            if(!EntityUtil.isSculkLivingEntity.test(villager) && !EntityUtil.isLivingEntityAllyToSculkHorde(villager))
             {
                 villager.targetSelector.addGoal(0, new AvoidEntityGoal<LivingEntity>(villager, LivingEntity.class, 6.0F, 1.0F, 1.2F, shouldEntitiesAvoidTheSculkHorde));
             }
@@ -327,11 +327,11 @@ public class ForgeEventSubscriber {
 
     public static Predicate<LivingEntity> shouldEntitiesAttackTheSculkHorde = (e) ->
     {
-        return ModConfig.SERVER.should_all_other_mobs_attack_the_sculk_horde.get() && EntityAlgorithms.isSculkLivingEntity.test(e);
+        return ModConfig.SERVER.should_all_other_mobs_attack_the_sculk_horde.get() && EntityUtil.isSculkLivingEntity.test(e);
     };
 
     public static Predicate<LivingEntity> shouldEntitiesAvoidTheSculkHorde = (e) ->
     {
-        return ModConfig.SERVER.should_animals_and_villagers_avoid_the_sculk_horde.get() && EntityAlgorithms.isSculkLivingEntity.test(e);
+        return ModConfig.SERVER.should_animals_and_villagers_avoid_the_sculk_horde.get() && EntityUtil.isSculkLivingEntity.test(e);
     };
 }

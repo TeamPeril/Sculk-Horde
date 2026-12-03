@@ -3,8 +3,8 @@ package com.github.sculkhorde.common.entity.boss.angel_of_reaping.goals;
 import com.github.sculkhorde.common.entity.boss.angel_of_reaping.FloorSoulSpearsAttackEntity;
 import com.github.sculkhorde.common.entity.boss.angel_of_reaping.AngelOfReapingEntity;
 import com.github.sculkhorde.systems.debugger_system.DebuggerSystem;
-import com.github.sculkhorde.util.BlockAlgorithms;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -39,9 +39,9 @@ public class FloorSoulSpearsFollowingAttackGoal extends ReaperCastSpellGoal
     public void start()
     {
         super.start();
-        enemies = EntityAlgorithms.getHostileEntitiesInBoundingBox((ServerLevel) mob.level(), mob.getBoundingBox().inflate(20));
+        enemies = EntityUtil.getHostileEntitiesInBoundingBox((ServerLevel) mob.level(), mob.getBoundingBox().inflate(20));
 
-        int distanceFromGround = (int) EntityAlgorithms.getHeightOffGround(mob);
+        int distanceFromGround = (int) EntityUtil.getHeightOffGround(mob);
 
         for(LivingEntity e : enemies)
         {
@@ -128,7 +128,7 @@ public class FloorSoulSpearsFollowingAttackGoal extends ReaperCastSpellGoal
         protected boolean isObstructed(ServerLevel level, BlockPos blockPos)
         {
             boolean isBlockAir = level.getBlockState(blockPos).is(Blocks.AIR);
-            boolean isBlockNotExposedToAir = !BlockAlgorithms.isExposedToAir(level, blockPos);
+            boolean isBlockNotExposedToAir = !BlockUtil.isExposedToAir(level, blockPos);
 
             return isBlockAir || isBlockNotExposedToAir;
         }
@@ -174,7 +174,7 @@ public class FloorSoulSpearsFollowingAttackGoal extends ReaperCastSpellGoal
                 return;
             }
 
-            for (BlockPos neighbor : BlockAlgorithms.getNeighborsCube(current, false)) {
+            for (BlockPos neighbor : BlockUtil.getNeighborsCube(current, false)) {
 
                 if (isObstructed(level, neighbor)) {
                     continue;

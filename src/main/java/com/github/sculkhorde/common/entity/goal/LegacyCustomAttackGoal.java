@@ -1,6 +1,6 @@
 package com.github.sculkhorde.common.entity.goal;
 
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -110,7 +110,7 @@ public class LegacyCustomAttackGoal extends Goal {
             return true;
         }
 
-        return EntityAlgorithms.getDistanceBetweenEntities(mob, mob.getTarget()) > maxDistanceForAttack;
+        return EntityUtil.getDistanceBetweenEntities(mob, mob.getTarget()) > maxDistanceForAttack;
     }
 
     protected boolean cantSeeTarget()

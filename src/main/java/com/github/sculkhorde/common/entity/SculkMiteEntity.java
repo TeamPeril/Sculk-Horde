@@ -9,7 +9,7 @@ import com.github.sculkhorde.core.ModEntities;
 import com.github.sculkhorde.core.ModMobEffects;
 import com.github.sculkhorde.core.ModSounds;
 import com.github.sculkhorde.util.DifficultyUtil;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -314,7 +314,7 @@ public class SculkMiteEntity extends Monster implements GeoEntity, ISculkSmartEn
                 return false;
             }
 
-            double $$distanceFromTarget = EntityAlgorithms.getDistanceBetweenEntities(mob, mob.getTarget());
+            double $$distanceFromTarget = EntityUtil.getDistanceBetweenEntities(mob, mob.getTarget());
             if ($$distanceFromTarget > 7)
             {
                 return false;

@@ -2,7 +2,7 @@ package com.github.sculkhorde.common.effect;
 
 import com.github.sculkhorde.core.ModMobEffects;
 import com.github.sculkhorde.util.ColorUtil;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.ParticleUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -91,11 +91,11 @@ public class CorrodingEffect extends MobEffect {
 
         if(attacker.isPresent())
         {
-            EntityAlgorithms.doCorrodedDamageToEntity(attacker.get(), victimEntity, 2 + (amp * 2));
+            EntityUtil.doCorrodedDamageToEntity(attacker.get(), victimEntity, 2 + (amp * 2));
         }
         else
         {
-            EntityAlgorithms.doCorrodedDamageToEntity(victimEntity, victimEntity, 2 + (amp * 2));
+            EntityUtil.doCorrodedDamageToEntity(victimEntity, victimEntity, 2 + (amp * 2));
         }
         return true;
     }

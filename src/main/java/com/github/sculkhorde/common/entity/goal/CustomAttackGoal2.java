@@ -1,11 +1,10 @@
 package com.github.sculkhorde.common.entity.goal;
 
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
 
-import java.util.EnumSet;
 import java.util.UUID;
 
 public class CustomAttackGoal2 extends Goal {
@@ -59,7 +58,7 @@ public class CustomAttackGoal2 extends Goal {
             return false;
         }
 
-        if(EntityAlgorithms.isEntityUntargetable(mob.getTarget()) && attackState != POST_ATTACK_STATE)
+        if(EntityUtil.isEntityUntargetable(mob.getTarget()) && attackState != POST_ATTACK_STATE)
         {
             return false;
         }
@@ -72,7 +71,7 @@ public class CustomAttackGoal2 extends Goal {
         {
             return false;
         }
-        else if(EntityAlgorithms.isEntityUntargetable(mob.getTarget()))
+        else if(EntityUtil.isEntityUntargetable(mob.getTarget()))
         {
             return false;
         }
@@ -221,7 +220,7 @@ public class CustomAttackGoal2 extends Goal {
             return true;
         }
 
-        return EntityAlgorithms.getDistanceBetweenEntities(mob, mob.getTarget()) > maxDistanceForAttack;
+        return EntityUtil.getDistanceBetweenEntities(mob, mob.getTarget()) > maxDistanceForAttack;
     }
 
     protected boolean cantSeeTarget()
@@ -235,7 +234,7 @@ public class CustomAttackGoal2 extends Goal {
 
     protected boolean isTargetNotReadyToBeAttacked()
     {
-        if(EntityAlgorithms.isEntityUntargetable(mob.getTarget()))
+        if(EntityUtil.isEntityUntargetable(mob.getTarget()))
         {
             return true;
         }

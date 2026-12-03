@@ -1,6 +1,6 @@
 package com.github.sculkhorde.common.entity.goal;
 
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -38,7 +38,7 @@ public class CustomMeleeAttackGoal2 extends CustomAttackGoal2 {
 
         mob.getLookControl().setLookAt(target, 30.0F, 30.0F);
 
-        double distanceFromTarget = EntityAlgorithms.getDistanceBetweenEntities(mob, target);
+        double distanceFromTarget = EntityUtil.getDistanceBetweenEntities(mob, target);
 
         ticksUntilNextPathRecalculation -= 1;
 

@@ -1,8 +1,7 @@
 package com.github.sculkhorde.systems.path_builder_system;
 
-import com.github.sculkhorde.core.SculkHorde;
 import com.github.sculkhorde.systems.debugger_system.DebuggerSystem;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -13,7 +12,7 @@ import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import java.util.*;
 import java.util.function.Predicate;
 
-import static com.github.sculkhorde.util.BlockAlgorithms.isCubeReplaceable;
+import static com.github.sculkhorde.util.BlockUtil.isCubeReplaceable;
 
 public class PathBuilder {
     // A* node wrapper to track cost information
@@ -127,7 +126,7 @@ public class PathBuilder {
     protected Predicate<BlockPos> isValidTargetBlock  = (blockPos) ->
     {
         // First check proximity
-        if(BlockAlgorithms.getBlockDistance(blockPos, request.get().desiredDestination) > request.get().requiredProximityToDesiredLocation)
+        if(BlockUtil.getBlockDistance(blockPos, request.get().desiredDestination) > request.get().requiredProximityToDesiredLocation)
         {
             return false;
         }
@@ -162,7 +161,7 @@ public class PathBuilder {
         allNodes.put(startPos.asLong(), startNode);
 
         DebuggerSystem.eventDebuggerModule.logDebug("PathBuilder | A* Path Builder Initialized at " + startPos.toShortString());
-        setMaxDistance((int) (BlockAlgorithms.getBlockDistance(currentRequest.startLocation, currentRequest.desiredDestination) * 1.25F));
+        setMaxDistance((int) (BlockUtil.getBlockDistance(currentRequest.startLocation, currentRequest.desiredDestination) * 1.25F));
     }
 
     protected void processingTick()
@@ -218,7 +217,7 @@ public class PathBuilder {
         }
 
         // Expand neighbors
-        for (BlockPos neighbor : BlockAlgorithms.getNeighborsCube(current.pos, false)) {
+        for (BlockPos neighbor : BlockUtil.getNeighborsCube(current.pos, false)) {
             long neighborKey = neighbor.asLong();
 
             // Skip if already in closed set
@@ -232,7 +231,7 @@ public class PathBuilder {
             }
 
             // Skip if too far from start
-            if(BlockAlgorithms.getBlockDistance(neighbor, currentRequest.startLocation) > MAX_DISTANCE)
+            if(BlockUtil.getBlockDistance(neighbor, currentRequest.startLocation) > MAX_DISTANCE)
             {
                 continue;
             }

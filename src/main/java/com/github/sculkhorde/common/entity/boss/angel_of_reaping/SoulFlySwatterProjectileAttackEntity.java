@@ -3,7 +3,7 @@ package com.github.sculkhorde.common.entity.boss.angel_of_reaping;
 import com.github.sculkhorde.common.effect.DenseEffect;
 import com.github.sculkhorde.common.entity.projectile.AbstractProjectileEntity;
 import com.github.sculkhorde.core.ModEntities;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -53,7 +53,7 @@ public class SoulFlySwatterProjectileAttackEntity extends AbstractProjectileEnti
 
         if(getOwner() instanceof LivingEntity livingEntity)
         {
-            return super.getDamage() + (EntityAlgorithms.getStrengthOfLivingEntity(livingEntity) * 2);
+            return super.getDamage() + (EntityUtil.getStrengthOfLivingEntity(livingEntity) * 2);
         }
 
         return super.getDamage();

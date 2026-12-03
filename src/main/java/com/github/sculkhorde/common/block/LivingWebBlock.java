@@ -1,6 +1,6 @@
 package com.github.sculkhorde.common.block;
 
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -36,7 +36,7 @@ public class LivingWebBlock extends SculkVeinBlock {
 
         if(entity instanceof LivingEntity livingEntity)
         {
-            if(EntityAlgorithms.isSculkLivingEntity.test(livingEntity))
+            if(EntityUtil.isSculkLivingEntity.test(livingEntity))
             {
                 return;
             }

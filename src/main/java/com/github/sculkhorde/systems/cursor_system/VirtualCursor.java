@@ -5,8 +5,8 @@ import com.github.sculkhorde.core.ModSavedData;
 import com.github.sculkhorde.core.SculkHorde;
 import com.github.sculkhorde.systems.DebugSlimeSystem;
 import com.github.sculkhorde.systems.debugger_system.DebuggerSystem;
-import com.github.sculkhorde.util.BlockAlgorithms;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.ParticleUtil;
 import com.github.sculkhorde.util.TickUnits;
 import com.github.sculkhorde.util.hitboxes.HitboxUtil;
@@ -180,11 +180,11 @@ public class VirtualCursor implements ICursor{
         {
             return true;
         }
-        if(BlockAlgorithms.getBlockDistance(origin, pos) > MAX_RANGE)
+        if(BlockUtil.getBlockDistance(origin, pos) > MAX_RANGE)
         {
             return true;
         }
-        else if(BlockAlgorithms.isAir(state))
+        else if(BlockUtil.isAir(state))
         {
             return true;
         }
@@ -212,7 +212,7 @@ public class VirtualCursor implements ICursor{
      */
     protected void transformBlock(BlockPos pos)
     {
-        BlockAlgorithms.setBlockCursor(level, pos, Blocks.DIAMOND_BLOCK.defaultBlockState());
+        BlockUtil.setBlockCursor(level, pos, Blocks.DIAMOND_BLOCK.defaultBlockState());
     }
 
     protected void spawnParticleEffects()
@@ -349,7 +349,7 @@ public class VirtualCursor implements ICursor{
         }
 
         AABB boundingBox = HitboxUtil.createBoundingBoxCubeAtBlockPos(getBlockPosition().getCenter(), 20);
-        List<Entity> entities = EntityAlgorithms.getEntitiesInBoundingBox((ServerLevel) getLevel(), boundingBox, IS_DROPPED_ITEM);
+        List<Entity> entities = EntityUtil.getEntitiesInBoundingBox((ServerLevel) getLevel(), boundingBox, IS_DROPPED_ITEM);
         for(Entity entity : entities)
         {
             if(!ModConfig.SERVER.isItemEdibleToCursors((ItemEntity) entity))
@@ -396,7 +396,7 @@ public class VirtualCursor implements ICursor{
             }
 
             // Get all possible directions
-            ArrayList<BlockPos> possibleBlocksToVisit = BlockAlgorithms.getNeighborsCube(currentBlock, false);
+            ArrayList<BlockPos> possibleBlocksToVisit = BlockUtil.getNeighborsCube(currentBlock, false);
             Collections.shuffle(possibleBlocksToVisit);
 
             // Add all neighbors to the queue
@@ -411,7 +411,7 @@ public class VirtualCursor implements ICursor{
     protected void exploreTick()
     {
         // Get Neighbors of Each Block
-        ArrayList<BlockPos> neighbors = BlockAlgorithms.getNeighborsCube(this.getBlockPosition(), false);
+        ArrayList<BlockPos> neighbors = BlockUtil.getNeighborsCube(this.getBlockPosition(), false);
         // Create a new list to store unobstructed neighbors
         ArrayList<BlockPos> unobstructedNeighbors = new ArrayList<>();
         // Check each neighbor for obstructions and add unobstructed neighbors to the new list
@@ -431,7 +431,7 @@ public class VirtualCursor implements ICursor{
         BlockPos closest = unobstructedNeighbors.get(0);
         for (BlockPos pos : unobstructedNeighbors)
         {
-            if (BlockAlgorithms.getBlockDistance(pos, target) < BlockAlgorithms.getBlockDistance(closest, target)) {
+            if (BlockUtil.getBlockDistance(pos, target) < BlockUtil.getBlockDistance(closest, target)) {
                 closest = pos;
             }
         }

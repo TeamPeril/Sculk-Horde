@@ -2,7 +2,7 @@ package com.github.sculkhorde.common.entity.boss.angel_of_reaping;
 
 import com.github.sculkhorde.common.entity.boss.SpecialEffectEntity;
 import com.github.sculkhorde.core.ModEntities;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.ParticleUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -54,7 +54,7 @@ public class ElementalFireMagicCircleAttackEntity extends SpecialEffectEntity im
 
     protected void applyEffect(LivingEntity entity)
     {
-        float finalDamage = DAMAGE + (EntityAlgorithms.getStrengthOfLivingEntity(getOwner()) * 2);
+        float finalDamage = DAMAGE + (EntityUtil.getStrengthOfLivingEntity(getOwner()) * 2);
         boolean didHurt = entity.hurt(damageSources().magic(), finalDamage);
 
         if(!didHurt)
@@ -79,7 +79,7 @@ public class ElementalFireMagicCircleAttackEntity extends SpecialEffectEntity im
     {
         AABB hitbox = getBoundingBox().inflate(0,5,0);
 
-        List<LivingEntity> damageHitList = EntityAlgorithms.getEntitiesExceptOwnerInBoundingBox(getOwner(), (ServerLevel) level(), hitbox);
+        List<LivingEntity> damageHitList = EntityUtil.getEntitiesExceptOwnerInBoundingBox(getOwner(), (ServerLevel) level(), hitbox);
 
         for (LivingEntity entity : damageHitList)
         {

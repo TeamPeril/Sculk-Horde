@@ -3,7 +3,7 @@ package com.github.sculkhorde.common.blockentity;
 import com.github.sculkhorde.core.ModBlockEntities;
 import com.github.sculkhorde.core.ModSavedData;
 import com.github.sculkhorde.core.SculkHorde;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.BlockPos;
@@ -99,7 +99,7 @@ public class FleshyCompostBlockEntity extends BlockEntity {
         if(blockEntity.getStoredSculkMass() <= 0)
         {
             //level.setBlockAndUpdate(blockPos, Blocks.AIR.defaultBlockState());
-            BlockAlgorithms.setBlockMisc(level, blockPos, Blocks.AIR.defaultBlockState());
+            BlockUtil.setBlockMisc(level, blockPos, Blocks.AIR.defaultBlockState());
         }
 
     }

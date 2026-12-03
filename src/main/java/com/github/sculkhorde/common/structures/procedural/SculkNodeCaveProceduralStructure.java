@@ -1,7 +1,7 @@
 package com.github.sculkhorde.common.structures.procedural;
 
 import com.github.sculkhorde.core.ModBlocks;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.core.Direction;
@@ -73,7 +73,7 @@ public class SculkNodeCaveProceduralStructure extends ProceduralStructure
     {
         this.plannedBlockQueue.clear();
         // is returning empty
-        ArrayList<BlockPos> blockPositionsInCircle = BlockAlgorithms.getBlockPosInCircle(origin, radius, false);
+        ArrayList<BlockPos> blockPositionsInCircle = BlockUtil.getBlockPosInCircle(origin, radius, false);
 
         for(BlockPos position : blockPositionsInCircle)
         {
@@ -179,7 +179,7 @@ public class SculkNodeCaveProceduralStructure extends ProceduralStructure
                  * Flags can be OR-ed
                  */
                 // We use 3 because we want to flag 1 and 2
-                BlockAlgorithms.setBlockStructure(world, targetPos, plannedBlock);
+                BlockUtil.setBlockStructure(world, targetPos, plannedBlock);
             }
         }
     }

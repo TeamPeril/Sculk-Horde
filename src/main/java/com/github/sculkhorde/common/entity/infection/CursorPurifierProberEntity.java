@@ -2,7 +2,7 @@ package com.github.sculkhorde.common.entity.infection;
 
 import com.github.sculkhorde.core.ModBlocks;
 import com.github.sculkhorde.core.ModEntities;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.EntityType;
@@ -69,7 +69,7 @@ public class CursorPurifierProberEntity extends CursorSurfaceInfectorEntity {
             }
 
             // Get all possible directions
-            ArrayList<BlockPos> possiblePaths = BlockAlgorithms.getNeighborsCube(currentBlock, false);
+            ArrayList<BlockPos> possiblePaths = BlockUtil.getNeighborsCube(currentBlock, false);
             Collections.shuffle(possiblePaths);
 
             // Add all neighbors to the stack
@@ -150,7 +150,7 @@ public class CursorPurifierProberEntity extends CursorSurfaceInfectorEntity {
         else if (state == State.EXPLORING)
         {
             // Get Neighbors of Each Block
-            ArrayList<BlockPos> neighbors = BlockAlgorithms.getNeighborsCube(this.blockPosition(), false);
+            ArrayList<BlockPos> neighbors = BlockUtil.getNeighborsCube(this.blockPosition(), false);
             // Create a new list to store unobstructed neighbors
             ArrayList<BlockPos> unobstructedNeighbors = new ArrayList<>();
             // Check each neighbor for obstructions and add unobstructed neighbors to the new list
@@ -170,7 +170,7 @@ public class CursorPurifierProberEntity extends CursorSurfaceInfectorEntity {
             BlockPos closest = neighbors.get(0);
             for (BlockPos pos : neighbors)
             {
-                if (BlockAlgorithms.getBlockDistance(pos, target) < BlockAlgorithms.getBlockDistance(closest, target)) {
+                if (BlockUtil.getBlockDistance(pos, target) < BlockUtil.getBlockDistance(closest, target)) {
                     closest = pos;
                 }
             }

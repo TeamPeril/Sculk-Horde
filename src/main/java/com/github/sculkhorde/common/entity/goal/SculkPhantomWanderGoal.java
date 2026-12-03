@@ -1,15 +1,11 @@
 package com.github.sculkhorde.common.entity.goal;
 
 import com.github.sculkhorde.common.entity.SculkPhantomEntity;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
-import net.minecraft.world.level.ClipContext;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.pathfinder.Path;
-import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.EnumSet;
@@ -123,7 +119,7 @@ public class SculkPhantomWanderGoal extends Goal {
 
         Vec3 currentPosition = mob.position();
         Vec3 targetPosition = currentPosition.add(dx, dy, dz);
-        Vec3 groundPosition = EntityAlgorithms.getGroundPos(mob.level(), targetPosition);
+        Vec3 groundPosition = EntityUtil.getGroundPos(mob.level(), targetPosition);
 
         if(groundPosition.distanceTo(currentPosition) > maxHeightOffGround)
         {

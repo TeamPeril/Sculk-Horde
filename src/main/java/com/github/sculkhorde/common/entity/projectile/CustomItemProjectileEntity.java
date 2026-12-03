@@ -2,14 +2,13 @@ package com.github.sculkhorde.common.entity.projectile;
 
 import com.github.sculkhorde.core.ModEntities;
 import com.github.sculkhorde.core.ModItems;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.server.level.ServerEntity;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -135,7 +134,7 @@ public class CustomItemProjectileEntity extends ThrowableItemProjectile {
         }
 
         // If the entity is a sculk or if the entity it hit was the owner, do nothing.
-        if(EntityAlgorithms.isSculkLivingEntity.test((LivingEntity) raytrace.getEntity()) || getOwner() == raytrace.getEntity())
+        if(EntityUtil.isSculkLivingEntity.test((LivingEntity) raytrace.getEntity()) || getOwner() == raytrace.getEntity())
         {
             return;
         }

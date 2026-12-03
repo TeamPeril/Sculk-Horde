@@ -6,7 +6,7 @@ import com.github.sculkhorde.core.ModSavedData;
 import com.github.sculkhorde.core.SculkHorde;
 import com.github.sculkhorde.systems.debugger_system.DebuggerSystem;
 import com.github.sculkhorde.systems.event_system.Event;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import com.github.sculkhorde.util.ChunkLoading.EntityChunkLoaderHelper;
 import com.github.sculkhorde.util.NodeUtil;
 import com.github.sculkhorde.util.PlayerProfileHandler;
@@ -137,7 +137,7 @@ public class HitSquadEvent extends Event {
                     mutablePos.set(x, y, z);
 
                     // Check if the block is air and not water
-                    if (BlockAlgorithms.isReplaceable(getDimension().getBlockState(mutablePos)) && !BlockAlgorithms.isFluid(getDimension(), mutablePos)) {
+                    if (BlockUtil.isReplaceable(getDimension().getBlockState(mutablePos)) && !BlockUtil.isFluid(getDimension(), mutablePos)) {
                         // Check if the position is a valid spawn position
                         if (isValidSpawnPos(mutablePos)) {
                             return Optional.of(mutablePos.immutable());
@@ -155,14 +155,14 @@ public class HitSquadEvent extends Event {
     {
         if(pos == null) { return false; }
 
-        if(!BlockAlgorithms.isReplaceable(getDimension().getBlockState(pos)))
+        if(!BlockUtil.isReplaceable(getDimension().getBlockState(pos)))
         {
             return false;
         }
 
         pos.move(Direction.UP);
 
-        if(!BlockAlgorithms.isReplaceable(getDimension().getBlockState(pos)))
+        if(!BlockUtil.isReplaceable(getDimension().getBlockState(pos)))
         {
             pos.move(Direction.DOWN);
             return false;
@@ -176,7 +176,7 @@ public class HitSquadEvent extends Event {
     public final Predicate<BlockPos> isObstructed = (blockPos) ->
     {
         boolean isBlockAir = getDimension().getBlockState(blockPos).is(Blocks.AIR);
-        boolean isBlockNotExposedToAir = !BlockAlgorithms.isExposedToAir(getDimension(), blockPos);
+        boolean isBlockNotExposedToAir = !BlockUtil.isExposedToAir(getDimension(), blockPos);
 
         return isBlockAir || isBlockNotExposedToAir;
     };

@@ -2,7 +2,7 @@ package com.github.sculkhorde.common.block;
 import com.mojang.serialization.MapCodec;
 
 import com.github.sculkhorde.common.blockentity.DevMassInfectinator3000BlockEntity;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import com.github.sculkhorde.util.ChunkLoading.BlockEntityChunkLoaderHelper;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.core.BlockPos;
@@ -12,7 +12,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.RenderShape;
@@ -119,7 +118,7 @@ public class DevMassInfectinator3000Block extends BaseEntityBlock {
 
             // 2. Check the distance
             // The distanceSq() method returns the squared distance, matching radiusSqr
-            if (BlockAlgorithms.getBlockDistanceXZ(player.blockPosition(), pos) <= radiusSqr) {
+            if (BlockUtil.getBlockDistanceXZ(player.blockPosition(), pos) <= radiusSqr) {
 
                 // 3. Send the message
                 // Use ChatType.SYSTEM for a non-chat message that cannot be disabled easily

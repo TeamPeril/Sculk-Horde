@@ -1,8 +1,8 @@
 package com.github.sculkhorde.common.block;
 
 import com.github.sculkhorde.core.*;
-import com.github.sculkhorde.util.BlockAlgorithms;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.TickUnits;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
@@ -194,11 +194,11 @@ public class DiseasedKelpBlock extends Block implements LiquidBlockContainer {
         {
             if(setEndBlock && !isDiseasedKelpEndBlock(blockState))
             {
-                BlockAlgorithms.setBlockMisc(level, pos, blockState.setValue(END, true));
+                BlockUtil.setBlockMisc(level, pos, blockState.setValue(END, true));
             }
             else if(!setEndBlock)
             {
-                BlockAlgorithms.setBlockMisc(level, pos, blockState.setValue(END, false));
+                BlockUtil.setBlockMisc(level, pos, blockState.setValue(END, false));
             }
         }
     }
@@ -230,7 +230,7 @@ public class DiseasedKelpBlock extends Block implements LiquidBlockContainer {
         if(entity instanceof LivingEntity livingEntity)
         {
             // If the entity is a sculk, don't do anything
-            if(EntityAlgorithms.isInvalidTargetForSculkHorde(livingEntity))
+            if(EntityUtil.isInvalidTargetForSculkHorde(livingEntity))
             {
                 return;
             }
@@ -244,7 +244,7 @@ public class DiseasedKelpBlock extends Block implements LiquidBlockContainer {
 
             livingEntity.makeStuckInBlock(blockState, new Vec3(0.8F, 0.75D, (double)0.8F));
             livingEntity.hurt(livingEntity.damageSources().generic(), 1.0F);
-            EntityAlgorithms.applyEffectToTarget((livingEntity), ModMobEffects.SCULK_INFECTION, TickUnits.convertSecondsToTicks(30), 0);
+            EntityUtil.applyEffectToTarget((livingEntity), ModMobEffects.SCULK_INFECTION, TickUnits.convertSecondsToTicks(30), 0);
 
         }
         else if(entity instanceof ItemEntity item)

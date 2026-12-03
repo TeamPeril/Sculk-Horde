@@ -13,8 +13,8 @@ import com.github.sculkhorde.systems.cursor_system.CursorSystem;
 import com.github.sculkhorde.systems.cursor_system.VirtualWebSpreadCursor;
 import com.github.sculkhorde.systems.gravemind_system.Gravemind;
 import com.github.sculkhorde.systems.infestation_systems.block_infestation_system.BlockInfestationSystem;
-import com.github.sculkhorde.util.BlockAlgorithms;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.TickUnits;
 import com.mojang.serialization.Dynamic;
 import net.minecraft.core.Holder;
@@ -184,8 +184,8 @@ public class BroodNestBlockEntity extends BlockEntity implements GameEventListen
         BlockState belowBlock = worldIn.getBlockState(pos.below());
 
         boolean isBlockBelowCurableOrNest = BlockInfestationSystem.isCurable(worldIn, pos.below()) || belowBlock.is(ModBlocks.BROOD_NEST_BLOCK.get());
-        boolean isBaseBlockNotSolid = BlockAlgorithms.isNotSolid(worldIn, pos);
-        boolean isBlockAboveNotSolid = BlockAlgorithms.isNotSolid(worldIn, pos.above());
+        boolean isBaseBlockNotSolid = BlockUtil.isNotSolid(worldIn, pos);
+        boolean isBlockAboveNotSolid = BlockUtil.isNotSolid(worldIn, pos.above());
 
         return isBlockBelowCurableOrNest && isBaseBlockNotSolid && isBlockAboveNotSolid;
 
@@ -354,7 +354,7 @@ public class BroodNestBlockEntity extends BlockEntity implements GameEventListen
             cursor.setMaxRange(30);
             cursor.setMaxLifeTimeTicks(TickUnits.convertMinutesToTicks(2));
             // Spawn Spiders
-            if(EntityAlgorithms.getNonSculkEntitiesAtBlockPos((ServerLevel) level, blockPos, 16).isEmpty())
+            if(EntityUtil.getNonSculkEntitiesAtBlockPos((ServerLevel) level, blockPos, 16).isEmpty())
             {
                 return;
             }

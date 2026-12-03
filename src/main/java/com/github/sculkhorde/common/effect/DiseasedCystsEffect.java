@@ -3,7 +3,7 @@ package com.github.sculkhorde.common.effect;
 import com.github.sculkhorde.core.ModMobEffects;
 import com.github.sculkhorde.core.ModSavedData;
 import com.github.sculkhorde.core.SculkHorde;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -52,7 +52,7 @@ public class DiseasedCystsEffect extends MobEffect {
             return false;
         }
 
-        if(EntityAlgorithms.isSculkLivingEntity.test(sourceEntity) || ModSavedData.getSaveData().isHordeDefeated())
+        if(EntityUtil.isSculkLivingEntity.test(sourceEntity) || ModSavedData.getSaveData().isHordeDefeated())
         {
             // Remove effect
             sourceEntity.removeEffect(ModMobEffects.SCULK_INFECTION);
@@ -69,20 +69,20 @@ public class DiseasedCystsEffect extends MobEffect {
             // Also damage them and syphon mass from them to give to the horde
             for(LivingEntity victim : entities)
             {
-                if(EntityAlgorithms.isInvalidTargetForSculkHorde(victim))
+                if(EntityUtil.isInvalidTargetForSculkHorde(victim))
                 {
                     continue;
                 }
 
                 //victim.hurtMarked = true;
 
-                EntityAlgorithms.reducePurityEffectDuration(victim, TickUnits.convertSecondsToTicks(15));
-                EntityAlgorithms.applyEffectToTarget(victim, ModMobEffects.DISEASED_CYSTS, TickUnits.convertSecondsToTicks(60), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
+                EntityUtil.reducePurityEffectDuration(victim, TickUnits.convertSecondsToTicks(15));
+                EntityUtil.applyEffectToTarget(victim, ModMobEffects.DISEASED_CYSTS, TickUnits.convertSecondsToTicks(60), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
 
 
                 if(victim.getHealth() <= victim.getMaxHealth() * 0.5)
                 {
-                    EntityAlgorithms.applyEffectToTarget(victim, ModMobEffects.SCULK_INFECTION, TickUnits.convertSecondsToTicks(10), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
+                    EntityUtil.applyEffectToTarget(victim, ModMobEffects.SCULK_INFECTION, TickUnits.convertSecondsToTicks(10), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
                     continue;
                 }
                 float damage = (victim.getMaxHealth() * 0.1F);

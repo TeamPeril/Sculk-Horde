@@ -1,6 +1,6 @@
 package com.github.sculkhorde.common.entity.projectile;
 
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.ProjectileUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.nbt.CompoundTag;
@@ -171,7 +171,7 @@ public abstract class AbstractProjectileEntity extends Projectile {
         if (!this.level().isClientSide()) {
             Entity entity = entityHitResult.getEntity();
             if (entity instanceof LivingEntity livingEntity){
-                if(!EntityAlgorithms.isSculkLivingEntity.test(livingEntity) || !reflectedProjectiles.isEmpty())
+                if(!EntityUtil.isSculkLivingEntity.test(livingEntity) || !reflectedProjectiles.isEmpty())
                 {
                     entity.hurt(damageSources().generic(),this.getDamage());
                     applyEffectToEntity(livingEntity);

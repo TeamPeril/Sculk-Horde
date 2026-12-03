@@ -1,7 +1,7 @@
 package com.github.sculkhorde.common.structures.procedural;
 
 import com.github.sculkhorde.core.ModBlocks;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -109,12 +109,12 @@ public class SculkNodeProceduralStructure extends ProceduralStructure
             entry.generatePlan();
         }
 
-        ArrayList<BlockPos> blockPositionsInCircle = BlockAlgorithms.getBlockPosInCircle(this.origin, SHELL_RADIUS, false);
+        ArrayList<BlockPos> blockPositionsInCircle = BlockUtil.getBlockPosInCircle(this.origin, SHELL_RADIUS, false);
 
         for(BlockPos position : blockPositionsInCircle)
         {
             //I dont know why i have to do -1 for the radius, something is wrong with the math
-            if(BlockAlgorithms.getBlockDistance(this.origin, position) < SHELL_RADIUS - 1)
+            if(BlockUtil.getBlockDistance(this.origin, position) < SHELL_RADIUS - 1)
             {
                 plannedBlockQueue.add(new PlannedBlock(this.world, ModBlocks.SCULK_ARACHNOID.get().defaultBlockState(), position));
             }
@@ -124,7 +124,7 @@ public class SculkNodeProceduralStructure extends ProceduralStructure
             }
         }
 
-        ArrayList<BlockPos> surroundingLivingRock = BlockAlgorithms.getPointsOnCircumference(this.origin, 10, SHELL_RADIUS *6);
+        ArrayList<BlockPos> surroundingLivingRock = BlockUtil.getPointsOnCircumference(this.origin, 10, SHELL_RADIUS *6);
         for(BlockPos position : surroundingLivingRock)
         {
             plannedBlockQueue.add(new PlannedBlock(this.world, ModBlocks.SCULK_LIVING_ROCK_ROOT_BLOCK.get().defaultBlockState(), findLivingRockPlacementPosition(this.world, position)));

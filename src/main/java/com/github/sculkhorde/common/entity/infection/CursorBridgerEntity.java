@@ -2,7 +2,7 @@ package com.github.sculkhorde.common.entity.infection;
 
 import com.github.sculkhorde.core.ModBlocks;
 import com.github.sculkhorde.core.ModEntities;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.nbt.CompoundTag;
@@ -95,7 +95,7 @@ public class CursorBridgerEntity extends Entity {
 
 
         // Get the neighbors of the current block
-        ArrayList<BlockPos> neighbors = BlockAlgorithms.getAdjacentNeighbors(blockPosition());
+        ArrayList<BlockPos> neighbors = BlockUtil.getAdjacentNeighbors(blockPosition());
 
         // Find the block that is cloest to target in neighbors
         BlockPos closest = neighbors.get(0);
@@ -104,7 +104,7 @@ public class CursorBridgerEntity extends Entity {
             closest = pos;
             if(this.level().getBlockState(closest).isAir() && !this.level().getBlockState(this.blockPosition()).is(ModBlocks.BlockTags.NOT_INFESTABLE))
             {
-                BlockAlgorithms.setBlockCursor(level(), closest, ModBlocks.SCULK_LIVING_ROCK_BLOCK.get().defaultBlockState());
+                BlockUtil.setBlockCursor(level(), closest, ModBlocks.SCULK_LIVING_ROCK_BLOCK.get().defaultBlockState());
             }
 
         }
@@ -119,7 +119,7 @@ public class CursorBridgerEntity extends Entity {
         // If block break speed is < 3, then covert it to a sculk block
         if (this.level().getBlockState(this.blockPosition()).getDestroySpeed(this.level(), this.blockPosition()) <= 3 && !this.level().getBlockState(this.blockPosition()).is(ModBlocks.BlockTags.NOT_INFESTABLE))
         {
-            BlockAlgorithms.setBlockMisc(level(), this.blockPosition(), ModBlocks.SCULK_LIVING_ROCK_BLOCK.get().defaultBlockState());
+            BlockUtil.setBlockMisc(level(), this.blockPosition(), ModBlocks.SCULK_LIVING_ROCK_BLOCK.get().defaultBlockState());
         }
 
         // Keep track of how far we've traveled

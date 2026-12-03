@@ -2,7 +2,7 @@ package com.github.sculkhorde.common.entity.infection;
 
 import com.github.sculkhorde.core.ModEntities;
 import com.github.sculkhorde.systems.infestation_systems.block_infestation_system.BlockInfestationSystem;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -18,7 +18,7 @@ import java.util.Objects;
 import java.util.Random;
 import java.util.function.Predicate;
 
-import static com.github.sculkhorde.util.BlockAlgorithms.isExposedToPurificationWardBlock;
+import static com.github.sculkhorde.util.BlockUtil.isExposedToPurificationWardBlock;
 
 public class CursorSurfacePurifierEntity extends CursorEntity{
 
@@ -113,7 +113,7 @@ public class CursorSurfacePurifierEntity extends CursorEntity{
         {
             return true;
         }
-        else if(BlockAlgorithms.getBlockDistance(origin, pos) > MAX_RANGE)
+        else if(BlockUtil.getBlockDistance(origin, pos) > MAX_RANGE)
         {
             return true;
         }
@@ -141,7 +141,7 @@ public class CursorSurfacePurifierEntity extends CursorEntity{
             return true;
         }
 
-        if(!BlockAlgorithms.isExposedToAir((ServerLevel) this.level(), pos))
+        if(!BlockUtil.isExposedToAir((ServerLevel) this.level(), pos))
         {
             return true;
         }

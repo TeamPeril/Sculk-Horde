@@ -4,7 +4,7 @@ import com.github.sculkhorde.common.entity.components.*;
 import com.github.sculkhorde.common.entity.goal.*;
 import com.github.sculkhorde.common.entity.goal.ReturnToNestGoal;
 import com.github.sculkhorde.common.entity.projectile.SmallBroodAcidProjectileEntity;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.TickUnits;
 import com.github.sculkhorde.util.hitboxes.HitboxUtil;
 import net.minecraft.core.BlockPos;
@@ -210,7 +210,7 @@ public class SculkBroodHatcherEntity extends Monster implements GeoEntity, IScul
         TARGET_PARAMETERS.updateTargets();
 
 
-        EntityAlgorithms.getNonSculkUnitsInBoundingBox(level(), getBoundingBox().inflate(0.5)).forEach(entity -> {
+        EntityUtil.getNonSculkUnitsInBoundingBox(level(), getBoundingBox().inflate(0.5)).forEach(entity -> {
             //entity.hurt(damageSources().mobAttack(this), (float) getAttributeValue(Attributes.ATTACK_DAMAGE));
         });
         /*
@@ -371,7 +371,7 @@ public class SculkBroodHatcherEntity extends Monster implements GeoEntity, IScul
             } else {
 
                 // Keep track of our distance to the target
-                float distanceToTarget = EntityAlgorithms.getDistanceBetweenEntities(mob, target);
+                float distanceToTarget = EntityUtil.getDistanceBetweenEntities(mob, target);
                 if(distanceToTarget < shortestDistanceToTarget)
                 {
                     shortestDistanceToTarget = distanceToTarget;
@@ -385,7 +385,7 @@ public class SculkBroodHatcherEntity extends Monster implements GeoEntity, IScul
                 ticksSinceLeap++;
 
                 if (ticksSinceLeap > TickUnits.convertSecondsToTicks(0.5F)
-                        && (EntityAlgorithms.isOnGround(mob)
+                        && (EntityUtil.isOnGround(mob)
                         || distanceToTarget >= shortestDistanceToTarget)
                         || ticksSinceLeap > TickUnits.convertSecondsToTicks(2)
                         ||  distanceToTarget <= (getBbWidth()/2.0) + 1) {
@@ -463,14 +463,14 @@ public class SculkBroodHatcherEntity extends Monster implements GeoEntity, IScul
             }
 
             AABB hitbox = HitboxUtil.createBoundingBoxCubeAtBlockPos(target.position(), 3);
-            for(LivingEntity e : EntityAlgorithms.getNonSculkUnitsInBoundingBox(mob.level(), hitbox))
+            for(LivingEntity e : EntityUtil.getNonSculkUnitsInBoundingBox(mob.level(), hitbox))
             {
-                if(EntityAlgorithms.isInvalidTargetForSculkHorde(e))
+                if(EntityUtil.isInvalidTargetForSculkHorde(e))
                 {
                     continue;
                 }
 
-                EntityAlgorithms.doCorrodedDamageToEntity(mob, e, 18);
+                EntityUtil.doCorrodedDamageToEntity(mob, e, 18);
             }
 
             setPostAttack(true);

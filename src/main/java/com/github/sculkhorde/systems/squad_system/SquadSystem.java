@@ -1,7 +1,7 @@
 package com.github.sculkhorde.systems.squad_system;
 
 import com.github.sculkhorde.core.SculkHorde;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
 
@@ -107,7 +107,7 @@ public class SquadSystem {
                 continue;
             }
 
-            if(BlockAlgorithms.getBlockDistance(pos, squad.getLeader().get().blockPosition()) > 20)
+            if(BlockUtil.getBlockDistance(pos, squad.getLeader().get().blockPosition()) > 20)
             {
                 continue;
             }

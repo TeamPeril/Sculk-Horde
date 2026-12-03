@@ -8,12 +8,11 @@ import com.github.sculkhorde.common.screen.SoulHarvesterMenu;
 import com.github.sculkhorde.core.ModBlockEntities;
 import com.github.sculkhorde.core.ModSounds;
 import com.github.sculkhorde.util.AdvancementUtil;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.ParticleUtil;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -87,7 +86,7 @@ public class SoulHarvesterBlockEntity extends BlockEntity implements MenuProvide
 
         this.soulHarvesterListener = new SoulHarvesterListener(blockState, new BlockPositionSource(blockPos));
 
-        searchArea = EntityAlgorithms.getSearchAreaRectangle(this.getBlockPos().getX(), this.getBlockPos().getY(), this.getBlockPos().getZ(), 10, 5, 10);
+        searchArea = EntityUtil.getSearchAreaRectangle(this.getBlockPos().getX(), this.getBlockPos().getY(), this.getBlockPos().getZ(), 10, 5, 10);
         this.data = new ContainerData() {
             @Override
             public int get(int pIndex) {
@@ -311,7 +310,7 @@ public class SoulHarvesterBlockEntity extends BlockEntity implements MenuProvide
             if (!(killedEntitiy instanceof LivingEntity)) { return false; }
 
             // Do not accept xp from sculk entities
-            if(EntityAlgorithms.isSculkLivingEntity.test((LivingEntity) killedEntitiy)) { return false; }
+            if(EntityUtil.isSculkLivingEntity.test((LivingEntity) killedEntitiy)) { return false; }
             // Do not accept xp from infestation purifiers
             if(killedEntitiy instanceof InfestationPurifierEntity) { return false; }
 

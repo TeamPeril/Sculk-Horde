@@ -1,8 +1,8 @@
 package com.github.sculkhorde.common.entity.boss.angel_of_reaping.goals;
 
 import com.github.sculkhorde.common.entity.boss.angel_of_reaping.*;
-import com.github.sculkhorde.util.BlockAlgorithms;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -65,24 +65,24 @@ public class ElementalMagicCircleAttackGoal extends ReaperCastSpellGoal
         // If the target is within a close range
         if (mob.distanceToSqr(targetEntity) < 9.0D) {
 
-            BlockAlgorithms.getPointsOnCircumferenceVec3(mob.position(), innerCircleRadius, innerCircleAmount).forEach((blockPos) -> {
+            BlockUtil.getPointsOnCircumferenceVec3(mob.position(), innerCircleRadius, innerCircleAmount).forEach((blockPos) -> {
                 float angleOffset = (float) Mth.atan2(blockPos.z - mob.getZ(), blockPos.x - mob.getX());
                 this.createSpellEntity(blockPos.x, blockPos.z, minY, maxY, angleOffset, 0);
             });
 
-            BlockAlgorithms.getPointsOnCircumferenceVec3(mob.position(), middleCircleRadius, middleCircleAmount).forEach((blockPos) -> {
+            BlockUtil.getPointsOnCircumferenceVec3(mob.position(), middleCircleRadius, middleCircleAmount).forEach((blockPos) -> {
                 float angleOffset = (float) Mth.atan2(blockPos.z - mob.getZ(), blockPos.x - mob.getX());
                 this.createSpellEntity(blockPos.x, blockPos.z, minY, maxY, angleOffset, 0);
             });
 
-            BlockAlgorithms.getPointsOnCircumferenceVec3(mob.position(), outerCircleRadius, outerCircleAmount).forEach((blockPos) -> {
+            BlockUtil.getPointsOnCircumferenceVec3(mob.position(), outerCircleRadius, outerCircleAmount).forEach((blockPos) -> {
                 float angleOffset = (float) Mth.atan2(blockPos.z - mob.getZ(), blockPos.x - mob.getX());
                 this.createSpellEntity(blockPos.x, blockPos.z, minY, maxY, angleOffset, 0);
             });
 
         } else {
             // Create spell entities in a line up to target
-            for (int l = 0; l < EntityAlgorithms.getDistanceBetweenEntities(mob, targetEntity); l += 4) {
+            for (int l = 0; l < EntityUtil.getDistanceBetweenEntities(mob, targetEntity); l += 4) {
                 double distanceMultiplier = l * 1.25D;
                 int delay = 1 * l;
                 this.createSpellEntity(mob.getX() + (double)Mth.cos(angleToTarget) * distanceMultiplier, mob.getZ() + (double)Mth.sin(angleToTarget) * distanceMultiplier, minY, maxY, angleToTarget, delay);

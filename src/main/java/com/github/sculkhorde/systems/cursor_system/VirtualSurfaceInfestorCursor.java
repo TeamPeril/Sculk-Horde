@@ -5,7 +5,7 @@ import com.github.sculkhorde.core.ModBlocks;
 import com.github.sculkhorde.core.ModConfig;
 import com.github.sculkhorde.core.ModSavedData;
 import com.github.sculkhorde.systems.infestation_systems.block_infestation_system.BlockInfestationSystem;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import com.github.sculkhorde.util.hitboxes.HitboxUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -21,7 +21,7 @@ import java.util.Objects;
 import java.util.Random;
 import java.util.function.Predicate;
 
-import static com.github.sculkhorde.util.BlockAlgorithms.isExposedToInfestationWardBlock;
+import static com.github.sculkhorde.util.BlockUtil.isExposedToInfestationWardBlock;
 
 public class VirtualSurfaceInfestorCursor extends VirtualCursor{
 
@@ -104,7 +104,7 @@ public class VirtualSurfaceInfestorCursor extends VirtualCursor{
                 return true;
             }
         }
-        else if(BlockAlgorithms.getBlockDistance(origin, pos) > MAX_RANGE)
+        else if(BlockUtil.getBlockDistance(origin, pos) > MAX_RANGE)
         {
             return true;
         }
@@ -118,7 +118,7 @@ public class VirtualSurfaceInfestorCursor extends VirtualCursor{
             return true;
         }
 
-        boolean isBlockNotExposedToAir = !BlockAlgorithms.isExposedToAir((ServerLevel) getLevel(), pos);
+        boolean isBlockNotExposedToAir = !BlockUtil.isExposedToAir((ServerLevel) getLevel(), pos);
         boolean isBlockNotSculkArachnoid = !state.is(ModBlocks.SCULK_ARACHNOID.get());
         boolean isBlockNotSculkDuraMatter = !state.is(ModBlocks.SCULK_DURA_MATTER.get());
 

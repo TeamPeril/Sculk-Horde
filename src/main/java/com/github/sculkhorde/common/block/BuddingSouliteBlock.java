@@ -1,7 +1,7 @@
 package com.github.sculkhorde.common.block;
 
 import com.github.sculkhorde.core.ModBlocks;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -90,34 +90,34 @@ public class BuddingSouliteBlock extends HalfTransparentBlock {
         if(level.getBlockState(north).canBeReplaced())
         {
             //level.setBlockAndUpdate(north, ModBlocks.SOULITE_BUD_BLOCK.get().defaultBlockState().setValue(SouliteClusterBlock.FACING, Direction.NORTH));
-            BlockAlgorithms.setBlockStructure(level, north, ModBlocks.SOULITE_BUD_BLOCK.get().defaultBlockState().setValue(SouliteClusterBlock.FACING, Direction.NORTH));
+            BlockUtil.setBlockStructure(level, north, ModBlocks.SOULITE_BUD_BLOCK.get().defaultBlockState().setValue(SouliteClusterBlock.FACING, Direction.NORTH));
         }
 
         if(level.getBlockState(east).canBeReplaced())
         {
             //level.setBlockAndUpdate(east, ModBlocks.SOULITE_BUD_BLOCK.get().defaultBlockState().setValue(SouliteClusterBlock.FACING, Direction.EAST));
-            BlockAlgorithms.setBlockStructure(level, east, ModBlocks.SOULITE_BUD_BLOCK.get().defaultBlockState().setValue(SouliteClusterBlock.FACING, Direction.EAST));
+            BlockUtil.setBlockStructure(level, east, ModBlocks.SOULITE_BUD_BLOCK.get().defaultBlockState().setValue(SouliteClusterBlock.FACING, Direction.EAST));
         }
 
         if(level.getBlockState(south).canBeReplaced())
         {
             //level.setBlockAndUpdate(south, ModBlocks.SOULITE_BUD_BLOCK.get().defaultBlockState().setValue(SouliteClusterBlock.FACING, Direction.SOUTH));
-            BlockAlgorithms.setBlockStructure(level, south, ModBlocks.SOULITE_BUD_BLOCK.get().defaultBlockState().setValue(SouliteClusterBlock.FACING, Direction.SOUTH));
+            BlockUtil.setBlockStructure(level, south, ModBlocks.SOULITE_BUD_BLOCK.get().defaultBlockState().setValue(SouliteClusterBlock.FACING, Direction.SOUTH));
         }
 
         if(level.getBlockState(west).canBeReplaced())
         {
-            BlockAlgorithms.setBlockStructure(level, west, ModBlocks.SOULITE_BUD_BLOCK.get().defaultBlockState().setValue(SouliteClusterBlock.FACING, Direction.WEST));
+            BlockUtil.setBlockStructure(level, west, ModBlocks.SOULITE_BUD_BLOCK.get().defaultBlockState().setValue(SouliteClusterBlock.FACING, Direction.WEST));
         }
 
         if(level.getBlockState(up).canBeReplaced())
         {
-            BlockAlgorithms.setBlockStructure(level, up, ModBlocks.SOULITE_BUD_BLOCK.get().defaultBlockState().setValue(SouliteClusterBlock.FACING, Direction.UP));
+            BlockUtil.setBlockStructure(level, up, ModBlocks.SOULITE_BUD_BLOCK.get().defaultBlockState().setValue(SouliteClusterBlock.FACING, Direction.UP));
         }
 
         if(level.getBlockState(down).canBeReplaced())
         {
-            BlockAlgorithms.setBlockStructure(level, down, ModBlocks.SOULITE_BUD_BLOCK.get().defaultBlockState().setValue(SouliteClusterBlock.FACING, Direction.DOWN));
+            BlockUtil.setBlockStructure(level, down, ModBlocks.SOULITE_BUD_BLOCK.get().defaultBlockState().setValue(SouliteClusterBlock.FACING, Direction.DOWN));
         }
     }
 
@@ -125,7 +125,7 @@ public class BuddingSouliteBlock extends HalfTransparentBlock {
     public void randomTick(BlockState blockState, ServerLevel level, BlockPos pos, RandomSource random) {
         super.randomTick(blockState, level, pos, random);
 
-        BlockAlgorithms.setBlockStructure(level, pos, ModBlocks.SOULITE_BLOCK.get().defaultBlockState());
+        BlockUtil.setBlockStructure(level, pos, ModBlocks.SOULITE_BLOCK.get().defaultBlockState());
         spawnSouliteClusters(level, pos);
     }
 }

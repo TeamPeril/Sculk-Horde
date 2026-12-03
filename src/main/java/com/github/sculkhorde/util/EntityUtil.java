@@ -20,7 +20,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.CombatRules;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -44,7 +43,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Predicate;
 
-public class EntityAlgorithms {
+public class EntityUtil {
 
     /**
      * Returns the strength level of an entity.
@@ -77,7 +76,7 @@ public class EntityAlgorithms {
 
     public static boolean isValidSpawnPosForEntity(LivingEntity entity, BlockPos pos)
     {
-        if(BlockAlgorithms.isNotSolid((ServerLevel) entity.level(), pos.below()))
+        if(BlockUtil.isNotSolid((ServerLevel) entity.level(), pos.below()))
         {
             return false;
         }
@@ -105,7 +104,7 @@ public class EntityAlgorithms {
                 {
                     BlockPos currentBlockPos = new BlockPos(x, y, z);
                     BlockState currentBlockState = entity.level().getBlockState(currentBlockPos);
-                    if(BlockAlgorithms.isReplaceableByWater(currentBlockState) || BlockAlgorithms.isReplaceable(currentBlockState))
+                    if(BlockUtil.isReplaceableByWater(currentBlockState) || BlockUtil.isReplaceable(currentBlockState))
                     {
                         clearBlocksAmount += 1;
                     }
@@ -693,7 +692,7 @@ public class EntityAlgorithms {
     {
         @Override
         public boolean test(LivingEntity livingEntity) {
-            return EntityAlgorithms.isLivingEntityHostile(livingEntity) && !EntityAlgorithms.isInvalidTargetForSculkHorde(livingEntity);
+            return EntityUtil.isLivingEntityHostile(livingEntity) && !EntityUtil.isInvalidTargetForSculkHorde(livingEntity);
         }
     };
 
@@ -792,7 +791,7 @@ public class EntityAlgorithms {
         List<LivingEntity> livingEntitiesInRange = level.getEntitiesOfClass(LivingEntity.class, boundingBox, new Predicate<LivingEntity>() {
             @Override
             public boolean test(LivingEntity livingEntity) {
-                return !EntityAlgorithms.isInvalidTargetForSculkHorde(livingEntity);
+                return !EntityUtil.isInvalidTargetForSculkHorde(livingEntity);
             }
         });
         return livingEntitiesInRange;
@@ -969,7 +968,7 @@ public class EntityAlgorithms {
             {
                 return false;
             }
-            else if(EntityAlgorithms.getDistanceBetweenEntities(getDamageDealerAsMob(), target.get()) > attackReach)
+            else if(EntityUtil.getDistanceBetweenEntities(getDamageDealerAsMob(), target.get()) > attackReach)
             {
                 return false;
             }

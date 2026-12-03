@@ -9,7 +9,7 @@ import com.github.sculkhorde.common.entity.goal.*;
 import com.github.sculkhorde.core.ModEntities;
 import com.github.sculkhorde.core.ModSounds;
 import com.github.sculkhorde.util.ClientSoundUtil;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.SoundUtil;
 import com.github.sculkhorde.util.TickUnits;
 import com.github.sculkhorde.util.hitboxes.HitboxUtil;
@@ -236,7 +236,7 @@ public class SculkBroodStrikerEntity extends Monster implements GeoEntity, IScul
     public void tick() {
         super.tick();
 
-        isFlying = EntityAlgorithms.getEntityDistanceFromGround(this) > 0.5;
+        isFlying = EntityUtil.getEntityDistanceFromGround(this) > 0.5;
         Vec3 movementVector = this.getDeltaMovement();
 
         if(level().isClientSide)
@@ -518,14 +518,14 @@ public class SculkBroodStrikerEntity extends Monster implements GeoEntity, IScul
             }
 
             AABB hitbox = HitboxUtil.createBoundingBoxCubeAtBlockPos(target.getBoundingBox().getCenter(), 2);
-            for(LivingEntity e : EntityAlgorithms.getNonSculkUnitsInBoundingBox(mob.level(), hitbox))
+            for(LivingEntity e : EntityUtil.getNonSculkUnitsInBoundingBox(mob.level(), hitbox))
             {
-                if(EntityAlgorithms.isInvalidTargetForSculkHorde(e))
+                if(EntityUtil.isInvalidTargetForSculkHorde(e))
                 {
                     continue;
                 }
 
-                EntityAlgorithms.doCorrodedDamageToEntity(mob, e, 18);
+                EntityUtil.doCorrodedDamageToEntity(mob, e, 18);
             }
 
             setPostAttack(true);

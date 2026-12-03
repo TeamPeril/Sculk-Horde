@@ -1,6 +1,6 @@
 package com.github.sculkhorde.common.structures.procedural;
 
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -194,8 +194,8 @@ public class ProceduralStructure
             to order the elements in the ArrayList in ascending order (i.e. closest to the origin first)
              */
                 plannedBlockQueue.sort((block1, block2) ->
-                        Float.compare(BlockAlgorithms.getBlockDistance(block1.getPosition(), origin),
-                                BlockAlgorithms.getBlockDistance(block2.getPosition(), origin)));
+                        Float.compare(BlockUtil.getBlockDistance(block1.getPosition(), origin),
+                                BlockUtil.getBlockDistance(block2.getPosition(), origin)));
         }
     }
 

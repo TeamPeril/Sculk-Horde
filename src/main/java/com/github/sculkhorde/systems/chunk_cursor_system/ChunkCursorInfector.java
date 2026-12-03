@@ -4,7 +4,7 @@ import com.github.sculkhorde.core.ModSavedData;
 import com.github.sculkhorde.core.SculkHorde;
 import com.github.sculkhorde.systems.infestation_systems.block_infestation_system.BlockInfestationSystem;
 import com.github.sculkhorde.systems.cursor_system.VirtualCursor;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
@@ -43,7 +43,7 @@ public class ChunkCursorInfector extends ChunkCursorBase<ChunkCursorInfector> {
     // Check Blocks ----------------------------------------------------------------------------------------------------
     @Override
     protected boolean isObstructed(ServerLevel serverLevel, BlockPos pos) {
-        return !BlockAlgorithms.isExposedToAir(serverLevel, pos) || BlockAlgorithms.isExposedToInfestationWardBlock(serverLevel, pos);
+        return !BlockUtil.isExposedToAir(serverLevel, pos) || BlockUtil.isExposedToInfestationWardBlock(serverLevel, pos);
     }
 
     @Override

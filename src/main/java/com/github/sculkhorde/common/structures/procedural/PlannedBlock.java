@@ -1,7 +1,7 @@
 package com.github.sculkhorde.common.structures.procedural;
 
 import com.github.sculkhorde.core.ModBlocks;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -64,7 +64,7 @@ public class PlannedBlock
      */
     public boolean canBePlaced()
     {
-        return BlockAlgorithms.isDestroyableByStructures(world, targetPos);
+        return BlockUtil.isDestroyableByStructures(world, targetPos);
     }
 
     /**
@@ -84,7 +84,7 @@ public class PlannedBlock
         //If we 1n replace the block at the location
         if(canBePlaced())
         {
-            BlockAlgorithms.setBlockStructure(world, targetPos, plannedBlock);
+            BlockUtil.setBlockStructure(world, targetPos, plannedBlock);
         }
         else
         {

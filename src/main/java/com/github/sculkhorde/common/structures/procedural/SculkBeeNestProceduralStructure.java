@@ -1,7 +1,7 @@
 package com.github.sculkhorde.common.structures.procedural;
 
 import com.github.sculkhorde.core.ModBlocks;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import com.github.sculkhorde.common.block.SculkBeeNestCellBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.core.BlockPos;
@@ -54,7 +54,7 @@ public class SculkBeeNestProceduralStructure extends ProceduralStructure
     private ArrayList<PlannedBlock> generateBranchesPlan(BlockPos origin)
     {
         ArrayList<PlannedBlock> branches = new ArrayList<>();
-        int branchLength = (int) BlockAlgorithms.getSudoRNGFromPosition(origin, 5, 8);
+        int branchLength = (int) BlockUtil.getSudoRNGFromPosition(origin, 5, 8);
         int chanceToOffsetBranchSideways = 35;
         int branchSidewaysOffset = 0;
 
@@ -64,7 +64,7 @@ public class SculkBeeNestProceduralStructure extends ProceduralStructure
             BlockPos branch1Pos = new BlockPos(origin.getX() + offset, origin.getY(), origin.getZ()  + branchSidewaysOffset);
             BlockPos branch2Pos = new BlockPos(origin.getX() - offset, origin.getY(), origin.getZ()  - branchSidewaysOffset);
             
-            if(BlockAlgorithms.getSudoRNGFromPosition(branch1Pos, 0, 100) <= chanceToOffsetBranchSideways)
+            if(BlockUtil.getSudoRNGFromPosition(branch1Pos, 0, 100) <= chanceToOffsetBranchSideways)
             {
                 branchSidewaysOffset++;
             }
@@ -82,7 +82,7 @@ public class SculkBeeNestProceduralStructure extends ProceduralStructure
             BlockPos branch1Pos = new BlockPos(origin.getX() + branchSidewaysOffset, origin.getY() - 1, origin.getZ()  + offset);
             BlockPos branch2Pos = new BlockPos(origin.getX() - branchSidewaysOffset, origin.getY() - 1, origin.getZ()  - offset);
 
-            if(BlockAlgorithms.getSudoRNGFromPosition(branch1Pos, 0, 100) <= chanceToOffsetBranchSideways)
+            if(BlockUtil.getSudoRNGFromPosition(branch1Pos, 0, 100) <= chanceToOffsetBranchSideways)
             {
                 branchSidewaysOffset++;
             }
@@ -147,7 +147,7 @@ public class SculkBeeNestProceduralStructure extends ProceduralStructure
         public boolean canBePlaced()
         {
             return this.VALID_BLOCKS_TO_REPLACE.test(world.getBlockState(targetPos)) &&
-                    !BlockAlgorithms.isExposedToAir(world, targetPos);
+                    !BlockUtil.isExposedToAir(world, targetPos);
         }
     }
 }

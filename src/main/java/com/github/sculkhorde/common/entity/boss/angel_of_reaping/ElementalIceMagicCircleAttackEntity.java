@@ -1,7 +1,7 @@
 package com.github.sculkhorde.common.entity.boss.angel_of_reaping;
 
 import com.github.sculkhorde.core.ModEntities;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.ParticleUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -33,7 +33,7 @@ public class ElementalIceMagicCircleAttackEntity extends ElementalFireMagicCircl
 
     protected void applyEffect(LivingEntity entity)
     {
-        float finalDamage = DAMAGE + (EntityAlgorithms.getStrengthOfLivingEntity(getOwner()) * 2);
+        float finalDamage = DAMAGE + (EntityUtil.getStrengthOfLivingEntity(getOwner()) * 2);
         boolean didHurt = entity.hurt(damageSources().magic(), finalDamage);
 
         if(!didHurt)

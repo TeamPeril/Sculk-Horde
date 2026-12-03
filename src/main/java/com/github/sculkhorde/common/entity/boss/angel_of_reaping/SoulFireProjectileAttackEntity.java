@@ -2,7 +2,7 @@ package com.github.sculkhorde.common.entity.boss.angel_of_reaping;
 
 import com.github.sculkhorde.common.entity.projectile.AbstractProjectileEntity;
 import com.github.sculkhorde.core.ModEntities;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.ParticleUtil;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -61,7 +61,7 @@ public class SoulFireProjectileAttackEntity extends AbstractProjectileEntity imp
 
         if(getOwner() instanceof LivingEntity livingEntity)
         {
-            return super.getDamage() + (EntityAlgorithms.getStrengthOfLivingEntity(livingEntity) * 2);
+            return super.getDamage() + (EntityUtil.getStrengthOfLivingEntity(livingEntity) * 2);
         }
 
         return super.getDamage();

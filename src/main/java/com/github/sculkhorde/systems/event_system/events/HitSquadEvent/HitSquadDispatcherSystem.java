@@ -38,7 +38,7 @@ public class HitSquadDispatcherSystem {
                 continue;
             }
 
-            if(EntityAlgorithms.isInvalidTargetForSculkHorde(profile.getPlayer().get()))
+            if(EntityUtil.isInvalidTargetForSculkHorde(profile.getPlayer().get()))
             {
                 continue;
             }
@@ -69,7 +69,7 @@ public class HitSquadDispatcherSystem {
                 continue;
             }
 
-            boolean isTooFarFromNode = BlockAlgorithms.getBlockDistanceXZ(player.blockPosition(), entry.get().getPosition()) > DISTANCE_REQUIRED_FROM_NODE;
+            boolean isTooFarFromNode = BlockUtil.getBlockDistanceXZ(player.blockPosition(), entry.get().getPosition()) > DISTANCE_REQUIRED_FROM_NODE;
 
             if(isTooFarFromNode || isHitCooldownNotOver || hasGoodRelationshipWithHorde || hasNotDestroyedEnoughNodes)
             {

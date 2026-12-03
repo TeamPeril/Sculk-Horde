@@ -3,7 +3,7 @@ package com.github.sculkhorde.common.entity.goal;
 import com.github.sculkhorde.common.entity.ISculkSmartEntity;
 import com.github.sculkhorde.systems.squad_system.Squad;
 import com.github.sculkhorde.systems.squad_system.SquadSystem;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import com.github.sculkhorde.common.entity.components.TargetParameters;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.world.entity.LivingEntity;
@@ -65,7 +65,7 @@ public class InvalidateTargetGoal extends Goal {
 
     private boolean tooCloseToLastPosition()
     {
-        return BlockAlgorithms.getBlockDistance(ourLastPositionSinceCheck, getMob().blockPosition()) < 5;
+        return BlockUtil.getBlockDistance(ourLastPositionSinceCheck, getMob().blockPosition()) < 5;
     }
 
     /**

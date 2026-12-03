@@ -3,7 +3,7 @@ package com.github.sculkhorde.systems.chunk_cursor_system;
 
 import com.github.sculkhorde.core.ModConfig;
 import com.github.sculkhorde.core.SculkHorde;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import com.github.sculkhorde.util.Log;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -276,7 +276,7 @@ public class ChunkCursorBase<T extends ChunkCursorBase<T>> extends VirtualCursor
     }
 
     protected boolean isSolid(ServerLevel serverLevel, BlockPos pos) {
-        return BlockAlgorithms.isSolid(serverLevel, pos);
+        return BlockUtil.isSolid(serverLevel, pos);
     }
 
     protected boolean isAir(ServerLevel serverLevel, BlockPos pos) {
@@ -284,7 +284,7 @@ public class ChunkCursorBase<T extends ChunkCursorBase<T>> extends VirtualCursor
     }
 
     protected boolean isObstructed(ServerLevel serverLevel, BlockPos pos) {
-        return BlockAlgorithms.isExposedToAir(serverLevel, pos);
+        return BlockUtil.isExposedToAir(serverLevel, pos);
     }
 
     protected boolean canChange(ServerLevel serverLevel, BlockPos pos) {
@@ -299,7 +299,7 @@ public class ChunkCursorBase<T extends ChunkCursorBase<T>> extends VirtualCursor
     // Change Blocks ---------------------------------------------------------------------------------------------------
     protected void changeBlock(ServerLevel serverLevel, BlockPos pos) {}
     protected void consumeBlock(ServerLevel serverLevel, BlockPos pos) {
-        BlockAlgorithms.setBlockCursor(serverLevel, pos, Blocks.AIR.defaultBlockState());
+        BlockUtil.setBlockCursor(serverLevel, pos, Blocks.AIR.defaultBlockState());
     }
 
 

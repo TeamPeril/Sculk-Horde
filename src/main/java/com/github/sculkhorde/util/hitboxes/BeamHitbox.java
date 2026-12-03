@@ -1,7 +1,7 @@
 package com.github.sculkhorde.util.hitboxes;
 
 import com.github.sculkhorde.core.SculkHorde;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import com.github.sculkhorde.util.ColorUtil;
 import com.github.sculkhorde.util.ParticleUtil;
 import com.google.common.base.Predicates;
@@ -75,7 +75,7 @@ public class BeamHitbox implements IModHitbox{
 
         // Calculate the distance from the entity's center to this closest point.
         //double distanceSq = closestPoint.distanceTo(entityCenter);
-        double distanceSq = BlockAlgorithms.getDistance(entity.getEyePosition(), closestPoint);
+        double distanceSq = BlockUtil.getDistance(entity.getEyePosition(), closestPoint);
 
 
         if(SculkHorde.isDebugMode() && distanceSq <= radius)

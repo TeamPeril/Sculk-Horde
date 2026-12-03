@@ -2,7 +2,7 @@ package com.github.sculkhorde.common.effect;
 
 import com.github.sculkhorde.common.block.SculkMassBlock;
 import com.github.sculkhorde.core.*;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.ParticleUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.core.BlockPos;
@@ -53,7 +53,7 @@ public class SculkBurrowedEffect extends MobEffect implements IPotionExpireEffec
 
         LivingEntity entity = event.getEntity();
         // OR mob outside of world border
-        if(entity == null || EntityAlgorithms.isSculkLivingEntity.test(entity) || !entity.level().isInWorldBounds(entity.blockPosition()))
+        if(entity == null || EntityUtil.isSculkLivingEntity.test(entity) || !entity.level().isInWorldBounds(entity.blockPosition()))
         {
             return;
         }
@@ -68,7 +68,7 @@ public class SculkBurrowedEffect extends MobEffect implements IPotionExpireEffec
             ModEntities.SCULK_LEECH.get().spawn((ServerLevel) event.getEntity().level(), entityPosition, MobSpawnType.SPAWNER);
 
         }
-        else if(EntityAlgorithms.getHeightOffGround(entity) > 2)
+        else if(EntityUtil.getHeightOffGround(entity) > 2)
         {
             ModEntities.SCULK_STINGER.get().spawn((ServerLevel) event.getEntity().level(), entityPosition, MobSpawnType.SPAWNER);
         }
@@ -107,7 +107,7 @@ public class SculkBurrowedEffect extends MobEffect implements IPotionExpireEffec
     public boolean applyEffectTick(LivingEntity entity, int amplifier) {
         super.applyEffectTick(entity, amplifier);
         if(entity.level().isClientSide()) { return false;}
-        if(EntityAlgorithms.isSculkLivingEntity.test(entity) || ModSavedData.getSaveData().isHordeDefeated())
+        if(EntityUtil.isSculkLivingEntity.test(entity) || ModSavedData.getSaveData().isHordeDefeated())
         {
             // Remove effect
             entity.removeEffect(ModMobEffects.SCULK_INFECTION);

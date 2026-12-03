@@ -2,7 +2,7 @@ package com.github.sculkhorde.common.block;
 
 import com.github.sculkhorde.core.ModBlocks;
 import com.github.sculkhorde.core.ModItems;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -86,7 +86,7 @@ public class SouliteBlock extends HalfTransparentBlock {
 
         if(stack.is(ModItems.PURE_SOULS.get()))
         {
-            BlockAlgorithms.setBlockStructure(level, pos, ModBlocks.DEPLETED_SOULITE_BLOCK.get().defaultBlockState());
+            BlockUtil.setBlockStructure(level, pos, ModBlocks.DEPLETED_SOULITE_BLOCK.get().defaultBlockState());
             BuddingSouliteBlock.spawnSouliteClusters(level, pos);
 
             return ItemInteractionResult.SUCCESS;

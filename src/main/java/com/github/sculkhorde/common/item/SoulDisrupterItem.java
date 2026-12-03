@@ -1,8 +1,6 @@
 package com.github.sculkhorde.common.item;
 
-import com.github.sculkhorde.core.ModMobEffects;
-import com.github.sculkhorde.util.EntityAlgorithms;
-import com.github.sculkhorde.util.TickUnits;
+import com.github.sculkhorde.util.EntityUtil;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
@@ -14,7 +12,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -90,7 +87,7 @@ public class SoulDisrupterItem extends Item {
 	public InteractionResultHolder<ItemStack> use(Level worldIn, Player playerIn, InteractionHand handIn)
 	{
 		ItemStack itemstack = playerIn.getItemInHand(handIn);
-		BlockPos targetPos = EntityAlgorithms.playerTargetBlockPos(playerIn, false);
+		BlockPos targetPos = EntityUtil.playerTargetBlockPos(playerIn, false);
 
 		if(worldIn.isClientSide())
 		{

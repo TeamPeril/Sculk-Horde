@@ -4,7 +4,7 @@ import com.github.sculkhorde.common.entity.infection.CursorSurfacePurifierEntity
 import com.github.sculkhorde.core.ModMobEffects;
 import com.github.sculkhorde.core.ModEntities;
 import com.github.sculkhorde.core.ModItems;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -86,9 +86,9 @@ public class PurificationFlaskProjectileEntity extends CustomItemProjectileEntit
         //this.level.broadcastEntityEvent(this, (byte)3); //Create Particle Effect
         this.remove(RemovalReason.DISCARDED);
 
-        ArrayList<BlockPos> list = BlockAlgorithms.getBlockPosInCircle(BlockPos.containing(result.getLocation()), 3, true);
+        ArrayList<BlockPos> list = BlockUtil.getBlockPosInCircle(BlockPos.containing(result.getLocation()), 3, true);
         Collections.shuffle(list);
-        list.removeIf(pos -> BlockAlgorithms.isNotSolid((ServerLevel) level(), pos));
+        list.removeIf(pos -> BlockUtil.isNotSolid((ServerLevel) level(), pos));
 
         for(int i = 0; i < 5 && i < list.size(); i++)
         {

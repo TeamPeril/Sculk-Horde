@@ -3,7 +3,7 @@ package com.github.sculkhorde.common.entity.goal;
 import com.github.sculkhorde.common.entity.ISculkSmartEntity;
 import com.github.sculkhorde.systems.squad_system.Squad;
 import com.github.sculkhorde.systems.squad_system.SquadSystem;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
 
@@ -42,7 +42,7 @@ public class FollowSquadLeader extends Goal {
             return false;
         }
 
-        if(EntityAlgorithms.getDistanceBetweenEntities(squad.get().getLeader().get(), getMob()) <= FOLLOW_RANGE)
+        if(EntityUtil.getDistanceBetweenEntities(squad.get().getLeader().get(), getMob()) <= FOLLOW_RANGE)
         {
             return false;
         }
@@ -65,7 +65,7 @@ public class FollowSquadLeader extends Goal {
             return;
         }
 
-        if (EntityAlgorithms.getDistanceBetweenEntities(squad.get().getLeader().get(), getMob()) <= FOLLOW_RANGE) {
+        if (EntityUtil.getDistanceBetweenEntities(squad.get().getLeader().get(), getMob()) <= FOLLOW_RANGE) {
             getMob().getNavigation().stop();
         }
 

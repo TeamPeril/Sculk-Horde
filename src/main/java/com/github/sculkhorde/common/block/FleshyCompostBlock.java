@@ -5,7 +5,7 @@ import com.github.sculkhorde.common.blockentity.FleshyCompostBlockEntity;
 import com.github.sculkhorde.core.ModBlockEntities;
 import com.github.sculkhorde.core.ModBlocks;
 import com.github.sculkhorde.core.ModSavedData;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.LivingEntity;
@@ -115,9 +115,9 @@ public class FleshyCompostBlock extends BaseEntityBlock implements SimpleWaterlo
     {
         BlockPos placementPos = originPos.above();
 
-        if(BlockAlgorithms.isWeakBlock(world.getBlockState(placementPos)))
+        if(BlockUtil.isWeakBlock(world.getBlockState(placementPos)))
         {
-            BlockAlgorithms.setBlockMisc(world, placementPos, this.defaultBlockState());
+            BlockUtil.setBlockMisc(world, placementPos, this.defaultBlockState());
             if(world.getBlockEntity(placementPos) instanceof FleshyCompostBlockEntity blockEntity)
             {
                 blockEntity.setStoredSculkMass((int) livingEntity.getMaxHealth());

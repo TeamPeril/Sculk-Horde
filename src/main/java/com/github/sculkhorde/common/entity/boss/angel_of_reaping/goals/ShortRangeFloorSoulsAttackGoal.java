@@ -1,7 +1,7 @@
 package com.github.sculkhorde.common.entity.boss.angel_of_reaping.goals;
 
 import com.github.sculkhorde.common.entity.boss.angel_of_reaping.AngelOfReapingEntity;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -26,7 +26,7 @@ public class ShortRangeFloorSoulsAttackGoal extends ReaperCastSpellGoal
 
     public void spawnSoulSuckersOnFloorInCircle(int radius, int amount)
     {
-        ArrayList<Vec3> pos = BlockAlgorithms.getPointsOnCircumferenceVec3(mob.position(), radius, amount);
+        ArrayList<Vec3> pos = BlockUtil.getPointsOnCircumferenceVec3(mob.position(), radius, amount);
 
         for(Vec3 position: pos)
         {

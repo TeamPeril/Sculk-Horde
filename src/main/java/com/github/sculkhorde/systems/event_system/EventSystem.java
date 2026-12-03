@@ -8,7 +8,7 @@ import com.github.sculkhorde.systems.event_system.events.HitSquadEvent.HitSquadE
 import com.github.sculkhorde.systems.event_system.events.RaidEvent.RaidEvent;
 import com.github.sculkhorde.systems.event_system.events.SpawnPhantomsAtRandomNodeEvent;
 import com.github.sculkhorde.systems.event_system.events.SpawnPhantomsEvent;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -255,7 +255,7 @@ public class EventSystem {
             if(e instanceof RaidEvent raidEvent)
             {
                 // If not in same dimension, or location not set yet, ignore.
-                if(!BlockAlgorithms.areTheseDimensionsEqual(raidEvent.getDimension(), dimension) || raidEvent.getEventLocation() == null)
+                if(!BlockUtil.areTheseDimensionsEqual(raidEvent.getDimension(), dimension) || raidEvent.getEventLocation() == null)
                 {
                     continue;
                 }
@@ -264,7 +264,7 @@ public class EventSystem {
                     result = Optional.of(raidEvent);
                     continue;
                 }
-                else if(BlockAlgorithms.getBlockDistanceXZ(result.get().getEventLocation(), location) > BlockAlgorithms.getBlockDistanceXZ(raidEvent.getEventLocation(), location))
+                else if(BlockUtil.getBlockDistanceXZ(result.get().getEventLocation(), location) > BlockUtil.getBlockDistanceXZ(raidEvent.getEventLocation(), location))
                 {
                     result = Optional.of(raidEvent);
                 }

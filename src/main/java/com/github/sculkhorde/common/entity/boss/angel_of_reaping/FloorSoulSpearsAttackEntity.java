@@ -3,7 +3,7 @@ package com.github.sculkhorde.common.entity.boss.angel_of_reaping;
 import com.github.sculkhorde.common.entity.boss.SpecialEffectEntity;
 import com.github.sculkhorde.core.ModEntities;
 import com.github.sculkhorde.core.ModSounds;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.SoundUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.core.particles.ParticleTypes;
@@ -47,7 +47,7 @@ public class FloorSoulSpearsAttackEntity extends SpecialEffectEntity implements 
         if (targetEntity.isAlive() && !targetEntity.isInvulnerable() && targetEntity != livingentity)
         {
 
-            float finalDamage = 6.0F + (EntityAlgorithms.getStrengthOfLivingEntity(getOwner()) * 2);
+            float finalDamage = 6.0F + (EntityUtil.getStrengthOfLivingEntity(getOwner()) * 2);
 
             if (livingentity == null)
             {
@@ -60,14 +60,14 @@ public class FloorSoulSpearsAttackEntity extends SpecialEffectEntity implements 
                 return;
             }
 
-            if(EntityAlgorithms.isSculkLivingEntity.test(targetEntity))
+            if(EntityUtil.isSculkLivingEntity.test(targetEntity))
             {
                 return;
             }
 
             targetEntity.hurt(this.damageSources().indirectMagic(this, livingentity), finalDamage);
             // Give weakness and levitation
-            EntityAlgorithms.applyEffectToTarget(targetEntity, MobEffects.WEAKNESS, TickUnits.convertMinutesToTicks(1), 0);
+            EntityUtil.applyEffectToTarget(targetEntity, MobEffects.WEAKNESS, TickUnits.convertMinutesToTicks(1), 0);
         }
     }
 

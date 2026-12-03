@@ -3,7 +3,7 @@ package com.github.sculkhorde.common.command;
 import com.github.sculkhorde.core.ModSavedData;
 import com.github.sculkhorde.core.SculkHorde;
 import com.github.sculkhorde.systems.event_system.events.HitSquadEvent.HitSquadEvent;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.PlayerProfileHandler;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
@@ -62,7 +62,7 @@ public class HitSquadCommand implements Command<CommandSourceStack> {
 
             ModSavedData.PlayerProfileEntry playerProfile = PlayerProfileHandler.getOrCreatePlayerProfile(player);
 
-            if(EntityAlgorithms.isInvalidTargetForSculkHorde(playerProfile.getPlayer().get()))
+            if(EntityUtil.isInvalidTargetForSculkHorde(playerProfile.getPlayer().get()))
             {
                 stringBuilder.append("FAILURE, " + player.getScoreboardName() + " is an explicitly denied target.");
                 context.sendFailure(Component.literal(stringBuilder.toString()));

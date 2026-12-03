@@ -4,8 +4,8 @@ import com.github.sculkhorde.common.entity.InfestationPurifierEntity;
 import com.github.sculkhorde.systems.debugger_system.DebuggerSystem;
 import com.github.sculkhorde.systems.squad_system.Squad;
 import com.github.sculkhorde.systems.squad_system.SquadSystem;
-import com.github.sculkhorde.util.BlockAlgorithms;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.hitboxes.HitboxUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
@@ -20,7 +20,7 @@ import java.util.*;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Predicate;
 
-import static com.github.sculkhorde.util.EntityAlgorithms.*;
+import static com.github.sculkhorde.util.EntityUtil.*;
 
 /**
  * Advanced targeting system for Sculk entities.
@@ -364,7 +364,7 @@ public class TargetParameters
         ArrayList<LivingEntity> result = new ArrayList<>();
         for (LivingEntity target : targetStack.getAllTargets())
         {
-            if (BlockAlgorithms.getBlockDistance(origin, target.blockPosition()) <= distance)
+            if (BlockUtil.getBlockDistance(origin, target.blockPosition()) <= distance)
             {
                 result.add(target);
             }
@@ -424,7 +424,7 @@ public class TargetParameters
     {
 
         // Check explicit deny list
-        if (EntityAlgorithms.isInvalidTargetForSculkHorde(e))
+        if (EntityUtil.isInvalidTargetForSculkHorde(e))
         {
             debugPrint(e, "is explicitly denied.");
             return false;
@@ -526,7 +526,7 @@ public class TargetParameters
             return false;
         }
 
-        if(EntityAlgorithms.isLivingEntityAllyToSculkHorde(e) && !isFilterEnabled(TargetFilter.ALLIED_TO_SCULK_HORDE))
+        if(EntityUtil.isLivingEntityAllyToSculkHorde(e) && !isFilterEnabled(TargetFilter.ALLIED_TO_SCULK_HORDE))
         {
             debugPrint(e, "is allied sculk horde. Denied.");
             return false;
@@ -567,7 +567,7 @@ public class TargetParameters
             return false;
         }
 
-        if (!isHostile && !isSculkLivingEntity.test(e) && !EntityAlgorithms.isLivingEntityAllyToSculkHorde(e) && !isFilterEnabled(TargetFilter.PASSIVE_TO_SCULK))
+        if (!isHostile && !isSculkLivingEntity.test(e) && !EntityUtil.isLivingEntityAllyToSculkHorde(e) && !isFilterEnabled(TargetFilter.PASSIVE_TO_SCULK))
         {
             debugPrint(e, "is passive but we don't target passives. Denied.");
             return false;

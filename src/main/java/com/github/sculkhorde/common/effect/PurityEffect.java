@@ -1,17 +1,14 @@
 package com.github.sculkhorde.common.effect;
 
 import com.github.sculkhorde.core.ModMobEffects;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.EffectCure;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Set;
 
 public class PurityEffect extends MobEffect {
@@ -65,7 +62,7 @@ public class PurityEffect extends MobEffect {
         }
 
         // If Sculk Living Entity, do damage
-        if(EntityAlgorithms.isSculkLivingEntity.test(entity) || EntityAlgorithms.isLivingEntityAllyToSculkHorde(entity))
+        if(EntityUtil.isSculkLivingEntity.test(entity) || EntityUtil.isLivingEntityAllyToSculkHorde(entity))
         {
             entity.hurt(entity.damageSources().magic(), 1);
         }

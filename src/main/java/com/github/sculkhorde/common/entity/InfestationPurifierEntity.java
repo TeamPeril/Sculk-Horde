@@ -3,7 +3,7 @@ package com.github.sculkhorde.common.entity;
 import com.github.sculkhorde.common.entity.infection.CursorSurfacePurifierEntity;
 import com.github.sculkhorde.core.ModConfig;
 import com.github.sculkhorde.core.ModEntities;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -188,17 +188,17 @@ public class InfestationPurifierEntity extends PathfinderMob implements GeoEntit
         tellServerToSpawnCursors();
 
         // Any sculk entity within 10 blocks of the spewer will be set on fire
-        ArrayList<LivingEntity> entities = (ArrayList<LivingEntity>) EntityAlgorithms.getLivingEntitiesInBoundingBox((ServerLevel) level(), this.getBoundingBox().inflate(10));
+        ArrayList<LivingEntity> entities = (ArrayList<LivingEntity>) EntityUtil.getLivingEntitiesInBoundingBox((ServerLevel) level(), this.getBoundingBox().inflate(10));
         for (LivingEntity entity : entities)
         {
-            if (entity != null && EntityAlgorithms.isSculkLivingEntity.test(entity) || EntityAlgorithms.isLivingEntityAllyToSculkHorde(entity))
+            if (entity != null && EntityUtil.isSculkLivingEntity.test(entity) || EntityUtil.isLivingEntityAllyToSculkHorde(entity))
             {
                 // Set entity on fire
                 entity.setRemainingFireTicks((int)(20 * (60)));
                 // Give entity potion effects
-                EntityAlgorithms.applyEffectToTarget(entity, MobEffects.MOVEMENT_SLOWDOWN, 60, 3);
-                EntityAlgorithms.applyEffectToTarget(entity, MobEffects.WEAKNESS, 60, 3);
-                EntityAlgorithms.applyEffectToTarget(entity, MobEffects.POISON, 60, 3);
+                EntityUtil.applyEffectToTarget(entity, MobEffects.MOVEMENT_SLOWDOWN, 60, 3);
+                EntityUtil.applyEffectToTarget(entity, MobEffects.WEAKNESS, 60, 3);
+                EntityUtil.applyEffectToTarget(entity, MobEffects.POISON, 60, 3);
             }
         }
 

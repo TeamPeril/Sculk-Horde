@@ -2,7 +2,7 @@ package com.github.sculkhorde.common.effect;
 
 import com.github.sculkhorde.core.ModMobEffects;
 import com.github.sculkhorde.util.ColorUtil;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.ParticleUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -95,7 +95,7 @@ public class DiseasedAtmosphereEffect extends MobEffect {
         }
         timeOfLastDamageTick = victimEntity.level().getGameTime();
 
-        EntityAlgorithms.doSculkPiercingDamageToEntity(victimEntity, victimEntity, 1 + amp, 1);
+        EntityUtil.doSculkPiercingDamageToEntity(victimEntity, victimEntity, 1 + amp, 1);
         if(victimEntity instanceof ServerPlayer player)
         {
             player.causeFoodExhaustion(4F);

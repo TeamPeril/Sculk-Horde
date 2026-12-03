@@ -10,8 +10,8 @@ import com.github.sculkhorde.core.SculkHorde;
 import com.github.sculkhorde.systems.debugger_system.DebuggerSystem;
 import com.github.sculkhorde.systems.event_system.EventSystem;
 import com.github.sculkhorde.systems.event_system.events.RaidEvent.RaidEvent;
-import com.github.sculkhorde.util.BlockAlgorithms;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -102,7 +102,7 @@ public class SculkPopulationSystem {
                     continue;
                 }
 
-                if(!EntityAlgorithms.isSculkLivingEntity.test((LivingEntity) entity))
+                if(!EntityUtil.isSculkLivingEntity.test((LivingEntity) entity))
                 {
                     continue;
                 }
@@ -166,7 +166,7 @@ public class SculkPopulationSystem {
                 continue;
             }
 
-            boolean isTooFarFromRaid = BlockAlgorithms.getBlockDistance(nearestRaid.get().getRaidLocation(), livingEntity.blockPosition()) > 300;
+            boolean isTooFarFromRaid = BlockUtil.getBlockDistance(nearestRaid.get().getRaidLocation(), livingEntity.blockPosition()) > 300;
 
             if((entity.isIdle() && !entity.isParticipatingInRaid()) || (entity.isParticipatingInRaid() && isTooFarFromRaid))
             {

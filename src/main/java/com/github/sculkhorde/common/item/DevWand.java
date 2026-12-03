@@ -1,11 +1,7 @@
 package com.github.sculkhorde.common.item;
 
-import com.github.sculkhorde.core.SculkHorde;
 import com.github.sculkhorde.systems.SculkPopulationSystem;
-import com.github.sculkhorde.util.BlockAlgorithms;
-import com.github.sculkhorde.util.NodeUtil;
 import com.github.sculkhorde.util.StructureUtil;
-import com.github.sculkhorde.util.WardZoneUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;

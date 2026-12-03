@@ -2,7 +2,7 @@ package com.github.sculkhorde.common.command;
 
 import com.github.sculkhorde.core.SculkHorde;
 import com.github.sculkhorde.systems.gravemind_system.entity_factory.ReinforcementRequest;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import com.github.sculkhorde.common.entity.components.TargetFilter;
 import com.github.sculkhorde.common.entity.components.TargetParameters;
 import com.mojang.brigadier.Command;
@@ -92,7 +92,7 @@ public class SummonReinforcementsCommand implements Command<CommandSourceStack> 
      */
     public boolean isValidSpawnPosition(ServerLevel worldIn, BlockPos pos)
     {
-        boolean isBlockBelowSolid = BlockAlgorithms.isSolid(worldIn, pos.below());
+        boolean isBlockBelowSolid = BlockUtil.isSolid(worldIn, pos.below());
         boolean isBaseBlockReplaceable = worldIn.getBlockState(pos).canBeReplaced(Fluids.WATER);
         boolean isBlockAboveReplaceable = worldIn.getBlockState(pos.above()).canBeReplaced(Fluids.WATER);
 

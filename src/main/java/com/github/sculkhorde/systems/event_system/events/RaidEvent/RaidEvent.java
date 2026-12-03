@@ -2,7 +2,6 @@ package com.github.sculkhorde.systems.event_system.events.RaidEvent;
 
 import com.github.sculkhorde.common.entity.ISculkSmartEntity;
 import com.github.sculkhorde.common.entity.SculkCreeperEntity;
-import com.github.sculkhorde.common.entity.SculkPhantomEntity;
 import com.github.sculkhorde.common.entity.SculkSporeSpewerEntity;
 import com.github.sculkhorde.common.entity.boss.sculk_enderman.SculkEndermanEntity;
 import com.github.sculkhorde.core.*;
@@ -137,7 +136,7 @@ public class RaidEvent extends Event {
     {
         for(BlockPos blownUpPos : getAlreadyBlewUpTargets())
         {
-            if(BlockAlgorithms.getBlockDistanceXZ(blownUpPos, pos) < 4)
+            if(BlockUtil.getBlockDistanceXZ(blownUpPos, pos) < 4)
             {
                 return true;
             }
@@ -306,7 +305,7 @@ public class RaidEvent extends Event {
         int distance = 0;
         for(BlockPos pos : high_priority_targets)
         {
-            int tempDistance = (int) BlockAlgorithms.getBlockDistanceXZ(getRaidLocation(), pos);
+            int tempDistance = (int) BlockUtil.getBlockDistanceXZ(getRaidLocation(), pos);
             if(tempDistance > distance)
             {
                 distance = tempDistance;
@@ -314,7 +313,7 @@ public class RaidEvent extends Event {
         }
         for(BlockPos pos : medium_priority_targets)
         {
-            int tempDistance = (int) BlockAlgorithms.getBlockDistanceXZ(getRaidLocation(), pos);
+            int tempDistance = (int) BlockUtil.getBlockDistanceXZ(getRaidLocation(), pos);
             if(tempDistance > distance)
             {
                 distance = tempDistance;
@@ -588,12 +587,12 @@ public class RaidEvent extends Event {
      */
     public final Predicate<BlockPos> isSpawnTarget = (blockPos) ->
     {
-        return BlockAlgorithms.getBlockDistance(blockPos, raidLocation) > (getCurrentRaidRadius() * 0.75) && BlockAlgorithms.isAreaFlat(getDimension(), blockPos, 2);
+        return BlockUtil.getBlockDistance(blockPos, raidLocation) > (getCurrentRaidRadius() * 0.75) && BlockUtil.isAreaFlat(getDimension(), blockPos, 2);
     };
 
     public final Predicate<BlockPos> isObstructedInvestigateLocationState = (blockPos) ->
     {
-        if(blockSearcher.get().foundTargets.isEmpty() && BlockAlgorithms.getBlockDistance(areaOfInterestEntry.getPosition(), blockPos) > MAXIMUM_RAID_RADIUS)
+        if(blockSearcher.get().foundTargets.isEmpty() && BlockUtil.getBlockDistance(areaOfInterestEntry.getPosition(), blockPos) > MAXIMUM_RAID_RADIUS)
         {
             return true;
         }
@@ -608,7 +607,7 @@ public class RaidEvent extends Event {
             return true;
         }
 
-        return !BlockAlgorithms.isExposedToAir(getDimension(), blockPos);
+        return !BlockUtil.isExposedToAir(getDimension(), blockPos);
     };
 
     public final Predicate<BlockPos> isTargetInvestigateLocationState = (blockPos) ->
@@ -618,8 +617,8 @@ public class RaidEvent extends Event {
                 || getDimension().getBlockState(blockPos).is(ModBlocks.BlockTags.SCULK_RAID_TARGET_MEDIUM_PRIORITY);
 
         // If the target is outside of the current raid radius, increase the raid radius
-        if (isTarget && BlockAlgorithms.getBlockDistance(getAreaOfInterestEntry().getPosition(), blockPos) > getCurrentRaidRadius()) {
-            setCurrentRaidRadius((int) BlockAlgorithms.getBlockDistance(getRaidLocation(), blockPos));
+        if (isTarget && BlockUtil.getBlockDistance(getAreaOfInterestEntry().getPosition(), blockPos) > getCurrentRaidRadius()) {
+            setCurrentRaidRadius((int) BlockUtil.getBlockDistance(getRaidLocation(), blockPos));
             DebuggerSystem.eventDebuggerModule.logError("Raid Radius is now " + getCurrentRaidRadius() + " blocks.");
         }
 
@@ -688,7 +687,7 @@ public class RaidEvent extends Event {
         while (iterator.hasNext()) {
             ServerPlayer player = iterator.next();
             boolean isPlayerInListAlready = getBossEvent().getPlayers().contains(player);
-            boolean isPlayerInRangeOfRaid = BlockAlgorithms.getBlockDistanceXZ(getRaidLocation(), player.blockPosition()) <= Math.max(100, getCurrentRaidRadius() * 2);
+            boolean isPlayerInRangeOfRaid = BlockUtil.getBlockDistanceXZ(getRaidLocation(), player.blockPosition()) <= Math.max(100, getCurrentRaidRadius() * 2);
             if (!isPlayerInListAlready && isPlayerInRangeOfRaid) {
                 getBossEvent().addPlayer(player);
             }
@@ -698,7 +697,7 @@ public class RaidEvent extends Event {
         iterator = getBossEvent().getPlayers().iterator();
         while (iterator.hasNext()) {
             ServerPlayer player = iterator.next();
-            boolean isPlayerInRangeOfRaid = BlockAlgorithms.getBlockDistanceXZ(getRaidLocation(), player.blockPosition()) <= Math.max(100, getCurrentRaidRadius() * 2);
+            boolean isPlayerInRangeOfRaid = BlockUtil.getBlockDistanceXZ(getRaidLocation(), player.blockPosition()) <= Math.max(100, getCurrentRaidRadius() * 2);
             if (!isPlayerInRangeOfRaid) {
                 getBossEvent().removePlayer(player);
                 break;
@@ -892,7 +891,7 @@ public class RaidEvent extends Event {
             getEndermanEntity().get().setScouting(true);
             DebuggerSystem.eventDebuggerModule.logInfo(getClass().getSimpleName() + " | Sculk Enderman Scouting at " + getAreaOfInterestEntry().getPosition().toShortString() + " in the " + getDimensionResourceKey() + " for " + ModConfig.SERVER.sculk_raid_enderman_scouting_duration_minutes.get() + " minutes");
             announceToPlayersInRange(Component.literal("A Sculk Enderman is scouting out a possible raid location at " + areaOfInterestEntry.getPosition().toShortString() + " in the " + getFormattedDimension(getDimensionResourceKey()) +  ". Kill it to stop the raid from happening!"), getCurrentRaidRadius() * 8);
-            EntityAlgorithms.applyEffectToTarget(getEndermanEntity().get(), MobEffects.GLOWING, TickUnits.convertMinutesToTicks(15), 0);
+            EntityUtil.applyEffectToTarget(getEndermanEntity().get(), MobEffects.GLOWING, TickUnits.convertMinutesToTicks(15), 0);
             SoundUtil.playSoundForEveryPlayer(getDimension(), ModSounds.RAID_SCOUT_SOUND.get());
 
             //Spawn Sculk Phantoms
@@ -1154,7 +1153,7 @@ public class RaidEvent extends Event {
         int distanceXBetweenRaidCenterAndSpawnPos = Math.abs(getRaidCenter().getX() - getSpawnLocation().getX());
         int distanceZBetweenRaidCenterAndSpawnPos = Math.abs(getRaidCenter().getZ() - getSpawnLocation().getZ());
         int lengthInBlocks = Math.max(distanceXBetweenRaidCenterAndSpawnPos, distanceZBetweenRaidCenterAndSpawnPos) * 2;
-        int chunkLength = BlockAlgorithms.convertBlockLengthToChunkLength(lengthInBlocks);
+        int chunkLength = BlockUtil.convertBlockLengthToChunkLength(lengthInBlocks);
 
         BlockEntityChunkLoaderHelper.getChunkLoaderHelper().removeRequestsWithOwner(getRaidCenter(), getDimension());
         BlockEntityChunkLoaderHelper.getChunkLoaderHelper().createChunkLoadRequestSquare(getDimension(), getRaidCenter(), chunkLength, 2, TickUnits.convertHoursToTicks(1));
@@ -1199,7 +1198,7 @@ public class RaidEvent extends Event {
         ArrayList<BlockPos> allTargets = new ArrayList<>();
         allTargets.addAll(getHighPriorityTargets());
         allTargets.addAll(getMediumPriorityTargets());
-        setRaidCenter(BlockAlgorithms.getCentroid(allTargets));
+        setRaidCenter(BlockUtil.getCentroid(allTargets));
     }
 
     protected void initializeBlockSearcherForSpawnSearch(int searchIterationsPerTick, int maxTargets)
@@ -1256,7 +1255,7 @@ public class RaidEvent extends Event {
             raidParticipant.setParticipatingInRaid(true);
             ((Mob)raidParticipant).setPos(spawnLocation.getX(), spawnLocation.getY() + 1, spawnLocation.getZ());
             getDimension().addFreshEntity((Entity) raidParticipant);
-            EntityAlgorithms.applyEffectToTarget(((Mob) raidParticipant), MobEffects.GLOWING, TickUnits.convertMinutesToTicks(15), 0);
+            EntityUtil.applyEffectToTarget(((Mob) raidParticipant), MobEffects.GLOWING, TickUnits.convertMinutesToTicks(15), 0);
         });
     }
 
@@ -1589,7 +1588,7 @@ public class RaidEvent extends Event {
 
             // 2. Check the distance
             // The distanceSq() method returns the squared distance, matching radiusSqr
-            if (BlockAlgorithms.getBlockDistanceXZ(player.blockPosition(), getEventLocation()) <= radiusSqr) {
+            if (BlockUtil.getBlockDistanceXZ(player.blockPosition(), getEventLocation()) <= radiusSqr) {
 
                 // 3. Send the message
                 // Use ChatType.SYSTEM for a non-chat message that cannot be disabled easily

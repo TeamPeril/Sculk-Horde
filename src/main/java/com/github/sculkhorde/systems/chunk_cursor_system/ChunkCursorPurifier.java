@@ -1,17 +1,10 @@
 package com.github.sculkhorde.systems.chunk_cursor_system;
 
-import com.github.sculkhorde.core.ModConfig;
 import com.github.sculkhorde.systems.infestation_systems.block_infestation_system.BlockInfestationSystem;
 import com.github.sculkhorde.systems.cursor_system.VirtualCursor;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.level.block.ComposterBlock;
-import net.minecraft.world.phys.AABB;
-
-import java.util.List;
 
 public class ChunkCursorPurifier extends ChunkCursorBase<ChunkCursorPurifier> {
 
@@ -53,7 +46,7 @@ public class ChunkCursorPurifier extends ChunkCursorBase<ChunkCursorPurifier> {
             totalObstructions = 0;
         }
 
-        if (!BlockAlgorithms.isExposedToAir(serverLevel, pos)) {
+        if (!BlockUtil.isExposedToAir(serverLevel, pos)) {
             totalObstructions++;
         }
 

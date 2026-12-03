@@ -7,7 +7,7 @@ import com.github.sculkhorde.core.ModBlocks;
 import com.github.sculkhorde.core.ModConfig;
 import com.github.sculkhorde.core.SculkHorde;
 import com.github.sculkhorde.systems.infestation_systems.block_infestation_system.BlockInfestationSystem;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -72,11 +72,11 @@ public class ChunkCursorHelper {
         }
 
         // Convert Block
-        BlockAlgorithms.setBlockCursor(world, targetPos, getNormalVariant);
+        BlockUtil.setBlockCursor(world, targetPos, getNormalVariant);
 
         if(BlockInfestationSystem.shouldBeRemovedFromAboveBlock.test(world.getBlockState(targetPos.above())))
         {
-            BlockAlgorithms.setBlockCursor(world, targetPos.above(), Blocks.AIR.defaultBlockState());
+            BlockUtil.setBlockCursor(world, targetPos.above(), Blocks.AIR.defaultBlockState());
         }
 
         if (!noGrass) {
@@ -84,7 +84,7 @@ public class ChunkCursorHelper {
             boolean canCuredBlockSustainPlant = world.getBlockState(targetPos).isFaceSturdy(world, targetPos, Direction.UP);
 
             if(rand.nextBoolean() && canCuredBlockSustainPlant && world.getBlockState(targetPos.above()).isAir()) {
-                BlockAlgorithms.setBlockCursor(world, targetPos.above(), Blocks.GRASS_BLOCK.defaultBlockState());
+                BlockUtil.setBlockCursor(world, targetPos.above(), Blocks.GRASS_BLOCK.defaultBlockState());
             }
         }
 
@@ -139,7 +139,7 @@ public class ChunkCursorHelper {
         //Given random chance and the target location can see the sky, create a sculk hive
         if(r.nextInt(50000) <= 1 && canSpawnBeehive(world, targetPos)) {
             DebuggerSystem.eventDebuggerModule.logInfo("Spawning Beehive at: " + targetPos);
-            BlockAlgorithms.setBlockCursor(world, targetPos, ModBlocks.SCULK_BEE_NEST_BLOCK.get().defaultBlockState());
+            BlockUtil.setBlockCursor(world, targetPos, ModBlocks.SCULK_BEE_NEST_BLOCK.get().defaultBlockState());
             SculkBeeNestBlockEntity nest = (SculkBeeNestBlockEntity) world.getBlockEntity(targetPos);
 
             //Add bees
@@ -173,13 +173,13 @@ public class ChunkCursorHelper {
             // If block is water loggable and in water and can survive, then place
             if (canBlockBeWaterLogged && fluidStateAtTargetPos.getType() == Fluids.WATER && blockState.canSurvive(world, targetPos)) {
                 blockState.setValue(BlockStateProperties.WATERLOGGED, true); // This line doesn't work to set water logged
-                BlockAlgorithms.setBlockCursor(world, targetPos, blockState);
-                BlockAlgorithms.setBlockCursor(world, targetPos, world.getBlockState(targetPos).setValue(BlockStateProperties.WATERLOGGED, true)); // This one does though
+                BlockUtil.setBlockCursor(world, targetPos, blockState);
+                BlockUtil.setBlockCursor(world, targetPos, world.getBlockState(targetPos).setValue(BlockStateProperties.WATERLOGGED, true)); // This one does though
             }
 
             //If block below target is valid and the target can be replaced by water and target is not waterloggable
             else if (belowBlockState.isFaceSturdy(world, blockBelow, Direction.UP) && blockState.canSurvive(world, targetPos) && (world.getBlockState(targetPos).isAir() || world.getBlockState(targetPos).is(Blocks.SNOW))) {
-                BlockAlgorithms.setBlockCursor(world, targetPos, blockState);
+                BlockUtil.setBlockCursor(world, targetPos, blockState);
             }
         }
 

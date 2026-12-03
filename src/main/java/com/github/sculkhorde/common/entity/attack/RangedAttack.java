@@ -1,7 +1,7 @@
 package com.github.sculkhorde.common.entity.attack;
 
 import com.github.sculkhorde.common.entity.projectile.CustomItemProjectileEntity;
-import com.github.sculkhorde.util.ProjectileHelper;
+import com.github.sculkhorde.util.ProjectileUtil;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
@@ -65,7 +65,7 @@ public abstract class RangedAttack {
         if (d3 > 40.0)
             return;
         double velocity = 1.6;
-        d1 = ProjectileHelper.computeY(d3, d1, velocity, projectile.getY(), targetEntity.getY(), targetEntity.getEyeY()-targetEntity.getY());
+        d1 = ProjectileUtil.computeY(d3, d1, velocity, projectile.getY(), targetEntity.getY(), targetEntity.getEyeY()-targetEntity.getY());
         float inaccuracy = 0.0F;
 
         projectile.shoot(d0, d1, d2, (float) velocity, inaccuracy);

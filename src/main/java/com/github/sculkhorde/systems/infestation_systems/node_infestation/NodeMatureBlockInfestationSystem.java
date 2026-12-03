@@ -4,9 +4,9 @@ import com.github.sculkhorde.common.blockentity.SculkNodeBlockEntity;
 import com.github.sculkhorde.common.effect.DiseasedAtmosphereEffect;
 import com.github.sculkhorde.core.ModConfig;
 import com.github.sculkhorde.systems.gravemind_system.Gravemind;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import com.github.sculkhorde.util.ChunkLoading.BlockEntityChunkLoaderHelper;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.InfestationUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.core.BlockPos;
@@ -75,11 +75,11 @@ public class NodeMatureBlockInfestationSystem {
         timeOfLastDiseasedAtmosphereTick = parent.getLevel().getGameTime();
 
         for (Player player : ServerLifecycleHooks.getCurrentServer().getPlayerList().getPlayers()) {
-            if (EntityAlgorithms.isInvalidTargetForSculkHorde(player)) {
+            if (EntityUtil.isInvalidTargetForSculkHorde(player)) {
                 continue;
             }
 
-            if (BlockAlgorithms.getBlockDistance(player.blockPosition(), parent.getBlockPos()) < currentBlockInfestationRadius) {
+            if (BlockUtil.getBlockDistance(player.blockPosition(), parent.getBlockPos()) < currentBlockInfestationRadius) {
                 DiseasedAtmosphereEffect.applyToEntity(player, TickUnits.convertSecondsToTicks(30));
             }
         }
@@ -174,7 +174,7 @@ public class NodeMatureBlockInfestationSystem {
         for (BlockPos pos : chunk) {
 
             float chanceOfSuccess = 100.0F;
-            float distanceFromCenter = BlockAlgorithms.getBlockDistanceXZ(pos, parent.getBlockPos());
+            float distanceFromCenter = BlockUtil.getBlockDistanceXZ(pos, parent.getBlockPos());
             float distanceToEdge = Gravemind.MINIMUM_DISTANCE_BETWEEN_NODES - distanceFromCenter;
 
             if(distanceToEdge <= 100)

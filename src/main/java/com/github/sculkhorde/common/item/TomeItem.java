@@ -1,6 +1,6 @@
 package com.github.sculkhorde.common.item;
 
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.PlayerProfileHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
@@ -55,7 +55,7 @@ public abstract class TomeItem extends Item {
 	public InteractionResultHolder<ItemStack> use(Level worldIn, Player playerIn, InteractionHand handIn)
 	{
 		ItemStack itemstack = playerIn.getItemInHand(handIn);
-		BlockPos targetPos = EntityAlgorithms.playerTargetBlockPos(playerIn, false);
+		BlockPos targetPos = EntityUtil.playerTargetBlockPos(playerIn, false);
 
 		if(worldIn.isClientSide())
 		{

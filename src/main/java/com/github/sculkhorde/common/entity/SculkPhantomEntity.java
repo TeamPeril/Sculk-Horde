@@ -6,10 +6,10 @@ import com.github.sculkhorde.core.ModConfig;
 import com.github.sculkhorde.core.ModEntities;
 import com.github.sculkhorde.core.ModMobEffects;
 import com.github.sculkhorde.core.SculkHorde;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import com.github.sculkhorde.util.ChunkLoading.EntityChunkLoaderHelper;
 import com.github.sculkhorde.util.DifficultyUtil;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -423,7 +423,7 @@ public class SculkPhantomEntity extends FlyingMob implements GeoEntity, ISculkSm
             level().addFreshEntity(corpse);
 
             // Give spore spewer slow falling
-            EntityAlgorithms.applyEffectToTarget(corpse, MobEffects.SLOW_FALLING, TickUnits.convertSecondsToTicks(20), 0);
+            EntityUtil.applyEffectToTarget(corpse, MobEffects.SLOW_FALLING, TickUnits.convertSecondsToTicks(20), 0);
         }));
     }
 
@@ -451,7 +451,7 @@ public class SculkPhantomEntity extends FlyingMob implements GeoEntity, ISculkSm
             }
 
             // If less than 200 blocks from spawn point, do not explode.
-            if(BlockAlgorithms.getBlockDistanceXZ(blockPosition(), BlockPos.containing(spawnPoint)) < 200)
+            if(BlockUtil.getBlockDistanceXZ(blockPosition(), BlockPos.containing(spawnPoint)) < 200)
             {
                 return false;
             }
@@ -459,15 +459,15 @@ public class SculkPhantomEntity extends FlyingMob implements GeoEntity, ISculkSm
             lastTimeOfCheck = level().getGameTime();
 
             //Spawn Bounding Box on floor and check for mobs
-            BlockPos groundBlockPos = BlockAlgorithms.getGroundBlockPos(level(), blockPosition(), level().getMaxBuildHeight());
+            BlockPos groundBlockPos = BlockUtil.getGroundBlockPos(level(), blockPosition(), level().getMaxBuildHeight());
 
             // Find any non-sculk mobs in the area
-            List<LivingEntity> nearbyMobs = EntityAlgorithms.getAllLivingEntitiesAtBlockPos((ServerLevel) level(), groundBlockPos, mobCheckRadius);
+            List<LivingEntity> nearbyMobs = EntityUtil.getAllLivingEntitiesAtBlockPos((ServerLevel) level(), groundBlockPos, mobCheckRadius);
 
 
             for(LivingEntity mob : nearbyMobs)
             {
-                if(EntityAlgorithms.isSculkLivingEntity.test(mob))
+                if(EntityUtil.isSculkLivingEntity.test(mob))
                 {
                     return false;
                 }
@@ -548,14 +548,14 @@ public class SculkPhantomEntity extends FlyingMob implements GeoEntity, ISculkSm
 
             if(searchPositions.isEmpty())
             {
-                searchPositions = BlockAlgorithms.getPointsOnCircumference(blockPosition(), MAX_ATTEMPTS, currentCircleRadius);
+                searchPositions = BlockUtil.getPointsOnCircumference(blockPosition(), MAX_ATTEMPTS, currentCircleRadius);
                 Collections.shuffle(searchPositions);
                 currentCircleRadius += CIRCLE_RADIUS_INCREASE;
             }
 
             for(BlockPos searchPos : searchPositions)
             {
-                BlockPos groundBlockPos = BlockAlgorithms.getGroundBlockPos(level(), searchPos, level().getMaxBuildHeight());
+                BlockPos groundBlockPos = BlockUtil.getGroundBlockPos(level(), searchPos, level().getMaxBuildHeight());
                 BlockPos potentialNewAnchorPoint = groundBlockPos.above(20);
                 if(isAnchorPosValid(potentialNewAnchorPoint))
                 {
@@ -640,20 +640,20 @@ public class SculkPhantomEntity extends FlyingMob implements GeoEntity, ISculkSm
 
                 if(DifficultyUtil.isCurrentDifficultyGreaterThanEasy())
                 {
-                    EntityAlgorithms.reducePurityEffectDuration(target, TickUnits.convertMinutesToTicks(1));
+                    EntityUtil.reducePurityEffectDuration(target, TickUnits.convertMinutesToTicks(1));
                 }
 
                 if(DifficultyUtil.isCurrentDifficultyEasy())
                 {
-                    EntityAlgorithms.applyEffectToTarget(target, ModMobEffects.SCULK_INFECTION, TickUnits.convertSecondsToTicks(30), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
+                    EntityUtil.applyEffectToTarget(target, ModMobEffects.SCULK_INFECTION, TickUnits.convertSecondsToTicks(30), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
                 }
                 else if(DifficultyUtil.isCurrentDifficultyNormal())
                 {
-                    EntityAlgorithms.applyEffectToTarget(target, ModMobEffects.DISEASED_CYSTS, TickUnits.convertSecondsToTicks(10), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
+                    EntityUtil.applyEffectToTarget(target, ModMobEffects.DISEASED_CYSTS, TickUnits.convertSecondsToTicks(10), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
                 }
                 else if(DifficultyUtil.isCurrentDifficultyHard())
                 {
-                    EntityAlgorithms.applyEffectToTarget(target, ModMobEffects.DISEASED_CYSTS, TickUnits.convertSecondsToTicks(15), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
+                    EntityUtil.applyEffectToTarget(target, ModMobEffects.DISEASED_CYSTS, TickUnits.convertSecondsToTicks(15), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
                 }
 
 

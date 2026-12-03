@@ -8,8 +8,8 @@ import com.github.sculkhorde.core.ModSavedData;
 import com.github.sculkhorde.core.ModSounds;
 import com.github.sculkhorde.core.SculkHorde;
 import com.github.sculkhorde.systems.path_builder_system.BuiltPath;
-import com.github.sculkhorde.util.BlockAlgorithms;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.SoundUtil;
 import com.github.sculkhorde.util.TickUnits;
 import com.github.sculkhorde.util.hitboxes.HitboxUtil;
@@ -219,7 +219,7 @@ public class SculkGhastEntity extends FlyingMob implements GeoEntity, ISculkSmar
             return false;
         }
 
-        if(!EntityAlgorithms.isSculkLivingEntity.test((entity)) && !EntityAlgorithms.isLivingEntityAllyToSculkHorde(entity))
+        if(!EntityUtil.isSculkLivingEntity.test((entity)) && !EntityUtil.isLivingEntityAllyToSculkHorde(entity))
         {
             return false;
         }
@@ -621,7 +621,7 @@ public class SculkGhastEntity extends FlyingMob implements GeoEntity, ISculkSmar
             super.start();
 
             if(getTarget() != null) { navigation.moveTo(getTarget(), 1.0F);}
-            stagingArea = BlockAlgorithms.getGroundBlockPosUnderEntity(level(), SculkGhastEntity.this).above(5);
+            stagingArea = BlockUtil.getGroundBlockPosUnderEntity(level(), SculkGhastEntity.this).above(5);
         }
 
 
@@ -636,7 +636,7 @@ public class SculkGhastEntity extends FlyingMob implements GeoEntity, ISculkSmar
             }
 
             float pathRecalculationCooldown;
-            float distanceFromStagingArea= BlockAlgorithms.getBlockDistance(stagingArea, blockPosition());
+            float distanceFromStagingArea= BlockUtil.getBlockDistance(stagingArea, blockPosition());
 
             if(distanceFromStagingArea > requiredDistance)
             {
@@ -722,7 +722,7 @@ public class SculkGhastEntity extends FlyingMob implements GeoEntity, ISculkSmar
             if(level().getGameTime() - timeOfLastSearch >= MOB_SEARCH_COOLDOWN)
             {
                 AABB searchBox = HitboxUtil.createBoundingBoxCubeAtBlockPos(position(), 128);
-                targets = EntityAlgorithms.getEntitiesInBoundingBox((ServerLevel) level(), searchBox, canStoreMobPredicate);
+                targets = EntityUtil.getEntitiesInBoundingBox((ServerLevel) level(), searchBox, canStoreMobPredicate);
                 timeOfLastSearch = level().getGameTime();
             }
 
@@ -792,7 +792,7 @@ public class SculkGhastEntity extends FlyingMob implements GeoEntity, ISculkSmar
 
             Mob target = (Mob) targets.get(0);
 
-            float distanceFromTarget = EntityAlgorithms.getDistanceBetweenEntities(SculkGhastEntity.this, target);
+            float distanceFromTarget = EntityUtil.getDistanceBetweenEntities(SculkGhastEntity.this, target);
 
             if(isTimeToResetPathCooldown)
             {
@@ -952,7 +952,7 @@ public class SculkGhastEntity extends FlyingMob implements GeoEntity, ISculkSmar
             Vec3 target = Vec3.atCenterOf(next);
 
             // if we're close enough to the next step, advance
-            if (BlockAlgorithms.getBlockDistance(ghast.blockPosition(), BlockPos.containing(target)) <= proximity) {
+            if (BlockUtil.getBlockDistance(ghast.blockPosition(), BlockPos.containing(target)) <= proximity) {
                 boolean advanced = p.advanceToNextStep();
                 if (!advanced && p.isPathComplete()) {
                     // finished

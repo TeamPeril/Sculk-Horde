@@ -3,7 +3,7 @@ package com.github.sculkhorde.common.entity.boss.angel_of_reaping;
 import com.github.sculkhorde.common.entity.boss.SpecialEffectEntity;
 import com.github.sculkhorde.core.ModEntities;
 import com.github.sculkhorde.core.ModSounds;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -65,7 +65,7 @@ public class SoulBlastAttackEntity extends SpecialEffectEntity implements GeoEnt
             return entityIsPushable;
         };
 
-        List<Entity> pushAwayList = EntityAlgorithms.getEntitiesInBoundingBox((ServerLevel) level(), this.getBoundingBox().inflate(range, range, range), predicate);
+        List<Entity> pushAwayList = EntityUtil.getEntitiesInBoundingBox((ServerLevel) level(), this.getBoundingBox().inflate(range, range, range), predicate);
 
         float pushAwayStrength = 0.3f; // Increased push strength for better outwards effect
         float pushUpStrength = 0.1f;   // Separate push up strength for vertical component.
@@ -114,7 +114,7 @@ public class SoulBlastAttackEntity extends SpecialEffectEntity implements GeoEnt
                 continue;
             }
 
-            float finalDamage = 5 + (EntityAlgorithms.getStrengthOfLivingEntity(getOwner()) * 2);
+            float finalDamage = 5 + (EntityUtil.getStrengthOfLivingEntity(getOwner()) * 2);
 
             if(getOwner() != null)
             {

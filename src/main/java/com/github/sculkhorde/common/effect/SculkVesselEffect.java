@@ -1,8 +1,8 @@
 package com.github.sculkhorde.common.effect;
 
 import com.github.sculkhorde.core.ModSavedData;
-import com.github.sculkhorde.util.BlockAlgorithms;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.NodeUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.server.level.ServerLevel;
@@ -53,12 +53,12 @@ public class SculkVesselEffect extends MobEffect {
             return false;
         }
 
-        boolean isInSameDimension = BlockAlgorithms.areTheseDimensionsEqual((ServerLevel) entity.level(), nearestNode.get().getDimension());
-        boolean inRangeOfNode = BlockAlgorithms.getBlockDistance(entity.blockPosition(), nearestNode.get().getPosition()) <= 200;
+        boolean isInSameDimension = BlockUtil.areTheseDimensionsEqual((ServerLevel) entity.level(), nearestNode.get().getDimension());
+        boolean inRangeOfNode = BlockUtil.getBlockDistance(entity.blockPosition(), nearestNode.get().getPosition()) <= 200;
         if(isInSameDimension && inRangeOfNode)
         {
-            EntityAlgorithms.applyEffectToTarget(entity, MobEffects.MOVEMENT_SPEED, TickUnits.convertMinutesToTicks(2), 0);
-            EntityAlgorithms.applyEffectToTarget(entity, MobEffects.DAMAGE_BOOST, TickUnits.convertMinutesToTicks(2), 0);
+            EntityUtil.applyEffectToTarget(entity, MobEffects.MOVEMENT_SPEED, TickUnits.convertMinutesToTicks(2), 0);
+            EntityUtil.applyEffectToTarget(entity, MobEffects.DAMAGE_BOOST, TickUnits.convertMinutesToTicks(2), 0);
         }
         return true;
 

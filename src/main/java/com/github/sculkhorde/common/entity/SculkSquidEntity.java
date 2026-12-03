@@ -8,7 +8,7 @@ import com.github.sculkhorde.common.entity.goal.*;
 import com.github.sculkhorde.core.ModMobEffects;
 import com.github.sculkhorde.core.SculkHorde;
 import com.github.sculkhorde.util.DifficultyUtil;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -186,7 +186,7 @@ public class SculkSquidEntity extends WaterAnimal implements GeoEntity, ISculkSm
 
             if(getTarget() != null)
             {
-                EntityAlgorithms.applyEffectToTarget(getTarget(), MobEffects.GLOWING, TickUnits.convertSecondsToTicks(10), 0);
+                EntityUtil.applyEffectToTarget(getTarget(), MobEffects.GLOWING, TickUnits.convertSecondsToTicks(10), 0);
             }
 
             return InteractionResult.PASS;
@@ -402,7 +402,7 @@ public class SculkSquidEntity extends WaterAnimal implements GeoEntity, ISculkSm
 
         @Override
         public void start() {
-            EntityAlgorithms.applyEffectToTarget(mob, MobEffects.MOVEMENT_SPEED, TickUnits.convertSecondsToTicks(CHARGE_DURATION), 4);
+            EntityUtil.applyEffectToTarget(mob, MobEffects.MOVEMENT_SPEED, TickUnits.convertSecondsToTicks(CHARGE_DURATION), 4);
             lastTimeOfAttack = level().getGameTime();
             attackStartTime = level().getGameTime();
             triggerAnim("boost_controller", "boost");
@@ -434,21 +434,21 @@ public class SculkSquidEntity extends WaterAnimal implements GeoEntity, ISculkSm
 
                 if(DifficultyUtil.isCurrentDifficultyEasy())
                 {
-                    EntityAlgorithms.applyEffectToTarget(target, SculkMiteEntity.INFECT_EFFECT, TickUnits.convertSecondsToTicks(60), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
+                    EntityUtil.applyEffectToTarget(target, SculkMiteEntity.INFECT_EFFECT, TickUnits.convertSecondsToTicks(60), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
                 }
                 else if(DifficultyUtil.isCurrentDifficultyNormal())
                 {
-                    EntityAlgorithms.applyEffectToTarget(target, SculkMiteEntity.INFECT_EFFECT, TickUnits.convertSecondsToTicks(40), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
+                    EntityUtil.applyEffectToTarget(target, SculkMiteEntity.INFECT_EFFECT, TickUnits.convertSecondsToTicks(40), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
                 }
                 else if(DifficultyUtil.isCurrentDifficultyHard())
                 {
-                    EntityAlgorithms.applyEffectToTarget(target, SculkMiteEntity.INFECT_EFFECT, TickUnits.convertSecondsToTicks(30), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
+                    EntityUtil.applyEffectToTarget(target, SculkMiteEntity.INFECT_EFFECT, TickUnits.convertSecondsToTicks(30), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
                 }
             }
 
             if(this.mob instanceof SculkSquidEntity squid && DifficultyUtil.isCurrentDifficultyHard())
             {
-                EntityAlgorithms.applyEffectToTarget(target, MobEffects.BLINDNESS, TickUnits.convertSecondsToTicks(3), 0);
+                EntityUtil.applyEffectToTarget(target, MobEffects.BLINDNESS, TickUnits.convertSecondsToTicks(3), 0);
                 squid.spawnInk();
             }
         }
@@ -502,7 +502,7 @@ public class SculkSquidEntity extends WaterAnimal implements GeoEntity, ISculkSm
 
             if(targetMob.getHealth() < ATTACK_DAMAGE)
             {
-                EntityAlgorithms.applyEffectToTarget(targetMob, ModMobEffects.SCULK_INFECTION, TickUnits.convertSecondsToTicks(30), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
+                EntityUtil.applyEffectToTarget(targetMob, ModMobEffects.SCULK_INFECTION, TickUnits.convertSecondsToTicks(30), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
                 spawnInk();
             }
             else

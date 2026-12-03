@@ -5,7 +5,7 @@ import com.github.sculkhorde.common.entity.SculkCreeperEntity;
 import com.github.sculkhorde.core.ModBlocks;
 import com.github.sculkhorde.systems.event_system.EventSystem;
 import com.github.sculkhorde.systems.event_system.events.RaidEvent.RaidEvent;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -68,7 +68,7 @@ public class BlowUpPriorityBlockGoal extends MoveToBlockGoal {
             return false;
         }
 
-        if(raidEvent.get().isAreaAlreadyBlownUp(blockPos) && BlockAlgorithms.getBlockDistance(raidEvent.get().getObjectiveLocation(), blockPos) > 3)
+        if(raidEvent.get().isAreaAlreadyBlownUp(blockPos) && BlockUtil.getBlockDistance(raidEvent.get().getObjectiveLocation(), blockPos) > 3)
         {
             return false;
         }
@@ -117,7 +117,7 @@ public class BlowUpPriorityBlockGoal extends MoveToBlockGoal {
             }
 
             // Only advance to next objective if object blown up is
-            if(BlockAlgorithms.getBlockDistanceXZ(removerMob.blockPosition(), event.get().getObjectiveLocation()) < 4)
+            if(BlockUtil.getBlockDistanceXZ(removerMob.blockPosition(), event.get().getObjectiveLocation()) < 4)
             {
                 event.get().advanceToNextObjective();
             }
@@ -198,7 +198,7 @@ public class BlowUpPriorityBlockGoal extends MoveToBlockGoal {
 
     @Override
     protected boolean findNearestBlock() {
-        Optional<BlockPos> optionalTargetBlock = BlockAlgorithms.findBlockInCube((ServerLevel) this.mob.level(), this.mob.blockPosition(), IS_VALID_TARGET, 16);
+        Optional<BlockPos> optionalTargetBlock = BlockUtil.findBlockInCube((ServerLevel) this.mob.level(), this.mob.blockPosition(), IS_VALID_TARGET, 16);
 
         if(optionalTargetBlock.isEmpty())
         {
@@ -213,7 +213,7 @@ public class BlowUpPriorityBlockGoal extends MoveToBlockGoal {
             return false;
         }
 
-        if(raidEvent.get().isAreaAlreadyBlownUp(optionalTargetBlock.get()) && BlockAlgorithms.getBlockDistance(raidEvent.get().getObjectiveLocation(), optionalTargetBlock.get()) > 3)
+        if(raidEvent.get().isAreaAlreadyBlownUp(optionalTargetBlock.get()) && BlockUtil.getBlockDistance(raidEvent.get().getObjectiveLocation(), optionalTargetBlock.get()) > 3)
         {
             return false;
         }

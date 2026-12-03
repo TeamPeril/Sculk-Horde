@@ -2,7 +2,7 @@ package com.github.sculkhorde.common.entity.goal;
 
 import com.github.sculkhorde.common.entity.ISculkSmartEntity;
 import com.github.sculkhorde.core.ModSavedData;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -127,7 +127,7 @@ public class TargetAttacker extends TargetGoal {
 
                 boolean isAlertingSelf = this.mob == mobentity;
                 boolean hasTargetAlready = mobentity.getTarget() != null;
-                boolean isProtector = EntityAlgorithms.isSculkLivingEntity.test(mobentity);
+                boolean isProtector = EntityUtil.isSculkLivingEntity.test(mobentity);
 
                 if(DEBUG_THIS)
                 {

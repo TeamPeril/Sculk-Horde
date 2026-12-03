@@ -7,7 +7,7 @@ import com.github.sculkhorde.common.entity.components.TargetPrioritizer;
 import com.github.sculkhorde.common.entity.goal.*;
 import com.github.sculkhorde.core.*;
 import com.github.sculkhorde.systems.event_system.events.RaidEvent.RaidEvent;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -327,7 +327,7 @@ public class SculkEndermanEntity extends Monster implements GeoEntity, ISculkSma
     {
 
         RaidEvent raidEvent = (RaidEvent) SculkHorde.eventSystem.getEvent(parentEventUUID.get());
-        return BlockAlgorithms.getBlockDistance(raidEvent.getRaidLocation(), this.blockPosition()) <= 32;
+        return BlockUtil.getBlockDistance(raidEvent.getRaidLocation(), this.blockPosition()) <= 32;
     }
 
     private void teleportToRaidLocationIfOutside()

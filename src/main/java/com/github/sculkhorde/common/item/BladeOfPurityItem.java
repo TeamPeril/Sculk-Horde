@@ -2,7 +2,7 @@ package com.github.sculkhorde.common.item;
 
 import com.github.sculkhorde.common.entity.infection.CursorSurfacePurifierEntity;
 import com.github.sculkhorde.core.ModMobEffects;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.TickUnits;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
@@ -13,7 +13,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
@@ -39,9 +38,9 @@ public class BladeOfPurityItem extends SwordItem {
         if(!ownerEntity.level().isClientSide())
         {
             AABB hitbox = targetEntity.getBoundingBox().inflate(5);
-            for(LivingEntity hitEntity: EntityAlgorithms.getEntitiesExceptOwnerInBoundingBox(ownerEntity, (ServerLevel) ownerEntity.level(), hitbox))
+            for(LivingEntity hitEntity: EntityUtil.getEntitiesExceptOwnerInBoundingBox(ownerEntity, (ServerLevel) ownerEntity.level(), hitbox))
             {
-                boolean isSculkLivingEntity = EntityAlgorithms.isSculkLivingEntity.test(hitEntity);
+                boolean isSculkLivingEntity = EntityUtil.isSculkLivingEntity.test(hitEntity);
                 if(isSculkLivingEntity)
                 {
                     // Purify

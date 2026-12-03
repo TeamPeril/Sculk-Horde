@@ -2,7 +2,6 @@ package com.github.sculkhorde.util;
 
 import com.github.sculkhorde.common.block.ISpecialStructurePlacementConditionsBlock;
 import com.github.sculkhorde.core.ModBlocks;
-import com.github.sculkhorde.core.SculkHorde;
 import com.github.sculkhorde.mixin.structures.StructureTemplateAccessor;
 import com.github.sculkhorde.systems.debugger_system.DebuggerSystem;
 import com.google.common.collect.Lists;
@@ -460,7 +459,7 @@ public class StructureUtil {
             StructureTemplate.StructureBlockInfo blockInfo = processedBlockInfoList.get(currentIndex);
             BlockPos placePosition = blockInfo.pos().offset(originOffset.getX(), originOffset.getY(), originOffset.getZ());
 
-            if(doNotPlaceBlocksHereList.contains(placePosition) || BlockAlgorithms.cantBeDestroyedByStructures(world.getLevel(), placePosition))
+            if(doNotPlaceBlocksHereList.contains(placePosition) || BlockUtil.cantBeDestroyedByStructures(world.getLevel(), placePosition))
             {
                 currentIndex += 1;
                 return;

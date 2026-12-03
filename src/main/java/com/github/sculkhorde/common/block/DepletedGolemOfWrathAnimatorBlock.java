@@ -2,7 +2,7 @@ package com.github.sculkhorde.common.block;
 
 import com.github.sculkhorde.core.ModBlocks;
 import com.github.sculkhorde.core.ModItems;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import com.github.sculkhorde.util.ParticleUtil;
 import com.github.sculkhorde.util.SoundUtil;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -110,7 +110,7 @@ public class DepletedGolemOfWrathAnimatorBlock extends Block {
             playerIn.getMainHandItem().grow(-1);
 
             // Convert Back into normal version
-            BlockAlgorithms.setBlockMisc(level, pos, ModBlocks.GOLEM_OF_WRATH_ANIMATOR_BLOCK.get().defaultBlockState());
+            BlockUtil.setBlockMisc(level, pos, ModBlocks.GOLEM_OF_WRATH_ANIMATOR_BLOCK.get().defaultBlockState());
             SoundUtil.playSoundInLevel(level, pos, SoundEvents.RESPAWN_ANCHOR_CHARGE, SoundSource.BLOCKS);
 
             return ItemInteractionResult.CONSUME;

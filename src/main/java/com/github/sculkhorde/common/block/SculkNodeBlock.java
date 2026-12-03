@@ -6,10 +6,8 @@ import com.github.sculkhorde.core.*;
 import com.github.sculkhorde.systems.SculkPopulationSystem;
 import com.github.sculkhorde.systems.debugger_system.DebuggerSystem;
 import com.github.sculkhorde.systems.gravemind_system.Gravemind;
-import com.github.sculkhorde.util.BlockAlgorithms;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import com.github.sculkhorde.util.NodeUtil;
-import com.github.sculkhorde.util.PlayerProfileHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -17,12 +15,10 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
@@ -37,7 +33,6 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -45,7 +40,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Random;
 
-import static com.github.sculkhorde.util.BlockAlgorithms.getBlockDistance;
+import static com.github.sculkhorde.util.BlockUtil.getBlockDistance;
 
 
 /**
@@ -187,7 +182,7 @@ public class SculkNodeBlock extends BaseEntityBlock {
         for (ModSavedData.NodeEntry entry : ModSavedData.getSaveData().getNodeEntries())
         {
             if(!entry.isEntryValid()) { continue; }
-            if(!BlockAlgorithms.areTheseDimensionsEqual(entry.getDimension().dimension(), worldIn.dimension()))
+            if(!BlockUtil.areTheseDimensionsEqual(entry.getDimension().dimension(), worldIn.dimension()))
             {
                 continue;
             }
@@ -202,7 +197,7 @@ public class SculkNodeBlock extends BaseEntityBlock {
             }
         }
 
-        if(BlockAlgorithms.isNearNonWaterFluid(worldIn, positionIn, 5))
+        if(BlockUtil.isNearNonWaterFluid(worldIn, positionIn, 5))
         {
             return false;
         }
@@ -213,7 +208,7 @@ public class SculkNodeBlock extends BaseEntityBlock {
     public static void PlaceNode(ServerLevel level, BlockPos blockPos, boolean movingNode)
     {
         BlockPos newOrigin = new BlockPos(blockPos.getX(), blockPos.getY(), blockPos.getZ());
-        BlockAlgorithms.setBlockStructure(level, newOrigin, ModBlocks.SCULK_NODE_BLOCK.get().defaultBlockState());
+        BlockUtil.setBlockStructure(level, newOrigin, ModBlocks.SCULK_NODE_BLOCK.get().defaultBlockState());
 
         if(!movingNode)
         {
@@ -235,7 +230,7 @@ public class SculkNodeBlock extends BaseEntityBlock {
         int spawnRange = 100;
         int minimumSpawnRange = 50;
         Random rng = new Random();
-        Optional<BlockPos> largestSpaceOrigin = BlockAlgorithms.getLargestAreaAboveBlock(level, origin);
+        Optional<BlockPos> largestSpaceOrigin = BlockUtil.getLargestAreaAboveBlock(level, origin);
 
         if(largestSpaceOrigin.isEmpty())
         {
@@ -332,7 +327,7 @@ public class SculkNodeBlock extends BaseEntityBlock {
 
     public void decayRemainingNodeBlocks(ServerLevel level, BlockPos origin, int searchLength)
     {
-        ArrayList<BlockPos> blocks = BlockAlgorithms.getBlockPosInCube(origin, searchLength, true);
+        ArrayList<BlockPos> blocks = BlockUtil.getBlockPosInCube(origin, searchLength, true);
 
         for(BlockPos pos : blocks)
         {

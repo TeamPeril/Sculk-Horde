@@ -1,7 +1,7 @@
 package com.github.sculkhorde.common.item;
 
 import com.github.sculkhorde.common.entity.InfestationPurifierEntity;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.ForgeEventSubscriber;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
@@ -141,7 +141,7 @@ public class InfestationPurifierItem extends Item {
             }
 
             purifier = new InfestationPurifierEntity(level);
-            EntityAlgorithms.applyEffectToTarget(purifier, MobEffects.GLOWING, Integer.MAX_VALUE, 0);
+            EntityUtil.applyEffectToTarget(purifier, MobEffects.GLOWING, Integer.MAX_VALUE, 0);
             purifier.setPos(spawnPosition.getCenter().x, spawnPosition.getCenter().y, spawnPosition.getCenter().z);
             level.addFreshEntity(purifier);
 

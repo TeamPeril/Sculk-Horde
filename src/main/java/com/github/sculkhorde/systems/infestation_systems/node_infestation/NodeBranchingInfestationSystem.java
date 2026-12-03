@@ -3,7 +3,7 @@ package com.github.sculkhorde.systems.infestation_systems.node_infestation;
 import com.github.sculkhorde.core.ModConfig;
 import com.github.sculkhorde.core.ModSavedData;
 import com.github.sculkhorde.systems.debugger_system.DebuggerSystem;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -77,7 +77,7 @@ public class NodeBranchingInfestationSystem {
         while(checkPosition.getY() < world.getMaxBuildHeight())
         {
             checkPosition.setY(checkPosition.getY() + 1);
-            if(BlockAlgorithms.isSolid(world, checkPosition))
+            if(BlockUtil.isSolid(world, checkPosition))
             {
                 lastKnownSolidBlock = checkPosition.immutable();
             }

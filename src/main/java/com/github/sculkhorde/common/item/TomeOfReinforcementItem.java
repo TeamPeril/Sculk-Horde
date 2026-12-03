@@ -2,7 +2,7 @@ package com.github.sculkhorde.common.item;
 
 import com.github.sculkhorde.core.SculkHorde;
 import com.github.sculkhorde.systems.gravemind_system.entity_factory.ReinforcementRequest;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -14,7 +14,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
@@ -108,7 +107,7 @@ public class TomeOfReinforcementItem extends TomeItem {
 	 */
 	protected static boolean isValidSpawnPosition(ServerLevel worldIn, BlockPos pos)
 	{
-		boolean isBlockBelowSolid = BlockAlgorithms.isSolid(worldIn, pos.below());
+		boolean isBlockBelowSolid = BlockUtil.isSolid(worldIn, pos.below());
 		boolean isBaseBlockReplaceable = worldIn.getBlockState(pos).canBeReplaced(Fluids.WATER);
 		boolean isBlockAboveReplaceable = worldIn.getBlockState(pos.above()).canBeReplaced(Fluids.WATER);
 

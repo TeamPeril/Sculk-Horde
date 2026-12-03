@@ -1,7 +1,7 @@
 package com.github.sculkhorde.systems.cursor_system;
 
 import com.github.sculkhorde.systems.infestation_systems.block_infestation_system.BlockInfestationSystem;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import com.github.sculkhorde.util.ParticleUtil;
 import com.github.sculkhorde.util.PlayerProfileHandler;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -82,7 +82,7 @@ public class VirtualOreMinerCursor extends VirtualCursor{
         for(ItemStack itemstack1 : blockToBreak.getDrops(lootparams$builder)) {
             this.spawnDropAtLocation(itemstack1);
         }
-        BlockAlgorithms.setBlockCursor(level, pos, Blocks.AIR.defaultBlockState());
+        BlockUtil.setBlockCursor(level, pos, Blocks.AIR.defaultBlockState());
         pickaxe.hurtAndBreak(1, (ServerLevel) getLevel(), (ServerPlayer) getOwner().get(), item -> {});
         BlockInfestationSystem.placeSculkVeinAroundBlock((ServerLevel) getLevel(), pos);
     }
@@ -138,7 +138,7 @@ public class VirtualOreMinerCursor extends VirtualCursor{
                 return true;
             }
         }
-        else if(BlockAlgorithms.getBlockDistance(origin, pos) > MAX_RANGE)
+        else if(BlockUtil.getBlockDistance(origin, pos) > MAX_RANGE)
         {
             return true;
         }
@@ -149,7 +149,7 @@ public class VirtualOreMinerCursor extends VirtualCursor{
             return true;
         }
 
-        boolean isBlockNotExposedToAir = !BlockAlgorithms.isExposedToAir((ServerLevel) getLevel(), pos);
+        boolean isBlockNotExposedToAir = !BlockUtil.isExposedToAir((ServerLevel) getLevel(), pos);
 
         if(isBlockNotExposedToAir)
         {

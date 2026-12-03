@@ -47,7 +47,7 @@ public class GhastDeploymentEvent extends Event {
             return false;
         }
 
-        if(EntityAlgorithms.isInvalidTargetForSculkHorde(entity))
+        if(EntityUtil.isInvalidTargetForSculkHorde(entity))
         {
             return false;
         }
@@ -224,7 +224,7 @@ public class GhastDeploymentEvent extends Event {
                     mutablePos.set(x, y, z);
 
                     // Check if the block is air
-                    if (BlockAlgorithms.isReplaceable(getDimension().getBlockState(mutablePos))) {
+                    if (BlockUtil.isReplaceable(getDimension().getBlockState(mutablePos))) {
                         // Check if the position is a valid spawn position
                         if (isValidSpawnPos(mutablePos)) {
                             return Optional.of(mutablePos.immutable());
@@ -242,7 +242,7 @@ public class GhastDeploymentEvent extends Event {
     {
         if(pos == null) { return false; }
 
-        if(!BlockAlgorithms.isAir(getDimension().getBlockState(pos)))
+        if(!BlockUtil.isAir(getDimension().getBlockState(pos)))
         {
             return false;
         }
@@ -279,7 +279,7 @@ public class GhastDeploymentEvent extends Event {
             }
 
 
-            potentialSpawnPoint = BlockAlgorithms.getLargestAreaAboveBlock(getDimension(), cloestNode.get().getPosition());
+            potentialSpawnPoint = BlockUtil.getLargestAreaAboveBlock(getDimension(), cloestNode.get().getPosition());
 
             if(potentialSpawnPoint.isEmpty())
             {
@@ -299,7 +299,7 @@ public class GhastDeploymentEvent extends Event {
         if(pathRequest == null)
         {
             // Define an obstruction predicate: true when the block is non-air
-            Predicate<BlockPos> obstructionPredicate = (pos) -> !BlockAlgorithms.isCubeReplaceable(getDimension(), pos, 5);
+            Predicate<BlockPos> obstructionPredicate = (pos) -> !BlockUtil.isCubeReplaceable(getDimension(), pos, 5);
 
             pathRequest = new PathBuilderRequest(getDimension(), eventLocation, potentialSpawnPoint.get(), 32, obstructionPredicate, null);
             SculkHorde.pathBuilderSystem.addPathBuilderRequest(pathRequest);

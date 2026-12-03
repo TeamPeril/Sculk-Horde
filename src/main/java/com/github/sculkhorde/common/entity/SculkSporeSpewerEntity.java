@@ -1,6 +1,5 @@
 package com.github.sculkhorde.common.entity;
 
-import com.github.sculkhorde.common.entity.boss.sculk_enderman.SculkEndermanEntity;
 import com.github.sculkhorde.common.entity.components.TargetFilter;
 import com.github.sculkhorde.common.entity.components.TargetParameters;
 import com.github.sculkhorde.common.entity.goal.TargetAttacker;
@@ -8,7 +7,7 @@ import com.github.sculkhorde.core.*;
 import com.github.sculkhorde.systems.cursor_system.CursorSystem;
 import com.github.sculkhorde.systems.cursor_system.VirtualSurfaceInfestorCursor;
 import com.github.sculkhorde.util.DifficultyUtil;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -219,7 +218,7 @@ public class SculkSporeSpewerEntity extends Monster implements GeoEntity, ISculk
         {
             lastInfectionTime = level().getGameTime();
             // Any entity within 10 blocks of the spewer will be infected
-            ArrayList<LivingEntity> entities = (ArrayList<LivingEntity>) EntityAlgorithms.getNonSculkEntitiesAtBlockPos((ServerLevel) level(), this.blockPosition(), 10);
+            ArrayList<LivingEntity> entities = (ArrayList<LivingEntity>) EntityUtil.getNonSculkEntitiesAtBlockPos((ServerLevel) level(), this.blockPosition(), 10);
             for (LivingEntity victim : entities)
             {
                 if(!((ISculkSmartEntity) this).getTargetParameters().isEntityValidSculkHordeTarget(victim))
@@ -229,21 +228,21 @@ public class SculkSporeSpewerEntity extends Monster implements GeoEntity, ISculk
 
                 if(DifficultyUtil.isCurrentDifficultyGreaterThanEasy())
                 {
-                    EntityAlgorithms.reducePurityEffectDuration(victim, TickUnits.convertMinutesToTicks(1));
-                    EntityAlgorithms.applyEffectToTarget(victim, ModMobEffects.SCULK_LURE, TickUnits.convertMinutesToTicks(10), 0);
+                    EntityUtil.reducePurityEffectDuration(victim, TickUnits.convertMinutesToTicks(1));
+                    EntityUtil.applyEffectToTarget(victim, ModMobEffects.SCULK_LURE, TickUnits.convertMinutesToTicks(10), 0);
                 }
 
                 if(DifficultyUtil.isCurrentDifficultyEasy())
                 {
-                    EntityAlgorithms.applyEffectToTarget(victim, SculkMiteEntity.INFECT_EFFECT, TickUnits.convertSecondsToTicks(60), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
+                    EntityUtil.applyEffectToTarget(victim, SculkMiteEntity.INFECT_EFFECT, TickUnits.convertSecondsToTicks(60), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
                 }
                 else if(DifficultyUtil.isCurrentDifficultyNormal())
                 {
-                    EntityAlgorithms.applyEffectToTarget(victim, SculkMiteEntity.INFECT_EFFECT, TickUnits.convertSecondsToTicks(40), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
+                    EntityUtil.applyEffectToTarget(victim, SculkMiteEntity.INFECT_EFFECT, TickUnits.convertSecondsToTicks(40), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
                 }
                 else if(DifficultyUtil.isCurrentDifficultyHard())
                 {
-                    EntityAlgorithms.applyEffectToTarget(victim, ModMobEffects.DISEASED_CYSTS, TickUnits.convertSecondsToTicks(30), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
+                    EntityUtil.applyEffectToTarget(victim, ModMobEffects.DISEASED_CYSTS, TickUnits.convertSecondsToTicks(30), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
                 }
             }
         }

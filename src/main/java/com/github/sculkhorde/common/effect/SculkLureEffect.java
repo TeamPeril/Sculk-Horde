@@ -1,18 +1,15 @@
 package com.github.sculkhorde.common.effect;
 
-import com.github.sculkhorde.core.ModConfig;
 import com.github.sculkhorde.core.ModMobEffects;
 import com.github.sculkhorde.core.ModSavedData;
 import com.github.sculkhorde.systems.event_system.events.GhastDeploymentEvent;
 import com.github.sculkhorde.util.DifficultyUtil;
-import com.github.sculkhorde.util.EntityAlgorithms;
-import com.github.sculkhorde.util.MobProfileUtil;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
@@ -66,7 +63,7 @@ public class SculkLureEffect extends MobEffect {
     public boolean applyEffectTick(LivingEntity entity, int p_19468_) {
 
         if(entity.level().isClientSide()) { return false;}
-        if(EntityAlgorithms.isSculkLivingEntity.test(entity))
+        if(EntityUtil.isSculkLivingEntity.test(entity))
         {
             // Remove effect
             entity.removeEffect(ModMobEffects.SCULK_LURE);

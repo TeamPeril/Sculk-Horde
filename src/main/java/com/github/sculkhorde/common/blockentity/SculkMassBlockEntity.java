@@ -10,7 +10,7 @@ import com.github.sculkhorde.systems.gravemind_system.Gravemind;
 import com.github.sculkhorde.systems.gravemind_system.entity_factory.EntityFactory;
 import com.github.sculkhorde.systems.gravemind_system.entity_factory.EntityFactoryEntry;
 import com.github.sculkhorde.systems.gravemind_system.entity_factory.ReinforcementRequest;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.BlockPos;
@@ -159,7 +159,7 @@ public class SculkMassBlockEntity extends BlockEntity {
         if(!ModConfig.SERVER.block_infestation_enabled.get() || SculkHorde.cursorSystem.isCursorPopulationAtMax())
         {
             ModSavedData.getSaveData().addSculkAccumulatedMass(blockEntity.getStoredSculkMass());
-            BlockAlgorithms.setBlockMisc(level, blockPos, Blocks.AIR.defaultBlockState());
+            BlockUtil.setBlockMisc(level, blockPos, Blocks.AIR.defaultBlockState());
             return;
         }
 
@@ -173,7 +173,7 @@ public class SculkMassBlockEntity extends BlockEntity {
             cursor.get().setMaxTransformations(blockEntity.getStoredSculkMass() * 100);
             cursor.get().setMaxRange(blockEntity.getStoredSculkMass() * 10);
         }
-        BlockAlgorithms.setBlockMisc(level, blockPos, Blocks.AIR.defaultBlockState());
+        BlockUtil.setBlockMisc(level, blockPos, Blocks.AIR.defaultBlockState());
 
     }
 }

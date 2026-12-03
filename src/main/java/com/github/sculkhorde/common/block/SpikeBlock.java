@@ -1,7 +1,7 @@
 package com.github.sculkhorde.common.block;
 
 import com.github.sculkhorde.core.ModMobEffects;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.item.TooltipFlag;
@@ -13,12 +13,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
-import javax.annotation.Nullable;
 import java.util.List;
 
 public class SpikeBlock extends SculkFloraBlock {
@@ -110,7 +108,7 @@ public class SpikeBlock extends SculkFloraBlock {
         }
 
         // If the entity is a sculk, don't do anything
-        if(EntityAlgorithms.isInvalidTargetForSculkHorde((LivingEntity) entity))
+        if(EntityUtil.isInvalidTargetForSculkHorde((LivingEntity) entity))
         {
             return;
         }
@@ -124,7 +122,7 @@ public class SpikeBlock extends SculkFloraBlock {
             if (d0 >= (double)0.003F || d1 >= (double)0.003F)
             {
                 entity.hurt(entity.damageSources().generic(), 1.0F);
-                EntityAlgorithms.applyEffectToTarget(((LivingEntity) entity), ModMobEffects.SCULK_INFECTION, INFECT_DURATION, INFECT_LEVEL);
+                EntityUtil.applyEffectToTarget(((LivingEntity) entity), ModMobEffects.SCULK_INFECTION, INFECT_DURATION, INFECT_LEVEL);
             }
         }
 

@@ -1,8 +1,6 @@
 package com.github.sculkhorde.systems.infestation_systems.block_infestation_system;
 
 import com.github.sculkhorde.common.block.DiseasedKelpBlock;
-import com.github.sculkhorde.common.block.SculkNodeBlock;
-import com.github.sculkhorde.common.blockentity.SculkBeeNestBlockEntity;
 import com.github.sculkhorde.common.pools.PoolBlocks;
 import com.github.sculkhorde.core.ModBlocks;
 import com.github.sculkhorde.core.ModConfig;
@@ -10,7 +8,7 @@ import com.github.sculkhorde.core.SculkHorde;
 import com.github.sculkhorde.modding_api.BlockInfestationAPI;
 import com.github.sculkhorde.systems.gravemind_system.Gravemind;
 import com.github.sculkhorde.systems.infestation_systems.block_infestation_system.infestation_entries.BlockInfestationTable;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -406,18 +404,18 @@ public class BlockInfestationSystem {
         }
 
         // Convert Block
-        BlockAlgorithms.setBlockCursor(world, targetPos, getNormalVariant);
+        BlockUtil.setBlockCursor(world, targetPos, getNormalVariant);
 
         if(shouldBeRemovedFromAboveBlock.test(world.getBlockState(targetPos.above())))
         {
-            BlockAlgorithms.setBlockCursor(world, targetPos.above(), Blocks.AIR.defaultBlockState());
+            BlockUtil.setBlockCursor(world, targetPos.above(), Blocks.AIR.defaultBlockState());
         }
 
         boolean canCuredBlockSustatinPlant = world.getBlockState(targetPos).isFaceSturdy(world, targetPos, Direction.UP);
         Random rand = new Random();
         if(rand.nextBoolean() && canCuredBlockSustatinPlant && world.getBlockState(targetPos.above()).isAir())
         {
-            BlockAlgorithms.setBlockCursor(world, targetPos.above(), Blocks.SHORT_GRASS.defaultBlockState());
+            BlockUtil.setBlockCursor(world, targetPos.above(), Blocks.SHORT_GRASS.defaultBlockState());
         }
 
         return true;
@@ -491,7 +489,7 @@ public class BlockInfestationSystem {
     {
         // Update each adjacent block if it is a sculk vein
         // This is to prevent vein from staying on blocks that it does not belong on.
-        List<BlockPos> adjacentBlockPos = BlockAlgorithms.getAdjacentNeighbors(position);
+        List<BlockPos> adjacentBlockPos = BlockUtil.getAdjacentNeighbors(position);
         for(BlockPos neighbors : adjacentBlockPos)
         {
             BlockState blockState = world.getBlockState(neighbors);
@@ -509,7 +507,7 @@ public class BlockInfestationSystem {
         // Given a 25% chance, place down sculk flora on block
         if (world.random.nextInt(4) <= 0)
         {
-            BlockAlgorithms.tryPlaceSculkFlora(position.above(), world);
+            BlockUtil.tryPlaceSculkFlora(position.above(), world);
         }
     }
 
@@ -539,7 +537,7 @@ public class BlockInfestationSystem {
                 BlockState blockState = ModBlocks.DISEASED_KELP_BLOCK.get().defaultBlockState();
                 lastPlacedKelp = Optional.of(targetPos.above(i));
 
-                BlockAlgorithms.setBlockCursor(world, targetPos.above(i), blockState);
+                BlockUtil.setBlockCursor(world, targetPos.above(i), blockState);
             }
 
             if(lastPlacedKelp.isPresent() && world.getBlockState(lastPlacedKelp.get()).is(ModBlocks.DISEASED_KELP_BLOCK.get()))
@@ -552,7 +550,7 @@ public class BlockInfestationSystem {
 
     public static void placeSculkVeinAroundBlock(ServerLevel level, BlockPos pos)
     {
-        for(BlockPos neighbor: BlockAlgorithms.getNeighborsCube(pos, true))
+        for(BlockPos neighbor: BlockUtil.getNeighborsCube(pos, true))
         {
             placeVeinAtBlock(level, neighbor);
         }
@@ -563,7 +561,7 @@ public class BlockInfestationSystem {
         boolean thereIsAValidPlacement = false;
         BlockState blockState = level.getBlockState(pos);
         // If the block is not air, return
-        if(!BlockAlgorithms.isAir(blockState))
+        if(!BlockUtil.isAir(blockState))
         {
             return;
         }
@@ -619,7 +617,7 @@ public class BlockInfestationSystem {
 
         if(thereIsAValidPlacement)
         {
-            BlockAlgorithms.setBlockCursor(level, pos, newBlockState);
+            BlockUtil.setBlockCursor(level, pos, newBlockState);
         }
     }
 }

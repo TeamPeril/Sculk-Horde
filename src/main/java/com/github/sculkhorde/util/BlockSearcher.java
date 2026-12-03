@@ -1,6 +1,5 @@
 package com.github.sculkhorde.util;
 
-import com.github.sculkhorde.core.SculkHorde;
 import com.github.sculkhorde.systems.debugger_system.DebuggerSystem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -147,7 +146,7 @@ public class BlockSearcher
                 // Sort stack by distance to origin
                 queue.sort(Comparator.comparingInt((BlockPos pos) ->
                 {
-                    return (int) BlockAlgorithms.getBlockDistance(pos, positionToMoveAwayFrom);
+                    return (int) BlockUtil.getBlockDistance(pos, positionToMoveAwayFrom);
                 }).reversed());
             }
 
@@ -169,7 +168,7 @@ public class BlockSearcher
             }
 
             // Get all possible directions
-            ArrayList<BlockPos> possiblePaths = BlockAlgorithms.getNeighborsCube(currentBlock, false);
+            ArrayList<BlockPos> possiblePaths = BlockUtil.getNeighborsCube(currentBlock, false);
 
             // Add all neighbors to the queue
             for (BlockPos neighbor : possiblePaths)
@@ -183,7 +182,7 @@ public class BlockSearcher
                 {
                     continue;
                 }
-                else if(BlockAlgorithms.getBlockDistance(origin, neighbor) > MAX_DISTANCE)
+                else if(BlockUtil.getBlockDistance(origin, neighbor) > MAX_DISTANCE)
                 {
                     continue;
                 }

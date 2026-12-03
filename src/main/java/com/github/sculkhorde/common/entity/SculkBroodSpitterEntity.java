@@ -10,7 +10,7 @@ import com.github.sculkhorde.common.entity.projectile.SmallBroodAcidProjectileEn
 import com.github.sculkhorde.core.ModEntities;
 import com.github.sculkhorde.core.ModSounds;
 import com.github.sculkhorde.util.ClientSoundUtil;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.SoundUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.core.BlockPos;
@@ -234,7 +234,7 @@ public class SculkBroodSpitterEntity extends Monster implements GeoEntity, IScul
     public void tick() {
         super.tick();
 
-        isFlying = EntityAlgorithms.getEntityDistanceFromGround(this) > 0.5;
+        isFlying = EntityUtil.getEntityDistanceFromGround(this) > 0.5;
         Vec3 movementVector = this.getDeltaMovement();
 
         if(level().isClientSide)
@@ -563,7 +563,7 @@ public class SculkBroodSpitterEntity extends Monster implements GeoEntity, IScul
 
             float MIN_DISTANCE = 10;
 
-            if(getTarget() == null || (EntityAlgorithms.getDistanceBetweenEntities(mob, getTarget()) < MIN_DISTANCE && getSensing().hasLineOfSight(getTarget())))
+            if(getTarget() == null || (EntityUtil.getDistanceBetweenEntities(mob, getTarget()) < MIN_DISTANCE && getSensing().hasLineOfSight(getTarget())))
             {
                 setPostAttack(true);
                 navigation.stop();

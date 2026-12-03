@@ -1,14 +1,10 @@
 package com.github.sculkhorde.common.entity.goal;
 
 import com.github.sculkhorde.common.entity.entity_debugging.IDebuggableGoal;
-import com.github.sculkhorde.systems.debugger_system.DebuggerSystem;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.ai.goal.Goal;
 
-import java.util.ArrayList;
 import java.util.Optional;
-import java.util.UUID;
 
 public class CloseRangeAttackSequenceGoal extends AttackSequenceGoal implements IDebuggableGoal
 {
@@ -28,7 +24,7 @@ public class CloseRangeAttackSequenceGoal extends AttackSequenceGoal implements 
         {
             return false;
         }
-        else if(EntityAlgorithms.getDistanceBetweenEntities(mob, mob.getTarget()) > distanceRequired)
+        else if(EntityUtil.getDistanceBetweenEntities(mob, mob.getTarget()) > distanceRequired)
         {
             reasonForNoStart = "Target is too far away.";
             return false;

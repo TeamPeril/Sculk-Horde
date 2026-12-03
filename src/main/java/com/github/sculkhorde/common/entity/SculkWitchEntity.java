@@ -5,7 +5,7 @@ import com.github.sculkhorde.common.entity.components.TargetParameters;
 import com.github.sculkhorde.common.entity.goal.*;
 import com.github.sculkhorde.core.ModEntities;
 import com.github.sculkhorde.util.DifficultyUtil;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.SoundUtil;
 import com.github.sculkhorde.util.TickUnits;
 import com.github.sculkhorde.util.hitboxes.HitboxUtil;
@@ -37,7 +37,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.Level;
@@ -506,7 +505,7 @@ public class SculkWitchEntity extends Monster implements GeoEntity, ISculkSmartE
             this.timeToRecalcPath = 0;
             lastTimeOfGoalExecution = level().getGameTime();
 
-            hurtUnits = EntityAlgorithms.getSculkHordeEntitiesInBoundingBox((ServerLevel) level(), HitboxUtil.createBoundingBoxCubeAtBlockPos(position(), BUFF_RADIUS));
+            hurtUnits = EntityUtil.getSculkHordeEntitiesInBoundingBox((ServerLevel) level(), HitboxUtil.createBoundingBoxCubeAtBlockPos(position(), BUFF_RADIUS));
 
             for(LivingEntity e : hurtUnits)
             {
@@ -549,7 +548,7 @@ public class SculkWitchEntity extends Monster implements GeoEntity, ISculkSmartE
 
         public boolean canUse()
         {
-            this.toAvoid = EntityAlgorithms.getNearestHostile((ServerLevel) level(), blockPosition(), getBoundingBox().inflate(triggerDistance));
+            this.toAvoid = EntityUtil.getNearestHostile((ServerLevel) level(), blockPosition(), getBoundingBox().inflate(triggerDistance));
             if (this.toAvoid.isEmpty()) {
                 return false;
             } else {

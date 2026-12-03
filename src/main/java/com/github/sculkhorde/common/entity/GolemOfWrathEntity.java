@@ -12,8 +12,8 @@ import com.github.sculkhorde.common.entity.infection.CursorSurfacePurifierEntity
 import com.github.sculkhorde.core.ModBlocks;
 import com.github.sculkhorde.core.ModEntities;
 import com.github.sculkhorde.core.ModMobEffects;
-import com.github.sculkhorde.util.BlockAlgorithms;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.SoundUtil;
 import com.github.sculkhorde.util.TickUnits;
 import com.github.sculkhorde.util.hitboxes.HitboxUtil;
@@ -208,7 +208,7 @@ public class GolemOfWrathEntity extends PathfinderMob implements GeoEntity, IPur
             removeEffect(ModMobEffects.CORRODED);
         }
 
-        if(getLastAttacker() != null && getTarget() != null && EntityAlgorithms.isInfectionModEntity.test(getLastAttacker()))
+        if(getLastAttacker() != null && getTarget() != null && EntityUtil.isInfectionModEntity.test(getLastAttacker()))
         {
             if(distanceTo(getLastAttacker()) < distanceTo(getTarget()))
             {
@@ -228,7 +228,7 @@ public class GolemOfWrathEntity extends PathfinderMob implements GeoEntity, IPur
             this.hurt(damageSources().genericKill(), Integer.MAX_VALUE);
         }
         // If we are block bound, but we travel too far from it, just die.
-        else if(BlockAlgorithms.getBlockDistance(blockPosition(), getBoundBlockPos().get()) > getMaxDistanceFromBoundBlockBeforeDeath())
+        else if(BlockUtil.getBlockDistance(blockPosition(), getBoundBlockPos().get()) > getMaxDistanceFromBoundBlockBeforeDeath())
         {
             this.hurt(damageSources().genericKill(), Integer.MAX_VALUE);
         }
@@ -276,7 +276,7 @@ public class GolemOfWrathEntity extends PathfinderMob implements GeoEntity, IPur
     public void convertBoundBlockToDepleted() {
         if(isBoundBlockPresent())
         {
-            BlockAlgorithms.setBlockMisc(level(), getBoundBlockPos().get(), getDepletedBoundBlockState());
+            BlockUtil.setBlockMisc(level(), getBoundBlockPos().get(), getDepletedBoundBlockState());
         }
     }
 
@@ -460,7 +460,7 @@ public class GolemOfWrathEntity extends PathfinderMob implements GeoEntity, IPur
         public void hurtTarget(Mob damageDealer, LivingEntity damageReceiver) {
 
             AABB hitbox = HitboxUtil.createBoundingBoxCubeAtBlockPos(damageReceiver.position(), 10);
-            List<LivingEntity> enemies = EntityAlgorithms.getAllInfectionModEntitiesInBoundingBox((ServerLevel) mob.level(), hitbox);
+            List<LivingEntity> enemies = EntityUtil.getAllInfectionModEntitiesInBoundingBox((ServerLevel) mob.level(), hitbox);
             for (LivingEntity entity : enemies) {
                 if (entity.getUUID().equals(GolemOfWrathEntity.this.getUUID())) {
                     continue;
@@ -536,7 +536,7 @@ public class GolemOfWrathEntity extends PathfinderMob implements GeoEntity, IPur
                     continue;
                 }
 
-                EntityAlgorithms.pushAwayEntitiesFromPosition(position(), entity, pushAwayStrength, pushUpStrength);
+                EntityUtil.pushAwayEntitiesFromPosition(position(), entity, pushAwayStrength, pushUpStrength);
                 CursorSurfacePurifierEntity cursor = new CursorSurfacePurifierEntity(entity.level());
                 cursor.setPos(entity.position());
                 cursor.setTickIntervalMilliseconds(10);
@@ -587,9 +587,9 @@ public class GolemOfWrathEntity extends PathfinderMob implements GeoEntity, IPur
                 return false;
             }
 
-            boolean isGolemTooFarFromBoundBlock = BlockAlgorithms.getBlockDistanceXZ(mob.blockPosition(), getGolem().getBoundBlockPos().get()) >= getGolem().getMaxTravelDistanceFromBoundBlock();
+            boolean isGolemTooFarFromBoundBlock = BlockUtil.getBlockDistanceXZ(mob.blockPosition(), getGolem().getBoundBlockPos().get()) >= getGolem().getMaxTravelDistanceFromBoundBlock();
             boolean isGolemIdle = mob.getTarget() == null;
-            boolean isGolemTooCloseToBoundBlock = BlockAlgorithms.getBlockDistanceXZ(mob.blockPosition(), getGolem().getBoundBlockPos().get()) < 10;
+            boolean isGolemTooCloseToBoundBlock = BlockUtil.getBlockDistanceXZ(mob.blockPosition(), getGolem().getBoundBlockPos().get()) < 10;
             boolean shouldGoToBoundBlock = (isGolemTooFarFromBoundBlock || isGolemIdle) && !isGolemTooCloseToBoundBlock;
 
             Vec3 potentialPosition = null;

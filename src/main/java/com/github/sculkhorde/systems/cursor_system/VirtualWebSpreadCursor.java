@@ -1,7 +1,7 @@
 package com.github.sculkhorde.systems.cursor_system;
 
 import com.github.sculkhorde.core.ModBlocks;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import com.github.sculkhorde.util.ParticleUtil;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
@@ -40,7 +40,7 @@ public class VirtualWebSpreadCursor extends VirtualCursor{
             return false;
         }
 
-        return BlockAlgorithms.isTouchingASolidBlock((ServerLevel) level, pos);
+        return BlockUtil.isTouchingASolidBlock((ServerLevel) level, pos);
     }
     /**
      * Transforms the block at the given position.
@@ -91,7 +91,7 @@ public class VirtualWebSpreadCursor extends VirtualCursor{
     @Override
     protected boolean isObstructed(BlockState state, BlockPos pos)
     {
-        if(BlockAlgorithms.isAir(state) && !BlockAlgorithms.isTouchingASolidBlock((ServerLevel) level, pos))
+        if(BlockUtil.isAir(state) && !BlockUtil.isTouchingASolidBlock((ServerLevel) level, pos))
         {
             return true;
         }
@@ -109,7 +109,7 @@ public class VirtualWebSpreadCursor extends VirtualCursor{
                 return true;
             }
         }
-        else if(BlockAlgorithms.getBlockDistance(origin, pos) > MAX_RANGE)
+        else if(BlockUtil.getBlockDistance(origin, pos) > MAX_RANGE)
         {
             return true;
         }
@@ -120,7 +120,7 @@ public class VirtualWebSpreadCursor extends VirtualCursor{
             return true;
         }
 
-        boolean isBlockNotExposedToAir = !BlockAlgorithms.isExposedToAir((ServerLevel) getLevel(), pos);
+        boolean isBlockNotExposedToAir = !BlockUtil.isExposedToAir((ServerLevel) getLevel(), pos);
 
         if(isBlockNotExposedToAir)
         {

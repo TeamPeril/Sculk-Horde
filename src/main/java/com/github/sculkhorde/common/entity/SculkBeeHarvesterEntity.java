@@ -3,7 +3,7 @@ package com.github.sculkhorde.common.entity;
 import com.github.sculkhorde.common.blockentity.SculkBeeNestBlockEntity;
 import com.github.sculkhorde.core.ModBlocks;
 import com.github.sculkhorde.core.ModEntities;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import com.github.sculkhorde.util.TickUnits;
 import com.google.common.collect.Lists;
 import net.minecraft.core.BlockPos;
@@ -34,7 +34,6 @@ import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.util.AirAndWaterRandomPos;
 import net.minecraft.world.entity.ai.util.AirRandomPos;
 import net.minecraft.world.entity.ai.util.HoverRandomPos;
-import net.minecraft.world.entity.animal.Bee;
 import net.minecraft.world.entity.animal.FlyingAnimal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.item.ItemStack;
@@ -882,7 +881,7 @@ public class SculkBeeHarvesterEntity extends Monster implements GeoEntity, Flyin
             List<BlockPos> list = this.findNearbyHivesWithSpace();
             if (!list.isEmpty()) {
                 for(BlockPos blockpos : list) {
-                    if (!goToHiveGoal.isTargetBlacklisted(blockpos) && BlockAlgorithms.getBlockDistance(blockpos, SculkBeeHarvesterEntity.this.blockPosition()) <= TOO_FAR_DISTANCE) {
+                    if (!goToHiveGoal.isTargetBlacklisted(blockpos) && BlockUtil.getBlockDistance(blockpos, SculkBeeHarvesterEntity.this.blockPosition()) <= TOO_FAR_DISTANCE) {
                         hivePos = blockpos;
                         return;
                     }
@@ -907,7 +906,7 @@ public class SculkBeeHarvesterEntity extends Monster implements GeoEntity, Flyin
 
         protected List<BlockPos> findNearbyHivesWithSpace()
         {
-            List<BlockPos> list = BlockAlgorithms.getBlocksInArea(
+            List<BlockPos> list = BlockUtil.getBlocksInArea(
                     (ServerLevel) SculkBeeHarvesterEntity.this.level(),
                     SculkBeeHarvesterEntity.this.blockPosition(),
                     VALID_HIVE_BLOCKS,
@@ -1091,7 +1090,7 @@ public class SculkBeeHarvesterEntity extends Monster implements GeoEntity, Flyin
         }
 
         protected Optional<BlockPos> findNearbyFlower() {
-            return BlockAlgorithms.findBlockInCubeBlockPosPredicate((ServerLevel) level(), blockPosition(), getIsFlowerValidPredicate(), 5);
+            return BlockUtil.findBlockInCubeBlockPosPredicate((ServerLevel) level(), blockPosition(), getIsFlowerValidPredicate(), 5);
         }
 
     }

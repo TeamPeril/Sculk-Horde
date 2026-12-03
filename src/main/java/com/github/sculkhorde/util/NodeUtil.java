@@ -98,7 +98,7 @@ public class NodeUtil {
     {
         for(ModSavedData.NodeEntry entry : ModSavedData.getSaveData().getNodeEntries())
         {
-            if(entry.getPosition().equals(pos) && BlockAlgorithms.areTheseDimensionsEqual(entry.getDimension(), level))
+            if(entry.getPosition().equals(pos) && BlockUtil.areTheseDimensionsEqual(entry.getDimension(), level))
             {
                 return Optional.of(entry);
             }
@@ -238,12 +238,12 @@ public class NodeUtil {
     {
         for(Player player : entry.getDimension().players())
         {
-            if(EntityAlgorithms.isInvalidTargetForSculkHorde(player))
+            if(EntityUtil.isInvalidTargetForSculkHorde(player))
             {
                 continue;
             }
 
-            if(BlockAlgorithms.getBlockDistanceXZ(entry.getPosition(), player.blockPosition()) <= distance && BlockAlgorithms.areTheseDimensionsEqual(player.level().dimension(), entry.getDimension().dimension()))
+            if(BlockUtil.getBlockDistanceXZ(entry.getPosition(), player.blockPosition()) <= distance && BlockUtil.areTheseDimensionsEqual(player.level().dimension(), entry.getDimension().dimension()))
             {
                 return true;
             }

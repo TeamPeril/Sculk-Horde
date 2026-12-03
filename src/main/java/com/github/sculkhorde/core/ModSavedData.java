@@ -44,7 +44,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 
-import static com.github.sculkhorde.util.BlockAlgorithms.getBlockDistance;
+import static com.github.sculkhorde.util.BlockUtil.getBlockDistance;
 
 /**
  * This class handels all data that gets saved to and loaded from the world. <br>
@@ -694,7 +694,7 @@ public class ModSavedData extends SavedData {
 
     public void addHostileToMemory(LivingEntity entityIn)
     {
-        if (entityIn == null || EntityAlgorithms.isSculkLivingEntity.test(entityIn) || entityIn instanceof Creeper)
+        if (entityIn == null || EntityUtil.isSculkLivingEntity.test(entityIn) || entityIn instanceof Creeper)
         {
             return;
         }
@@ -774,7 +774,7 @@ public class ModSavedData extends SavedData {
         // If already exists in memory, dont add it again
         for(int i = 0; i < getNoRaidZoneEntries().size(); i++)
         {
-            boolean areInSameDimension = BlockAlgorithms.areTheseDimensionsEqual(getNoRaidZoneEntries().get(i).dimension, dimension.dimension());
+            boolean areInSameDimension = BlockUtil.areTheseDimensionsEqual(getNoRaidZoneEntries().get(i).dimension, dimension.dimension());
             boolean arePositionsEqual = getNoRaidZoneEntries().get(i).position.equals(positionIn);
             boolean isCloserThan100BlocksFromPosition = getNoRaidZoneEntries().get(i).position.closerThan(positionIn, 100);
 
@@ -1272,7 +1272,7 @@ public class ModSavedData extends SavedData {
             // Get Nearby Players and update the number of nodes they destroyed
             getDimension().players().forEach((player) ->
                 {
-                    if(player.blockPosition().closerThan(getPosition(), 50) && !EntityAlgorithms.isInvalidTargetForSculkHorde(player))
+                    if(player.blockPosition().closerThan(getPosition(), 50) && !EntityUtil.isInvalidTargetForSculkHorde(player))
                     {
                         PlayerProfileHandler.getOrCreatePlayerProfile(player).incrementNodesDestroyed();
                         PlayerProfileHandler.getOrCreatePlayerProfile(player).increaseOrDecreaseRelationshipToHorde(-100);
@@ -1805,7 +1805,7 @@ public class ModSavedData extends SavedData {
         public boolean isBlockPosInRadius(ServerLevel level, BlockPos blockPosIn)
         {
 
-            return position.closerThan(blockPosIn, radius) && BlockAlgorithms.areTheseDimensionsEqual(level, getDimension());
+            return position.closerThan(blockPosIn, radius) && BlockUtil.areTheseDimensionsEqual(level, getDimension());
         }
 
         /**
@@ -2375,7 +2375,7 @@ public class ModSavedData extends SavedData {
                 return false;
             }
 
-            if(!BlockAlgorithms.areTheseDimensionsEqual(level.dimension(), getDimension().dimension()))
+            if(!BlockUtil.areTheseDimensionsEqual(level.dimension(), getDimension().dimension()))
             {
                 return false;
             }

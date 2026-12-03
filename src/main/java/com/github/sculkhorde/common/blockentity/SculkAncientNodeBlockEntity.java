@@ -94,7 +94,7 @@ public class SculkAncientNodeBlockEntity extends BlockEntity implements GameEven
      */
     public boolean isValidSpawnPosition(ServerLevel worldIn, BlockPos pos)
     {
-        return BlockAlgorithms.isSolid(worldIn, pos.below()) &&
+        return BlockUtil.isSolid(worldIn, pos.below()) &&
                 worldIn.getBlockState(pos).canBeReplaced(Fluids.WATER) &&
                 worldIn.getBlockState(pos).canBeReplaced(Fluids.WATER) &&
                 worldIn.getBlockState(pos.above()).canBeReplaced(Fluids.WATER);
@@ -196,7 +196,7 @@ public class SculkAncientNodeBlockEntity extends BlockEntity implements GameEven
         level.players().forEach((player) -> {
             if(player.blockPosition().closerThan(blockPos, distance) && !player.isCreative() && !player.isInvulnerable() && !player.isSpectator() && !PlayerProfileHandler.isPlayerVessel(player))
             {
-                EntityAlgorithms.applyEffectToTarget(player, MobEffects.DARKNESS, TickUnits.convertMinutesToTicks(1), 0);
+                EntityUtil.applyEffectToTarget(player, MobEffects.DARKNESS, TickUnits.convertMinutesToTicks(1), 0);
             }
         });
     }

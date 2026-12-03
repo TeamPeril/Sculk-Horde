@@ -8,9 +8,9 @@ import com.github.sculkhorde.systems.gravemind_system.Gravemind;
 import com.github.sculkhorde.systems.gravemind_system.entity_factory.EntityFactoryEntry;
 import com.github.sculkhorde.systems.gravemind_system.entity_factory.ReinforcementRequest;
 import com.github.sculkhorde.systems.infestation_systems.block_infestation_system.BlockInfestationSystem;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import com.github.sculkhorde.util.DifficultyUtil;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.common.entity.components.TargetFilter;
 import com.github.sculkhorde.common.entity.components.TargetParameters;
 import com.github.sculkhorde.util.TickUnits;
@@ -83,7 +83,7 @@ public class SculkSummonerBlockEntity extends BlockEntity implements GameEventLi
     public SculkSummonerBlockEntity(BlockPos blockPos, BlockState blockState)
     {
         super(ModBlockEntities.SCULK_SUMMONER_BLOCK_ENTITY.get(), blockPos, blockState);
-        searchArea = EntityAlgorithms.getSearchAreaRectangle(this.getBlockPos().getX(), this.getBlockPos().getY(), this.getBlockPos().getZ(), ACTIVATION_DISTANCE, 5, ACTIVATION_DISTANCE);
+        searchArea = EntityUtil.getSearchAreaRectangle(this.getBlockPos().getX(), this.getBlockPos().getY(), this.getBlockPos().getZ(), ACTIVATION_DISTANCE, 5, ACTIVATION_DISTANCE);
         possibleLivingEntityTargets = new ArrayList<>();
         possibleAggressorTargets = new ArrayList<>();
     }
@@ -119,7 +119,7 @@ public class SculkSummonerBlockEntity extends BlockEntity implements GameEventLi
     private void setVibrationCooldown(boolean value)
     {
         assert level != null;
-        BlockAlgorithms.setBlockMisc(level, worldPosition, getBlockState().setValue(SculkSummonerBlock.VIBRATION_COOLDOWN, value));
+        BlockUtil.setBlockMisc(level, worldPosition, getBlockState().setValue(SculkSummonerBlock.VIBRATION_COOLDOWN, value));
     }
 
     /** ~~~~~~~~ Modifiers ~~~~~~~~  **/
@@ -181,7 +181,7 @@ public class SculkSummonerBlockEntity extends BlockEntity implements GameEventLi
     {
         for(LivingEntity entity : entities)
         {
-            if(EntityAlgorithms.getHeightOffGround(entity) > 1.5F)
+            if(EntityUtil.getHeightOffGround(entity) > 1.5F)
             {
                 return true;
             }

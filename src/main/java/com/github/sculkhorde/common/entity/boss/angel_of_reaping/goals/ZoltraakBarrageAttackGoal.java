@@ -2,7 +2,7 @@ package com.github.sculkhorde.common.entity.boss.angel_of_reaping.goals;
 
 import com.github.sculkhorde.common.entity.boss.angel_of_reaping.AngelOfReapingEntity;
 import com.github.sculkhorde.common.entity.boss.angel_of_reaping.ZoltraakAttackEntity;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.TickUnits;
 import com.github.sculkhorde.util.hitboxes.HitboxUtil;
 import net.minecraft.core.BlockPos;
@@ -61,41 +61,41 @@ public class ZoltraakBarrageAttackGoal extends ReaperCastSpellGoal
         int maxTargets = 5;
 
         AABB targetHitBox = HitboxUtil.createBoundingBoxCubeAtBlockPos(mob.position(), 10);
-        targets.addAll(EntityAlgorithms.getHostileEntitiesInBoundingBox((ServerLevel) mob.level(), targetHitBox));
+        targets.addAll(EntityUtil.getHostileEntitiesInBoundingBox((ServerLevel) mob.level(), targetHitBox));
 
         if(targets.size() < maxTargets)
         {
             targets.clear();
             targetHitBox = HitboxUtil.createBoundingBoxCubeAtBlockPos(mob.position(), 20);
-            targets.addAll(EntityAlgorithms.getHostileEntitiesInBoundingBox((ServerLevel) mob.level(), targetHitBox));
+            targets.addAll(EntityUtil.getHostileEntitiesInBoundingBox((ServerLevel) mob.level(), targetHitBox));
         }
 
         if(targets.size() < maxTargets)
         {
             targets.clear();
             targetHitBox = HitboxUtil.createBoundingBoxCubeAtBlockPos(mob.position(), 30);
-            targets.addAll(EntityAlgorithms.getHostileEntitiesInBoundingBox((ServerLevel) mob.level(), targetHitBox));
+            targets.addAll(EntityUtil.getHostileEntitiesInBoundingBox((ServerLevel) mob.level(), targetHitBox));
         }
 
         if(targets.size() < maxTargets)
         {
             targets.clear();
             targetHitBox = HitboxUtil.createBoundingBoxCubeAtBlockPos(mob.position(), 40);
-            targets.addAll(EntityAlgorithms.getHostileEntitiesInBoundingBox((ServerLevel) mob.level(), targetHitBox));
+            targets.addAll(EntityUtil.getHostileEntitiesInBoundingBox((ServerLevel) mob.level(), targetHitBox));
         }
 
         if(targets.size() < maxTargets)
         {
             targets.clear();
             targetHitBox = HitboxUtil.createBoundingBoxCubeAtBlockPos(mob.position(), 50);
-            targets.addAll(EntityAlgorithms.getHostileEntitiesInBoundingBox((ServerLevel) mob.level(), targetHitBox));
+            targets.addAll(EntityUtil.getHostileEntitiesInBoundingBox((ServerLevel) mob.level(), targetHitBox));
         }
 
         if(targets.size() < maxTargets)
         {
             targets.clear();
             targetHitBox = HitboxUtil.createBoundingBoxCubeAtBlockPos(mob.position(), 60);
-            targets.addAll(EntityAlgorithms.getHostileEntitiesInBoundingBox((ServerLevel) mob.level(), targetHitBox));
+            targets.addAll(EntityUtil.getHostileEntitiesInBoundingBox((ServerLevel) mob.level(), targetHitBox));
         }
 
         if(targets.size() < maxTargets && targets.isEmpty())

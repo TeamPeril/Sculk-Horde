@@ -1,6 +1,6 @@
 package com.github.sculkhorde.systems.cursor_system;
 
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -73,7 +73,7 @@ public class VirtualProberInfestorCursor extends VirtualSurfaceInfestorCursor{
             }
 
             // Get all possible directions
-            ArrayList<BlockPos> possibleBlocksToVisit = BlockAlgorithms.getNeighborsCube(currentBlock, false);
+            ArrayList<BlockPos> possibleBlocksToVisit = BlockUtil.getNeighborsCube(currentBlock, false);
             Collections.shuffle(possibleBlocksToVisit);
 
             // Add all neighbors to the queue

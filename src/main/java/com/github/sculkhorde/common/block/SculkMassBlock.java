@@ -6,7 +6,7 @@ import com.github.sculkhorde.core.ModBlockEntities;
 import com.github.sculkhorde.core.ModSavedData;
 import com.github.sculkhorde.core.SculkHorde;
 import com.github.sculkhorde.systems.infestation_systems.block_infestation_system.BlockInfestationSystem;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -144,7 +144,7 @@ public class SculkMassBlock extends BaseEntityBlock implements SimpleWaterlogged
 
 
         // If we cannot place it here
-        if(!BlockAlgorithms.isWeakBlock(world.getBlockState(placementPos)))
+        if(!BlockUtil.isWeakBlock(world.getBlockState(placementPos)))
         {
             if(ModSavedData.getSaveData() != null) {ModSavedData.getSaveData().addSculkAccumulatedMass(totalMassPreTax);}
             if(SculkHorde.statisticsData != null) {SculkHorde.statisticsData.addTotalMassFromBurrowed(totalMassPreTax);}
@@ -153,7 +153,7 @@ public class SculkMassBlock extends BaseEntityBlock implements SimpleWaterlogged
 
         // If we can place it here
 
-        BlockAlgorithms.setBlockMisc(world, placementPos, this.defaultBlockState());
+        BlockUtil.setBlockMisc(world, placementPos, this.defaultBlockState());
         thisTile = getTileEntity(world, placementPos);
 
         if(!(thisTile instanceof SculkMassBlockEntity)) { return; }

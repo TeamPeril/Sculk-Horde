@@ -3,7 +3,7 @@ package com.github.sculkhorde.common.entity.boss.angel_of_reaping.goals;
 import com.github.sculkhorde.common.entity.boss.angel_of_reaping.AngelOfReapingEntity;
 import com.github.sculkhorde.common.entity.boss.angel_of_reaping.SoulFlySwatterProjectileAttackEntity;
 import com.github.sculkhorde.common.entity.projectile.AbstractProjectileEntity;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.phys.Vec3;
@@ -26,7 +26,7 @@ public class ShootSoulFlySwatterAttackGoal extends ReaperCastSpellGoal
             return false;
         }
 
-        if(EntityAlgorithms.getHeightOffGround(mob.getTarget()) <= 2)
+        if(EntityUtil.getHeightOffGround(mob.getTarget()) <= 2)
         {
             return false;
         }

@@ -1,16 +1,12 @@
 package com.github.sculkhorde.common.entity.projectile;
 
-import com.github.sculkhorde.common.entity.AreaEffectSphericalCloudEntity;
 import com.github.sculkhorde.core.ModEntities;
-import com.github.sculkhorde.core.ModMobEffects;
 import com.github.sculkhorde.util.*;
 import com.github.sculkhorde.util.hitboxes.HitboxUtil;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -89,10 +85,10 @@ public class FireBallProjectileEntity extends AbstractProjectileEntity implement
             return;
         }
 
-        closestDistanceToTarget = Math.min(closestDistanceToTarget, EntityAlgorithms.getDistanceBetweenEntities(this, target));
+        closestDistanceToTarget = Math.min(closestDistanceToTarget, EntityUtil.getDistanceBetweenEntities(this, target));
 
         // Only steer towards enemy if we have not passed it.
-        if(EntityAlgorithms.getDistanceBetweenEntities(this, target) > closestDistanceToTarget)
+        if(EntityUtil.getDistanceBetweenEntities(this, target) > closestDistanceToTarget)
         {
             return;
         }
@@ -119,7 +115,7 @@ public class FireBallProjectileEntity extends AbstractProjectileEntity implement
             return;
         }
 
-        float distanceToTarget = EntityAlgorithms.getDistanceBetweenEntities(this, target);
+        float distanceToTarget = EntityUtil.getDistanceBetweenEntities(this, target);
         if(distanceToTarget <= EXPLODE_RADIUS / 2.0F)
         {
             explode();
@@ -178,11 +174,11 @@ public class FireBallProjectileEntity extends AbstractProjectileEntity implement
         getImpactSound().ifPresent(this::doImpactSound);
 
         AABB hitbox = HitboxUtil.createBoundingBoxCubeAtBlockPos(position(), EXPLODE_RADIUS * 2);
-        List<LivingEntity> entitiesInHitBox = EntityAlgorithms.getEntitiesExceptOwnerInBoundingBox((LivingEntity) getOwner(), (ServerLevel) level(), hitbox);
+        List<LivingEntity> entitiesInHitBox = EntityUtil.getEntitiesExceptOwnerInBoundingBox((LivingEntity) getOwner(), (ServerLevel) level(), hitbox);
 
         for(LivingEntity entity : entitiesInHitBox)
         {
-            if(EntityAlgorithms.getDistanceBetweenEntities(this, entity) <= EXPLODE_RADIUS)
+            if(EntityUtil.getDistanceBetweenEntities(this, entity) <= EXPLODE_RADIUS)
             {
                 if(getOwner() != null)
                 {

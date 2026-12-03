@@ -1,9 +1,9 @@
 package com.github.sculkhorde.common.effect;
 
 import com.github.sculkhorde.core.ModBlocks;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import com.github.sculkhorde.util.ColorUtil;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
@@ -75,13 +75,13 @@ public class RootedEffect extends MobEffect implements IPotionExpireEffect{
 
         LivingEntity entity = event.getEntity();
         // OR mob outside of world border
-        if(entity == null || EntityAlgorithms.isSculkLivingEntity.test(entity))
+        if(entity == null || EntityUtil.isSculkLivingEntity.test(entity))
         {
             return;
         }
 
-        BlockAlgorithms.setBlockStructure(entity.level(), entity.blockPosition(), ModBlocks.BROOD_NEST_CORE_BLOCK.get().defaultBlockState());
-        if(!EntityAlgorithms.isInvalidTargetForSculkHorde(entity))
+        BlockUtil.setBlockStructure(entity.level(), entity.blockPosition(), ModBlocks.BROOD_NEST_CORE_BLOCK.get().defaultBlockState());
+        if(!EntityUtil.isInvalidTargetForSculkHorde(entity))
         {
             entity.hurt(entity.damageSources().magic(), Integer.MAX_VALUE);
         }

@@ -1,6 +1,6 @@
 package com.github.sculkhorde.common.block;
 
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -98,13 +98,13 @@ public class SculkArachnoidBlock extends Block {
 
     public void setDecaying(Level pLevel, BlockState pState, BlockPos pPos)
     {
-        BlockAlgorithms.setBlockStructure(pLevel, pPos, pState.setValue(DECAYING, true));
+        BlockUtil.setBlockStructure(pLevel, pPos, pState.setValue(DECAYING, true));
     }
 
     @Override
     public void randomTick(BlockState blockState, ServerLevel level, BlockPos pos, RandomSource randomSource) {
         if (isDecaying(blockState) && !level.isClientSide) {
-            BlockAlgorithms.setBlockStructure(level, pos, Blocks.AIR.defaultBlockState());
+            BlockUtil.setBlockStructure(level, pos, Blocks.AIR.defaultBlockState());
         }
     }
 }

@@ -3,8 +3,8 @@ package com.github.sculkhorde.common.entity.infection;
 import com.github.sculkhorde.core.ModConfig;
 import com.github.sculkhorde.core.ModSavedData;
 import com.github.sculkhorde.core.SculkHorde;
-import com.github.sculkhorde.util.BlockAlgorithms;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.TickUnits;
 import com.github.sculkhorde.util.hitboxes.HitboxUtil;
 import net.minecraft.core.BlockPos;
@@ -120,7 +120,7 @@ public abstract class CursorEntity extends Entity
             return true;
         }
 
-        if(BlockAlgorithms.getBlockDistance(origin, pos) > MAX_RANGE)
+        if(BlockUtil.getBlockDistance(origin, pos) > MAX_RANGE)
         {
             return true;
         }
@@ -152,7 +152,7 @@ public abstract class CursorEntity extends Entity
      */
     protected void transformBlock(BlockPos pos)
     {
-        BlockAlgorithms.setBlockCursor(level(), pos, Blocks.DIAMOND_BLOCK.defaultBlockState());
+        BlockUtil.setBlockCursor(level(), pos, Blocks.DIAMOND_BLOCK.defaultBlockState());
     }
 
     protected void spawnParticleEffects()
@@ -206,7 +206,7 @@ public abstract class CursorEntity extends Entity
             }
 
             // Get all possible directions
-            ArrayList<BlockPos> possibleBlocksToVisit = BlockAlgorithms.getNeighborsCube(currentBlock, false);
+            ArrayList<BlockPos> possibleBlocksToVisit = BlockUtil.getNeighborsCube(currentBlock, false);
             Collections.shuffle(possibleBlocksToVisit);
 
             // Add all neighbors to the queue
@@ -221,7 +221,7 @@ public abstract class CursorEntity extends Entity
     public void exploreTick()
     {
         // Get Neighbors of Each Block
-        ArrayList<BlockPos> neighbors = BlockAlgorithms.getNeighborsCube(this.blockPosition(), false);
+        ArrayList<BlockPos> neighbors = BlockUtil.getNeighborsCube(this.blockPosition(), false);
         // Create a new list to store unobstructed neighbors
         ArrayList<BlockPos> unobstructedNeighbors = new ArrayList<>();
         // Check each neighbor for obstructions and add unobstructed neighbors to the new list
@@ -241,7 +241,7 @@ public abstract class CursorEntity extends Entity
         BlockPos closest = unobstructedNeighbors.get(0);
         for (BlockPos pos : unobstructedNeighbors)
         {
-            if (BlockAlgorithms.getBlockDistance(pos, target) < BlockAlgorithms.getBlockDistance(closest, target)) {
+            if (BlockUtil.getBlockDistance(pos, target) < BlockUtil.getBlockDistance(closest, target)) {
                 closest = pos;
             }
         }
@@ -308,7 +308,7 @@ public abstract class CursorEntity extends Entity
         if(this.random.nextFloat() <= 0.1 && this instanceof CursorSurfaceInfectorEntity)
         {
             AABB boundingBox = HitboxUtil.createBoundingBoxCubeAtBlockPos(blockPosition().getCenter(), 20);
-            List<Entity> entities = EntityAlgorithms.getEntitiesInBoundingBox((ServerLevel) this.level(), boundingBox, IS_DROPPED_ITEM);
+            List<Entity> entities = EntityUtil.getEntitiesInBoundingBox((ServerLevel) this.level(), boundingBox, IS_DROPPED_ITEM);
             for(Entity entity : entities)
             {
                 if(!ModConfig.SERVER.isItemEdibleToCursors((ItemEntity) entity))

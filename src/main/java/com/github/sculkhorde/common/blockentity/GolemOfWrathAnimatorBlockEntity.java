@@ -4,7 +4,7 @@ import com.github.sculkhorde.common.entity.GolemOfWrathEntity;
 import com.github.sculkhorde.common.entity.IPurityGolemEntity;
 import com.github.sculkhorde.core.ModBlockEntities;
 import com.github.sculkhorde.systems.debugger_system.DebuggerSystem;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.BlockPos;
@@ -112,7 +112,7 @@ public class GolemOfWrathAnimatorBlockEntity extends BlockEntity {
         LivingEntity golem = blockEntity.getGolemAsLivingEntity().get();
 
         if(golem.isDeadOrDying()
-                && BlockAlgorithms.getBlockDistance(golem.blockPosition(), blockPos) > blockEntity.getGolem().get().getMaxDistanceFromBoundBlockBeforeDeath()
+                && BlockUtil.getBlockDistance(golem.blockPosition(), blockPos) > blockEntity.getGolem().get().getMaxDistanceFromBoundBlockBeforeDeath()
                 && golem.isRemoved())
         {
             golem.hurt(golem.damageSources().magic(), Integer.MAX_VALUE);
@@ -188,6 +188,6 @@ public class GolemOfWrathAnimatorBlockEntity extends BlockEntity {
 
     public boolean isValidSpawnPosition(Level worldIn, BlockPos pos)
     {
-        return BlockAlgorithms.isSolid((ServerLevel) worldIn, pos.below()) && BlockAlgorithms.isReplaceable(worldIn.getBlockState(pos));
+        return BlockUtil.isSolid((ServerLevel) worldIn, pos.below()) && BlockUtil.isReplaceable(worldIn.getBlockState(pos));
     }
 }

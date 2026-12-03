@@ -10,7 +10,7 @@ import com.github.sculkhorde.core.SculkHorde;
 import com.github.sculkhorde.systems.cursor_system.CursorSystem;
 import com.github.sculkhorde.systems.cursor_system.VirtualSurfaceInfestorCursor;
 import com.github.sculkhorde.util.DifficultyUtil;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.EntityType;
@@ -147,20 +147,20 @@ public class SculkCreeperEntity extends Creeper implements ISculkSmartEntity, Ge
 
             if(DifficultyUtil.isCurrentDifficultyGreaterThanEasy())
             {
-                EntityAlgorithms.reducePurityEffectDuration(victim, TickUnits.convertMinutesToTicks(5));
+                EntityUtil.reducePurityEffectDuration(victim, TickUnits.convertMinutesToTicks(5));
             }
 
             if(DifficultyUtil.isCurrentDifficultyEasy())
             {
-                EntityAlgorithms.applyEffectToTarget(victim, ModMobEffects.SCULK_INFECTION, TickUnits.convertSecondsToTicks(60), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
+                EntityUtil.applyEffectToTarget(victim, ModMobEffects.SCULK_INFECTION, TickUnits.convertSecondsToTicks(60), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
             }
             else if(DifficultyUtil.isCurrentDifficultyNormal())
             {
-                EntityAlgorithms.applyEffectToTarget(victim, ModMobEffects.DISEASED_CYSTS, TickUnits.convertSecondsToTicks(20), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
+                EntityUtil.applyEffectToTarget(victim, ModMobEffects.DISEASED_CYSTS, TickUnits.convertSecondsToTicks(20), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
             }
             else if(DifficultyUtil.isCurrentDifficultyHard())
             {
-                EntityAlgorithms.applyEffectToTarget(victim, ModMobEffects.DISEASED_CYSTS, TickUnits.convertSecondsToTicks(40), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
+                EntityUtil.applyEffectToTarget(victim, ModMobEffects.DISEASED_CYSTS, TickUnits.convertSecondsToTicks(40), SculkHorde.gravemind.getPotionAmplificationBasedOnGravemindState());
             }
 
         });

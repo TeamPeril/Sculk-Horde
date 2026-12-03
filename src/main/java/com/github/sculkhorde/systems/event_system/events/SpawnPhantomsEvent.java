@@ -1,12 +1,11 @@
 package com.github.sculkhorde.systems.event_system.events;
 
 
-import com.github.sculkhorde.common.entity.SculkPhantomEntity;
 import com.github.sculkhorde.core.ModConfig;
 import com.github.sculkhorde.core.SculkHorde;
 import com.github.sculkhorde.systems.SculkPopulationSystem;
 import com.github.sculkhorde.systems.event_system.Event;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 
@@ -25,7 +24,7 @@ public class SpawnPhantomsEvent extends Event {
         int spawnRange = 100;
         int minimumSpawnRange = 50;
         Random rng = new Random();
-        Optional<BlockPos> largestSpaceOrigin = BlockAlgorithms.getLargestAreaAboveBlock(getDimension(), getEventLocation());
+        Optional<BlockPos> largestSpaceOrigin = BlockUtil.getLargestAreaAboveBlock(getDimension(), getEventLocation());
 
         if(largestSpaceOrigin.isEmpty())
         {

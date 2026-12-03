@@ -1,7 +1,7 @@
 package com.github.sculkhorde.common.entity.infection;
 
 import com.github.sculkhorde.core.*;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import com.github.sculkhorde.systems.infestation_systems.block_infestation_system.BlockInfestationSystem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -15,7 +15,7 @@ import net.minecraft.world.level.material.Fluids;
 
 import java.util.Random;
 
-import static com.github.sculkhorde.util.BlockAlgorithms.isExposedToInfestationWardBlock;
+import static com.github.sculkhorde.util.BlockUtil.isExposedToInfestationWardBlock;
 
 public class CursorSurfaceInfectorEntity extends CursorEntity{
     /**
@@ -115,7 +115,7 @@ public class CursorSurfaceInfectorEntity extends CursorEntity{
         {
             return true;
         }
-        else if(BlockAlgorithms.getBlockDistance(origin, pos) > MAX_RANGE)
+        else if(BlockUtil.getBlockDistance(origin, pos) > MAX_RANGE)
         {
             return true;
         }
@@ -125,7 +125,7 @@ public class CursorSurfaceInfectorEntity extends CursorEntity{
             return true;
         }
 
-        boolean isBlockNotExposedToAir = !BlockAlgorithms.isExposedToAir((ServerLevel) this.level(), pos);
+        boolean isBlockNotExposedToAir = !BlockUtil.isExposedToAir((ServerLevel) this.level(), pos);
         boolean isBlockNotSculkArachnoid = !state.is(ModBlocks.SCULK_ARACHNOID.get());
         boolean isBlockNotSculkDuraMatter = !state.is(ModBlocks.SCULK_DURA_MATTER.get());
 

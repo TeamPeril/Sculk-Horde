@@ -3,7 +3,7 @@ package com.github.sculkhorde.common.entity.boss.angel_of_reaping;
 import com.github.sculkhorde.common.entity.boss.SpecialEffectEntity;
 import com.github.sculkhorde.common.entity.projectile.AbstractProjectileEntity;
 import com.github.sculkhorde.core.ModEntities;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.ParticleUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.core.particles.ParticleTypes;
@@ -58,12 +58,12 @@ public class SoulSpearSummonerAttackEntity extends SpecialEffectEntity implement
 
     protected void populateTargetList()
     {
-        targets = EntityAlgorithms.getHostileEntitiesInBoundingBox((ServerLevel) level(), getBoundingBox().inflate(20));
+        targets = EntityUtil.getHostileEntitiesInBoundingBox((ServerLevel) level(), getBoundingBox().inflate(20));
     }
 
     public int getMaxAttackTargets()
     {
-        return BASE_TARGET_COUNT_LIMIT + EntityAlgorithms.getStrengthOfLivingEntity(getOwner());
+        return BASE_TARGET_COUNT_LIMIT + EntityUtil.getStrengthOfLivingEntity(getOwner());
     }
 
     public void shootProjectileAtTarget(LivingEntity entity)

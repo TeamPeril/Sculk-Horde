@@ -2,7 +2,7 @@ package com.github.sculkhorde.common.entity.boss.sculk_enderman;
 
 import com.github.sculkhorde.common.entity.boss.SpecialEffectEntity;
 import com.github.sculkhorde.core.ModEntities;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
@@ -10,7 +10,6 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -125,7 +124,7 @@ public class ChaosTeleporationRiftEntity extends SpecialEffectEntity implements 
                     entity.playSound(soundevent, 1.0F, 1.0F);
                     entity.hurt(this.damageSources().magic(), 2.0F);
                     // Give entity darkness potion effect
-                    EntityAlgorithms.applyEffectToTarget(entity, MobEffects.DARKNESS, TickUnits.convertSecondsToTicks(5), 0);
+                    EntityUtil.applyEffectToTarget(entity, MobEffects.DARKNESS, TickUnits.convertSecondsToTicks(5), 0);
                     break;
                 }
             }

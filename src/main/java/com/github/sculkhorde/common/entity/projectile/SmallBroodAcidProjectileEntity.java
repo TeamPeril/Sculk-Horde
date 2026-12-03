@@ -3,7 +3,7 @@ package com.github.sculkhorde.common.entity.projectile;
 import com.github.sculkhorde.core.ModEntities;
 import com.github.sculkhorde.core.ModMobEffects;
 import com.github.sculkhorde.util.ColorUtil;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.ParticleUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -64,7 +64,7 @@ public class SmallBroodAcidProjectileEntity extends AbstractProjectileEntity imp
         {
             if(getOwner() instanceof LivingEntity owner)
             {
-                EntityAlgorithms.doCorrodedDamageToEntity(owner, livingEntity, this.getDamage());
+                EntityUtil.doCorrodedDamageToEntity(owner, livingEntity, this.getDamage());
                 return;
             }
 
@@ -86,7 +86,7 @@ public class SmallBroodAcidProjectileEntity extends AbstractProjectileEntity imp
 
     private void spawnLingeringCloud() {
 
-        double distanceFromGround = EntityAlgorithms.getEntityDistanceFromGround(this);
+        double distanceFromGround = EntityUtil.getEntityDistanceFromGround(this);
         double spawnHeight = getY();
         if(distanceFromGround < 3)
         {

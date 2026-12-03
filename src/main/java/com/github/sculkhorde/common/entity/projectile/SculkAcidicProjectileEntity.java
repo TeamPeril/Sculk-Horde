@@ -4,7 +4,7 @@ import com.github.sculkhorde.common.effect.CorrodingEffect;
 import com.github.sculkhorde.core.ModEntities;
 import com.github.sculkhorde.core.ModItems;
 import com.github.sculkhorde.util.DifficultyUtil;
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.ProjectileUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.core.particles.ItemParticleOption;
@@ -90,7 +90,7 @@ public class SculkAcidicProjectileEntity extends CustomItemProjectileEntity {
 
             if(owner != null)
             {
-                if(EntityAlgorithms.isSculkLivingEntity.test(owner) && EntityAlgorithms.isSculkLivingEntity.test(target))
+                if(EntityUtil.isSculkLivingEntity.test(owner) && EntityUtil.isSculkLivingEntity.test(target))
                 {
                     return;
                 }
@@ -103,7 +103,7 @@ public class SculkAcidicProjectileEntity extends CustomItemProjectileEntity {
 
             if(DifficultyUtil.isCurrentDifficultyEasy())
             {
-                EntityAlgorithms.doSculkPiercingDamageToEntity(owner, target, 6F, 5F);
+                EntityUtil.doSculkPiercingDamageToEntity(owner, target, 6F, 5F);
             }
             else if(DifficultyUtil.isCurrentDifficultyNormal())
             {
@@ -113,7 +113,7 @@ public class SculkAcidicProjectileEntity extends CustomItemProjectileEntity {
                 }
                 else
                 {
-                    EntityAlgorithms.doSculkPiercingDamageToEntity(owner, target, 6F, 2F);
+                    EntityUtil.doSculkPiercingDamageToEntity(owner, target, 6F, 2F);
                 }
             }
             else if(DifficultyUtil.isCurrentDifficultyHard())
@@ -124,7 +124,7 @@ public class SculkAcidicProjectileEntity extends CustomItemProjectileEntity {
                 }
                 else
                 {
-                    EntityAlgorithms.doCorrodedDamageToEntity(owner, target, 5F);
+                    EntityUtil.doCorrodedDamageToEntity(owner, target, 5F);
                 }
             }
 

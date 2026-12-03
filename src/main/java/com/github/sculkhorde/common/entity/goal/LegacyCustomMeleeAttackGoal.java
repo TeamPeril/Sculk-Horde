@@ -1,6 +1,6 @@
 package com.github.sculkhorde.common.entity.goal;
 
-import com.github.sculkhorde.util.EntityAlgorithms;
+import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
@@ -27,7 +27,7 @@ public class LegacyCustomMeleeAttackGoal extends Goal{
     protected boolean canPenalize = false;
     protected int ATTACK_ANIMATION_DELAY_TICKS;
 
-    protected EntityAlgorithms.DelayedHurtScheduler delayedHurtScheduler;
+    protected EntityUtil.DelayedHurtScheduler delayedHurtScheduler;
 
     public LegacyCustomMeleeAttackGoal(PathfinderMob mob, double speedMod, boolean followTargetIfNotSeen, int attackAnimationDelayTicksIn) {
         this.mob = mob;
@@ -35,7 +35,7 @@ public class LegacyCustomMeleeAttackGoal extends Goal{
         this.followingTargetEvenIfNotSeen = followTargetIfNotSeen;
         this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK));
         ATTACK_ANIMATION_DELAY_TICKS = attackAnimationDelayTicksIn;
-        delayedHurtScheduler = new EntityAlgorithms.DelayedHurtScheduler(this, mob, ATTACK_ANIMATION_DELAY_TICKS);
+        delayedHurtScheduler = new EntityUtil.DelayedHurtScheduler(this, mob, ATTACK_ANIMATION_DELAY_TICKS);
     }
 
     protected float getMinimumDistanceToTarget()
@@ -144,7 +144,7 @@ public class LegacyCustomMeleeAttackGoal extends Goal{
 
         this.mob.getLookControl().setLookAt(target, 30.0F, 30.0F);
 
-        double distanceFromTarget = EntityAlgorithms.getDistanceBetweenEntities(mob, target);
+        double distanceFromTarget = EntityUtil.getDistanceBetweenEntities(mob, target);
 
         this.ticksUntilNextAttack = Math.max(getTicksUntilNextAttack()- 1, 0);
 

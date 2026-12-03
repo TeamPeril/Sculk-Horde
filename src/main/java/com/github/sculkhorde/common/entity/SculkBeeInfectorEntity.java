@@ -6,7 +6,7 @@ import com.github.sculkhorde.core.SculkHorde;
 import com.github.sculkhorde.systems.infestation_systems.block_infestation_system.BlockInfestationSystem;
 import com.github.sculkhorde.systems.cursor_system.CursorSystem;
 import com.github.sculkhorde.systems.cursor_system.VirtualSurfaceInfestorCursor;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.TickTask;
 import net.minecraft.server.level.ServerLevel;
@@ -93,7 +93,7 @@ public class SculkBeeInfectorEntity extends SculkBeeHarvesterEntity implements G
             return false;
         }
 
-        if(!BlockAlgorithms.isExposedToAir((ServerLevel) level(), blockPos))
+        if(!BlockUtil.isExposedToAir((ServerLevel) level(), blockPos))
         {
             return false;
         }

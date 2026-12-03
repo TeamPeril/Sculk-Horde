@@ -2,8 +2,7 @@ package com.github.sculkhorde.common.block;
 
 import com.github.sculkhorde.core.ModBlocks;
 import com.github.sculkhorde.systems.infestation_systems.block_infestation_system.BlockInfestationSystem;
-import com.github.sculkhorde.util.BlockAlgorithms;
-import net.minecraft.server.level.ServerLevel;
+import com.github.sculkhorde.util.BlockUtil;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -14,14 +13,12 @@ import net.minecraft.world.item.Item;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
-import javax.annotation.Nullable;
 import java.util.List;
 
 public class TendrilsBlock extends VineBlock {
@@ -128,19 +125,19 @@ public class TendrilsBlock extends VineBlock {
         // If the block is valid, place it
         if(isValidFace(worldIn, northBlock, blockPosIn, Direction.SOUTH))
         {
-            BlockAlgorithms.setBlockMisc(worldIn, blockPosIn, vein.defaultBlockState().setValue(NORTH, true));
+            BlockUtil.setBlockMisc(worldIn, blockPosIn, vein.defaultBlockState().setValue(NORTH, true));
         }
         else if(isValidFace(worldIn, eastBlock, blockPosIn, Direction.WEST))
         {
-            BlockAlgorithms.setBlockMisc(worldIn, blockPosIn, vein.defaultBlockState().setValue(EAST, true));
+            BlockUtil.setBlockMisc(worldIn, blockPosIn, vein.defaultBlockState().setValue(EAST, true));
         }
         else if(isValidFace(worldIn, southBlock, blockPosIn, Direction.NORTH))
         {
-            BlockAlgorithms.setBlockMisc(worldIn, blockPosIn, vein.defaultBlockState().setValue(SOUTH, true));
+            BlockUtil.setBlockMisc(worldIn, blockPosIn, vein.defaultBlockState().setValue(SOUTH, true));
         }
         else if(isValidFace(worldIn, westBlock, blockPosIn, Direction.EAST))
         {
-            BlockAlgorithms.setBlockMisc(worldIn, blockPosIn, vein.defaultBlockState().setValue(WEST, true));
+            BlockUtil.setBlockMisc(worldIn, blockPosIn, vein.defaultBlockState().setValue(WEST, true));
         }
 
     }

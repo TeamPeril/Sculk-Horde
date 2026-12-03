@@ -123,7 +123,7 @@ public class SculkNodeBlockEntity extends BlockEntity
             level.players().forEach((player) -> {
                 if(player.blockPosition().closerThan(blockPos, distance) && !player.isCreative() && !player.isInvulnerable() && !player.isSpectator() && !PlayerProfileHandler.isPlayerVessel(player))
                 {
-                    EntityAlgorithms.applyEffectToTarget(player, MobEffects.DARKNESS, TickUnits.convertMinutesToTicks(1), 0);
+                    EntityUtil.applyEffectToTarget(player, MobEffects.DARKNESS, TickUnits.convertMinutesToTicks(1), 0);
                 }
             });
         }

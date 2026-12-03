@@ -1,8 +1,7 @@
 package com.github.sculkhorde.systems.event_system.events.HitSquadEvent;
 
-import com.github.sculkhorde.core.SculkHorde;
 import com.github.sculkhorde.systems.debugger_system.DebuggerSystem;
-import com.github.sculkhorde.util.BlockAlgorithms;
+import com.github.sculkhorde.util.BlockUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -90,7 +89,7 @@ public class HitSquadSpawnFinder {
             return;
         }
 
-        for (BlockPos neighbor : BlockAlgorithms.getNeighborsCube(current, false)) {
+        for (BlockPos neighbor : BlockUtil.getNeighborsCube(current, false)) {
             if (visitedPositions.getOrDefault(neighbor.asLong(), false)) {
                 continue;
             }
