@@ -10,8 +10,10 @@ import com.github.sculkhorde.core.*;
 import com.github.sculkhorde.misc.ModColaborationHelper;
 import com.github.sculkhorde.util.hitboxes.HitboxUtil;
 import com.google.common.base.Predicates;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.TickTask;
 import net.minecraft.server.level.ServerLevel;
@@ -35,6 +37,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.CollisionContext;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -176,14 +179,11 @@ public class EntityAlgorithms {
         // Calculate the "Effective Armor" (e.g., if 50% penetration, we use only 50% of their armor)
         float effectiveArmor = armor * (1.0f - armorPenetration);
 
-        // Create the damage source for piercing
-        DamageSource pierceSource = ModDamageSources.sculkPiercing(target, aggressor);
-
         // Use Minecraft's internal logic to calculate final damage after armor
-        float damageToDeal = CombatRules.getDamageAfterAbsorb(target, amount, pierceSource, effectiveArmor, toughness);
+        float damageToDeal = CombatRules.getDamageAfterAbsorb(target, amount, target.damageSources().generic(), effectiveArmor, toughness);
 
         // Apply the damage using our piercing source (which bypasses the game's default armor check)
-        target.hurt(pierceSource, damageToDeal);
+        target.hurt(ModDamageSources.sculkPiercing(target, aggressor), damageToDeal);
     }
 
     public static void doCorrodedDamageToEntity(LivingEntity aggressor, LivingEntity target, float amount) {
@@ -206,52 +206,51 @@ public class EntityAlgorithms {
 
 
 
+    public static boolean canApplyEffectsToTarget(LivingEntity entity, MobEffect debuff)
+    {
+        return canApplyEffectsToTarget(entity, BuiltInRegistries.MOB_EFFECT.wrapAsHolder(debuff));
+    }
+
     public static boolean canApplyEffectsToTarget(LivingEntity entity, Holder<MobEffect> debuff)
     {
-        MobEffect effect = debuff.value();
-        boolean isEntityNull = entity == null;
-        boolean isEntityDead = entity.isDeadOrDying();
-        if(isEntityNull || isEntityDead)
+        if(entity == null || entity.isDeadOrDying())
         {
             return false;
         }
-
-		boolean isEntityImmune = !entity.canBeAffected(new net.minecraft.world.effect.MobEffectInstance(debuff, 5, 0));
+        boolean isEntityImmune = !entity.canBeAffected(new MobEffectInstance(debuff, 5, 0));
         boolean isEntityInvulnerable = entity.isInvulnerable();
         boolean isEntityAttackable = entity.isAttackable();
-        boolean doesEntityHaveDebuffAlready = entity.getEffect(debuff) != null;
+        boolean doesEntityHaveDebuffAlready = entity.hasEffect(debuff);
         if(isEntityImmune || isEntityInvulnerable || !isEntityAttackable || doesEntityHaveDebuffAlready)
         {
             return false;
         }
-
-        boolean doesHaveNeurotoxinEffect = entity.getEffect(ModMobEffects.ROOTED_EFFECT) != null;
-
-        boolean isApplyingNeurotoxinEffect = effect instanceof RootedEffect;
-
+        boolean doesHaveNeurotoxinEffect = entity.hasEffect(ModMobEffects.ROOTED_EFFECT);
+        boolean isApplyingNeurotoxinEffect = debuff.value() instanceof RootedEffect;
         if(doesHaveNeurotoxinEffect && isApplyingNeurotoxinEffect)
         {
             return false;
         }
-
-        if(entity instanceof InfestationPurifierEntity && debuff instanceof SculkBurrowedEffect)
+        if(entity instanceof InfestationPurifierEntity && debuff.value() instanceof SculkBurrowedEffect)
         {
             return false;
         }
-
         return true;
+    }
+
+    public static void applyEffectToTarget(LivingEntity entity, MobEffect debuff, int duration, int amplifier)
+    {
+        applyEffectToTarget(entity, BuiltInRegistries.MOB_EFFECT.wrapAsHolder(debuff), duration, amplifier);
     }
 
     public static void applyEffectToTarget(LivingEntity entity, Holder<MobEffect> debuff, int duration, int amplifier)
     {
         if(canApplyEffectsToTarget(entity, debuff))
         {
-            MobEffect effect = debuff.value();
             entity.getServer().tell(new TickTask(entity.getServer().getTickCount() + 1, () -> {
                 entity.addEffect(new MobEffectInstance(debuff, duration, amplifier));
             }));
-
-            if(effect == ModMobEffects.SCULK_INFECTION.get() || effect == ModMobEffects.DISEASED_CYSTS.get() || effect == ModMobEffects.ROOTED_EFFECT.get())
+            if(debuff == ModMobEffects.SCULK_INFECTION || debuff == ModMobEffects.DISEASED_CYSTS || debuff == ModMobEffects.ROOTED_EFFECT)
             {
                 SculkHorde.statisticsData.incrementTotalVictimsInfested();
             }
@@ -260,14 +259,13 @@ public class EntityAlgorithms {
 
     public static void reducePurityEffectDuration(LivingEntity entity, int amountInTicks)
     {
-        Holder<MobEffect> purifyHolder = ModMobEffects.PURITY;
-        if(entity.getEffect(purifyHolder) != null)
+        if(entity.hasEffect(ModMobEffects.PURITY))
         {
             entity.getServer().tell(new TickTask(entity.getServer().getTickCount() + 1, () -> {
-                MobEffectInstance purityEffect = entity.getEffect(purifyHolder);
+                MobEffectInstance purityEffect = entity.getEffect(ModMobEffects.PURITY);
                 int newDuration = Math.max(purityEffect.getDuration() - amountInTicks, 0);
-                entity.removeEffect(purifyHolder);
-                entity.addEffect(new MobEffectInstance(purifyHolder, newDuration, purityEffect.getAmplifier()));
+                entity.removeEffect(ModMobEffects.PURITY);
+                entity.addEffect(new MobEffectInstance(ModMobEffects.PURITY, newDuration, purityEffect.getAmplifier()));
             }));
         }
     }
@@ -351,9 +349,9 @@ public class EntityAlgorithms {
      */
     public static boolean isLivingEntityInfected(LivingEntity e)
     {
-        return e.getEffect(ModMobEffects.SCULK_INFECTION) != null ||
-                e.getEffect(ModMobEffects.DISEASED_CYSTS) != null ||
-                e.getEffect(ModMobEffects.ROOTED_EFFECT) != null;
+        return e.hasEffect(ModMobEffects.SCULK_INFECTION) ||
+                e.hasEffect(ModMobEffects.DISEASED_CYSTS) ||
+                e.hasEffect(ModMobEffects.ROOTED_EFFECT);
     }
 
 
@@ -399,6 +397,30 @@ public class EntityAlgorithms {
         }
 
         return !entity.onGround(); // If no blocks found and not on ground, it's flying
+    }
+
+    public static Vec3 getGroundPos(Level level, Vec3 origin)
+    {
+        // Shoot ray cast downward to the very bottom of the world
+        Vec3 destination = new Vec3(origin.x, level.getMinBuildHeight(), origin.z);
+
+        // Use CollisionContext.empty() instead of a null Entity
+        ClipContext context = new ClipContext(
+                origin,
+                destination,
+                ClipContext.Block.COLLIDER,
+                ClipContext.Fluid.ANY,
+                CollisionContext.empty()
+        );
+
+        BlockHitResult hitResult = level.clip(context);
+
+        if(hitResult.getType() == HitResult.Type.MISS)
+        {
+            return origin;
+        }
+
+        return hitResult.getLocation();
     }
 
     public static boolean isLivingEntityInvulnerable(LivingEntity entity)
@@ -563,7 +585,7 @@ public class EntityAlgorithms {
             return true;
         }
 
-        if(entity instanceof Player player && player.getEffect(ModMobEffects.SCULK_VESSEL) != null)
+        if(entity instanceof Player player && player.hasEffect(ModMobEffects.SCULK_VESSEL))
         {
             return true;
         }
@@ -731,6 +753,13 @@ public class EntityAlgorithms {
         return list;
     }
 
+    public static List<LivingEntity> getAllLivingEntitiesAtBlockPos(ServerLevel level, BlockPos origin, int squareLength)
+    {
+        AABB boundingBox = HitboxUtil.createBoundingBoxCubeAtBlockPos(origin.getCenter(), squareLength);
+        List<LivingEntity> livingEntitiesInRange = level.getEntitiesOfClass(LivingEntity.class, boundingBox, Predicates.alwaysTrue());
+        return livingEntitiesInRange;
+    }
+
     public static List<LivingEntity> getEntitiesExceptOwnerInBoundingBox(LivingEntity entity, ServerLevel serverLevel, AABB boundingBox)
     {
         List<LivingEntity> list = serverLevel.getEntitiesOfClass(LivingEntity.class, boundingBox, new Predicate<LivingEntity>() {
@@ -766,13 +795,6 @@ public class EntityAlgorithms {
                 return !EntityAlgorithms.isInvalidTargetForSculkHorde(livingEntity);
             }
         });
-        return livingEntitiesInRange;
-    }
-
-    public static List<LivingEntity> getAllLivingEntitiesAtBlockPos(ServerLevel level, BlockPos origin, int squareLength)
-    {
-        AABB boundingBox = HitboxUtil.createBoundingBoxCubeAtBlockPos(origin.getCenter(), squareLength);
-        List<LivingEntity> livingEntitiesInRange = level.getEntitiesOfClass(LivingEntity.class, boundingBox, Predicates.alwaysTrue());
         return livingEntitiesInRange;
     }
 
@@ -970,43 +992,5 @@ public class EntityAlgorithms {
             ticksRemaining = delayInTicks;
             active = false;
         }
-    }
-
-    /**
-     * Finds the ground position at the given target coordinates.
-     * Searches up and down from the target Y to find a solid surface.
-     */
-    public static Vec3 getGroundPos(Level level, Vec3 target)
-    {
-        int searchRange = 64; // Search up/down 64 blocks
-        BlockPos.MutableBlockPos mutablePos = new BlockPos.MutableBlockPos(
-            Math.floor(target.x), Math.floor(target.y), Math.floor(target.z));
-
-        // Try to find ground by checking motion blocking heightmap first (fast)
-        BlockPos heightmapPos = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, mutablePos.immutable());
-        int groundY = heightmapPos != null ? heightmapPos.getY() : level.getMinBuildHeight();
-
-        // If we got a valid height, use it; otherwise fall back to block collision search
-        if(groundY > level.getMinBuildHeight())
-        {
-            return new Vec3(target.x, groundY, target.z);
-        }
-
-        // Fallback: scan for solid blocks near the target Y
-        int startY = Math.max(level.getMinBuildHeight(), (int)Math.floor(target.y) - searchRange);
-        int endY = Math.min(level.getMaxBuildHeight(), (int)Math.ceil(target.y) + searchRange);
-
-        for(int y = startY; y <= endY; y++)
-        {
-            mutablePos.set(Math.floor(target.x), y, Math.floor(target.z));
-            net.minecraft.world.level.block.state.BlockState state = level.getBlockState(mutablePos);
-            if(state.isSolidRender(level, mutablePos))
-            {
-                return new Vec3(target.x, y + 1, target.z);
-            }
-        }
-
-        // If no ground found, return original target Y
-        return target;
     }
 }

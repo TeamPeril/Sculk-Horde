@@ -177,6 +177,11 @@ public class SculkPopulationSystem {
         }
     }
 
+    public static void trySpawnScoutingPhantom(Level worldIn, BlockPos spawnPos)
+    {
+        trySpawnScoutingPhantom(worldIn, spawnPos, false);
+    }
+
     public static void trySpawnScoutingPhantom(Level worldIn, BlockPos spawnPos, boolean force)
     {
         if(SculkHorde.populationHandler.isScoutingPhantomPopulationAtMax() && !force)

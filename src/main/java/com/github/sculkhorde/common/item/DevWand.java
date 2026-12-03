@@ -1,6 +1,7 @@
 package com.github.sculkhorde.common.item;
 
 import com.github.sculkhorde.core.SculkHorde;
+import com.github.sculkhorde.systems.SculkPopulationSystem;
 import com.github.sculkhorde.util.BlockAlgorithms;
 import com.github.sculkhorde.util.NodeUtil;
 import com.github.sculkhorde.util.StructureUtil;
@@ -83,7 +84,8 @@ public class DevWand extends Item {
 
 		//InfestationUtil.infestArea((ServerLevel) level, hitPosBlock, hitPosBlock);
 
-		NodeUtil.tryMoveOldestNodeTo((ServerLevel) level, hitPosBlock, true);
+		//NodeUtil.tryMoveOldestNodeTo((ServerLevel) level, hitPosBlock, true);
+		SculkPopulationSystem.trySpawnScoutingPhantom(level, hitPosBlock, true);
 
 		return InteractionResultHolder.pass(itemstack);
 	}
