@@ -508,12 +508,6 @@ public class EntityUtil {
             return true;
         }
 
-        if(entity instanceof Player player)
-        {
-            return PlayerProfileHandler.isPlayerActiveVessel(player);
-        }
-
-
         return false;
     }
 
@@ -579,11 +573,6 @@ public class EntityUtil {
     public static boolean isInvalidTargetForSculkHorde(LivingEntity entity)
     {
         if(isEntityUntargetable(entity))
-        {
-            return true;
-        }
-
-        if(entity instanceof Player player && player.hasEffect(ModMobEffects.SCULK_VESSEL))
         {
             return true;
         }

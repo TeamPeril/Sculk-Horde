@@ -4,6 +4,7 @@ import com.github.sculkhorde.core.ModItems;
 import com.github.sculkhorde.core.ModMobEffects;
 import com.github.sculkhorde.core.ModSavedData;
 import com.github.sculkhorde.util.PlayerProfileHandler;
+import com.github.sculkhorde.util.TeamUtil;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.Container;
@@ -77,6 +78,7 @@ public class TomeOfVeilItem extends TomeItem {
 				profile.setActiveVessel(false);
 				player.removeEffect(ModMobEffects.SCULK_VESSEL);
 				player.sendSystemMessage(Component.literal("Your powers are hidden. You now appear normal."));
+				TeamUtil.leaveSculkHordeTeam(player);
 
 				removeAllItems(player, ModItems.TOME_OF_REINFORCEMENT.get());
 				removeAllItems(player, ModItems.TOME_OF_SPINES.get());
@@ -86,6 +88,7 @@ public class TomeOfVeilItem extends TomeItem {
 			else
 			{
 				profile.setActiveVessel(true);
+				TeamUtil.joinSculkHordeTeam(player);
 				MobEffectInstance effectInstance = new MobEffectInstance(ModMobEffects.SCULK_VESSEL, Integer.MAX_VALUE);
 				player.addEffect(effectInstance);
 				player.sendSystemMessage(Component.literal("Your powers are now active. You now appear as a vessel."));

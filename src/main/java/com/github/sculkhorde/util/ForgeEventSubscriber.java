@@ -271,6 +271,10 @@ public class ForgeEventSubscriber {
         {
             MobEffectInstance effectInstance = new MobEffectInstance(ModMobEffects.SCULK_VESSEL, Integer.MAX_VALUE);
             event.getEntity().addEffect(effectInstance);
+            if(!TeamUtil.isOnSculkHordeTeam(event.getEntity()))
+            {
+                TeamUtil.joinSculkHordeTeam(event.getEntity());
+            }
         }
     }
 

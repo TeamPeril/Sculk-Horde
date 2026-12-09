@@ -2,6 +2,7 @@ package com.github.sculkhorde.common.entity.components;
 
 import com.github.sculkhorde.common.entity.ISculkSmartEntity;
 import com.github.sculkhorde.systems.debugger_system.DebuggerSystem;
+import com.github.sculkhorde.util.TeamUtil;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 
@@ -41,6 +42,18 @@ public interface TargetRetention
                 return hasNotReachedTimeout;
             }
             return true;
+        };
+    }
+
+    /**
+     * Creates a retention rule based on if the target is on our team. Mainly used for vessels who switch team mid battle
+     *
+     * @return A TargetRetention that drops targets after timeout
+     */
+    static TargetRetention onMyTeam()
+    {
+        return (target, mob) -> {
+            return !TeamUtil.areTheseEntitiesOnSameTeamOrAllies(target, mob);
         };
     }
 
