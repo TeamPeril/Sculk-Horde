@@ -4,6 +4,7 @@ import com.github.sculkhorde.common.entity.infection.CursorSurfacePurifierEntity
 import com.github.sculkhorde.core.ModConfig;
 import com.github.sculkhorde.core.ModEntities;
 import com.github.sculkhorde.util.EntityUtil;
+import com.github.sculkhorde.util.TeamUtil;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -187,11 +188,11 @@ public class InfestationPurifierEntity extends PathfinderMob implements GeoEntit
 
         tellServerToSpawnCursors();
 
-        // Any sculk entity within 10 blocks of the spewer will be set on fire
+        // Any sculk team member or ally within 10 blocks of the spewer will be set on fire
         ArrayList<LivingEntity> entities = (ArrayList<LivingEntity>) EntityUtil.getLivingEntitiesInBoundingBox((ServerLevel) level(), this.getBoundingBox().inflate(10));
         for (LivingEntity entity : entities)
         {
-            if (entity != null && EntityUtil.isSculkLivingEntity.test(entity) || EntityUtil.isLivingEntityAllyToSculkHorde(entity))
+            if (entity != null && EntityUtil.isLivingEntityOnOurTeamOrAlly(entity))
             {
                 // Set entity on fire
                 entity.setRemainingFireTicks((int)(20 * (60)));

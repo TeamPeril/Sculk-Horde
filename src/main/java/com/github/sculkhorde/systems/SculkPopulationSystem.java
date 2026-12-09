@@ -25,7 +25,7 @@ import java.util.*;
 
 public class SculkPopulationSystem {
 
-    Collection<ISculkSmartEntity> population = new ArrayList<>();
+    Collection<LivingEntity> population = new ArrayList<>();
     Collection<SculkPhantomEntity> scoutingPhantomsPopulation = new ArrayList<>();
 
     protected long lastTimeOfPopulationRecount = 0;
@@ -102,7 +102,7 @@ public class SculkPopulationSystem {
                     continue;
                 }
 
-                if(!EntityUtil.isSculkLivingEntity.test((LivingEntity) entity))
+                if(!EntityUtil.isLivingEntityOnOurTeam((LivingEntity) entity))
                 {
                     continue;
                 }
@@ -117,7 +117,7 @@ public class SculkPopulationSystem {
                     scoutingPhantomsPopulation.add(phantom);
                 }
 
-                population.add((ISculkSmartEntity) entity);
+                population.add((LivingEntity) entity);
             }
         });
 
@@ -156,30 +156,18 @@ public class SculkPopulationSystem {
 
     public void despawnIdleMobs()
     {
-        for(ISculkSmartEntity entity : population)
+        for(LivingEntity entity : population)
         {
-            LivingEntity livingEntity = (LivingEntity) entity;
-            Optional<RaidEvent> nearestRaid = EventSystem.getNearestRaidEvent((ServerLevel) livingEntity.level(), livingEntity.blockPosition());
-
-            if(nearestRaid.isEmpty())
+            if(entity instanceof ISculkSmartEntity sculkEntity)
             {
-                continue;
-            }
-
-            boolean isTooFarFromRaid = BlockUtil.getBlockDistance(nearestRaid.get().getRaidLocation(), livingEntity.blockPosition()) > 300;
-
-            if((entity.isIdle() && !entity.isParticipatingInRaid()) || (entity.isParticipatingInRaid() && isTooFarFromRaid))
-            {
-                livingEntity.discard();
-                ModSavedData.getSaveData().addSculkAccumulatedMass((int) livingEntity.getHealth());
-                SculkHorde.statisticsData.addTotalMassFromDespawns((int) livingEntity.getHealth());
+                if((sculkEntity.isIdle() && !sculkEntity.isParticipatingInRaid()))
+                {
+                    entity.discard();
+                    ModSavedData.getSaveData().addSculkAccumulatedMass((int) entity.getHealth());
+                    SculkHorde.statisticsData.addTotalMassFromDespawns((int) entity.getHealth());
+                }
             }
         }
-    }
-
-    public static void trySpawnScoutingPhantom(Level worldIn, BlockPos spawnPos)
-    {
-        trySpawnScoutingPhantom(worldIn, spawnPos, false);
     }
 
     public static void trySpawnScoutingPhantom(Level worldIn, BlockPos spawnPos, boolean force)

@@ -60,7 +60,7 @@ public class FloorSoulSpearsAttackEntity extends SpecialEffectEntity implements 
                 return;
             }
 
-            if(EntityUtil.isSculkLivingEntity.test(targetEntity))
+            if(EntityUtil.isLivingEntityOnOurTeamOrAlly(targetEntity))
             {
                 return;
             }

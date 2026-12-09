@@ -52,7 +52,7 @@ public class DiseasedCystsEffect extends MobEffect {
             return false;
         }
 
-        if(EntityUtil.isSculkLivingEntity.test(sourceEntity) || ModSavedData.getSaveData().isHordeDefeated())
+        if(EntityUtil.isLivingEntityOnOurTeam(sourceEntity) || ModSavedData.getSaveData().isHordeDefeated())
         {
             // Remove effect
             sourceEntity.removeEffect(ModMobEffects.SCULK_INFECTION);

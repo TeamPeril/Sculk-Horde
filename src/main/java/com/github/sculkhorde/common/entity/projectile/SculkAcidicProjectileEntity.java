@@ -90,7 +90,7 @@ public class SculkAcidicProjectileEntity extends CustomItemProjectileEntity {
 
             if(owner != null)
             {
-                if(EntityUtil.isSculkLivingEntity.test(owner) && EntityUtil.isSculkLivingEntity.test(target))
+                if(EntityUtil.isLivingEntityOnOurTeam(owner) && EntityUtil.isLivingEntityOnOurTeamOrAlly(target))
                 {
                     return;
                 }

@@ -53,7 +53,7 @@ public class SculkBurrowedEffect extends MobEffect implements IPotionExpireEffec
 
         LivingEntity entity = event.getEntity();
         // OR mob outside of world border
-        if(entity == null || EntityUtil.isSculkLivingEntity.test(entity) || !entity.level().isInWorldBounds(entity.blockPosition()))
+        if(entity == null || EntityUtil.isLivingEntityOnOurTeamOrAlly(entity) || !entity.level().isInWorldBounds(entity.blockPosition()))
         {
             return;
         }
@@ -107,7 +107,7 @@ public class SculkBurrowedEffect extends MobEffect implements IPotionExpireEffec
     public boolean applyEffectTick(LivingEntity entity, int amplifier) {
         super.applyEffectTick(entity, amplifier);
         if(entity.level().isClientSide()) { return false;}
-        if(EntityUtil.isSculkLivingEntity.test(entity) || ModSavedData.getSaveData().isHordeDefeated())
+        if(EntityUtil.isLivingEntityOnOurTeamOrAlly(entity) || ModSavedData.getSaveData().isHordeDefeated())
         {
             // Remove effect
             entity.removeEffect(ModMobEffects.SCULK_INFECTION);

@@ -467,7 +467,7 @@ public class SculkPhantomEntity extends FlyingMob implements GeoEntity, ISculkSm
 
             for(LivingEntity mob : nearbyMobs)
             {
-                if(EntityUtil.isSculkLivingEntity.test(mob))
+                if(EntityUtil.isLivingEntityOnOurTeam(mob))
                 {
                     return false;
                 }

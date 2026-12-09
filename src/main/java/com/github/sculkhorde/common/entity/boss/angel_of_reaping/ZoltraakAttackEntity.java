@@ -312,7 +312,7 @@ public class ZoltraakAttackEntity extends SpecialEffectEntity implements GeoEnti
 
         if(sourceEntity == null)
         {
-            entitiesHit = hitbox.getLivingEntitiesInHitbox(level, sourceEntity, EntityUtil.isNotSculkHordeLivingEntity);
+            entitiesHit = hitbox.getLivingEntitiesInHitbox(level, sourceEntity, EntityUtil.isNotOnTeamOrAlly);
         }
         else if(sourceEntity instanceof Player)
         {
@@ -320,7 +320,7 @@ public class ZoltraakAttackEntity extends SpecialEffectEntity implements GeoEnti
         }
         else
         {
-            entitiesHit = hitbox.getLivingEntitiesInHitbox(level, sourceEntity, EntityUtil.isNotSculkHordeLivingEntity);
+            entitiesHit = hitbox.getLivingEntitiesInHitbox(level, sourceEntity, EntityUtil.isNotOnTeamOrAlly);
         }
 
         entitiesHit.sort(Comparator.comparingDouble(sourceEntity::distanceTo));
@@ -339,7 +339,7 @@ public class ZoltraakAttackEntity extends SpecialEffectEntity implements GeoEnti
         }
         else
         {
-            entitiesHit = hitbox.getLivingEntitiesInHitbox(sourceEntity.level(), sourceEntity, EntityUtil.isNotSculkHordeLivingEntity);
+            entitiesHit = hitbox.getLivingEntitiesInHitbox(sourceEntity.level(), sourceEntity, EntityUtil.isNotOnTeamOrAlly);
         }
 
         for (LivingEntity entity : entitiesHit) {

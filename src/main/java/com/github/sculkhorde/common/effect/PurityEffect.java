@@ -62,7 +62,7 @@ public class PurityEffect extends MobEffect {
         }
 
         // If Sculk Living Entity, do damage
-        if(EntityUtil.isSculkLivingEntity.test(entity) || EntityUtil.isLivingEntityAllyToSculkHorde(entity))
+        if(EntityUtil.isLivingEntityOnOurTeamOrAlly(entity))
         {
             entity.hurt(entity.damageSources().magic(), 1);
         }

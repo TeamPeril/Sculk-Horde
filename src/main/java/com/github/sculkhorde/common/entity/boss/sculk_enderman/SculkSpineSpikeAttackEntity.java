@@ -54,7 +54,7 @@ public class SculkSpineSpikeAttackEntity extends SpecialEffectEntity implements 
                 return;
             }
 
-            if(EntityUtil.isSculkLivingEntity.test(targetEntity))
+            if(EntityUtil.isLivingEntityOnOurTeamOrAlly(targetEntity))
             {
                 return;
             }

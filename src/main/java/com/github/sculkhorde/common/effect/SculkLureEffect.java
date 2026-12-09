@@ -63,7 +63,7 @@ public class SculkLureEffect extends MobEffect {
     public boolean applyEffectTick(LivingEntity entity, int p_19468_) {
 
         if(entity.level().isClientSide()) { return false;}
-        if(EntityUtil.isSculkLivingEntity.test(entity))
+        if(EntityUtil.isLivingEntityOnOurTeamOrAlly(entity))
         {
             // Remove effect
             entity.removeEffect(ModMobEffects.SCULK_LURE);

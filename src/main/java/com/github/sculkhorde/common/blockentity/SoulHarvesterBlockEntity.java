@@ -310,7 +310,7 @@ public class SoulHarvesterBlockEntity extends BlockEntity implements MenuProvide
             if (!(killedEntitiy instanceof LivingEntity)) { return false; }
 
             // Do not accept xp from sculk entities
-            if(EntityUtil.isSculkLivingEntity.test((LivingEntity) killedEntitiy)) { return false; }
+            if(EntityUtil.isLivingEntityOnOurTeam((LivingEntity) killedEntitiy)) { return false; }
             // Do not accept xp from infestation purifiers
             if(killedEntitiy instanceof InfestationPurifierEntity) { return false; }
 

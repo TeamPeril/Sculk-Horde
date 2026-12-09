@@ -5,16 +5,14 @@ import com.github.sculkhorde.core.ModEntities;
 import com.github.sculkhorde.core.ModSavedData;
 import com.github.sculkhorde.core.SculkHorde;
 import com.github.sculkhorde.systems.gravemind_system.Gravemind;
+import com.github.sculkhorde.util.TeamUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Difficulty;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
@@ -321,8 +319,12 @@ public class EntityFactory {
         Optional<EntityFactoryEntry> entry = getEntry(entityType);
         if(entry.isPresent())
         {
-            entry.get().getEntity().spawn((ServerLevel) level, pos, MobSpawnType.SPAWNER);
-            SculkHorde.statisticsData.incrementTotalUnitsSpawned();
+            LivingEntity spawnedEntity = entry.get().getEntity().spawn((ServerLevel) level, pos, MobSpawnType.SPAWNER);
+            if(spawnedEntity != null)
+            {
+                TeamUtil.joinSculkHordeTeam(spawnedEntity);
+                SculkHorde.statisticsData.incrementTotalUnitsSpawned();
+            }
         }
     }
 

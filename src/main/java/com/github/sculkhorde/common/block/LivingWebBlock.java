@@ -36,7 +36,7 @@ public class LivingWebBlock extends SculkVeinBlock {
 
         if(entity instanceof LivingEntity livingEntity)
         {
-            if(EntityUtil.isSculkLivingEntity.test(livingEntity))
+            if(EntityUtil.isLivingEntityOnOurTeamOrAlly(livingEntity))
             {
                 return;
             }

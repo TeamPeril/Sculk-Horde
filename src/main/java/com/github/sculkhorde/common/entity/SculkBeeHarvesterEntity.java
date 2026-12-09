@@ -1,6 +1,7 @@
 package com.github.sculkhorde.common.entity;
 
 import com.github.sculkhorde.common.blockentity.SculkBeeNestBlockEntity;
+import com.github.sculkhorde.common.entity.components.TargetParameters;
 import com.github.sculkhorde.core.ModBlocks;
 import com.github.sculkhorde.core.ModEntities;
 import com.github.sculkhorde.util.BlockUtil;
@@ -61,7 +62,7 @@ import java.util.function.Predicate;
  * A lot of this is copied from BeeEntity.java.
  * I do not want to learn how to use mixins, so I am just copying the code.
  */
-public class SculkBeeHarvesterEntity extends Monster implements GeoEntity, FlyingAnimal {
+public class SculkBeeHarvesterEntity extends Monster implements GeoEntity, FlyingAnimal, ISculkSmartEntity {
 
     /**
      * In order to create a mob, the following java files were created/edited.<br>
@@ -82,33 +83,19 @@ public class SculkBeeHarvesterEntity extends Monster implements GeoEntity, Flyin
 
     protected final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
-    public static final float FLAP_DEGREES_PER_TICK = 120.32113F;
     public static final int TICKS_PER_FLAP = Mth.ceil(1.4959966F);
     public static final String TAG_CROPS_GROWN_SINCE_POLLINATION = "CropsGrownSincePollination";
-    public static final String TAG_CANNOT_ENTER_HIVE_TICKS = "CannotEnterHiveTicks";
     public static final String TAG_TICKS_SINCE_POLLINATION = "TicksSincePollination";
     public static final String TAG_HAS_STUNG = "HasStung";
     public static final String TAG_HAS_NECTAR = "HasNectar";
     public static final String TAG_FLOWER_POS = "FlowerPos";
     public static final String TAG_HIVE_POS = "HivePos";
-    protected int timeWithoutHive;
-    protected boolean hasHiveInRange;
-    protected int disruptorInRange;
     protected static final EntityDataAccessor<Byte> DATA_FLAGS_ID = SynchedEntityData.defineId(SculkBeeHarvesterEntity.class, EntityDataSerializers.BYTE);
-    protected static final int FLAG_ROLL = 2;
-    protected static final int FLAG_HAS_STUNG = 4;
-    protected static final int FLAG_HAS_NECTAR = 8;
-    protected static final int STING_DEATH_COUNTDOWN = 1200;
     protected static final int TICKS_BEFORE_GOING_TO_KNOWN_FLOWER = 2400;
     protected static final int TICKS_WITHOUT_NECTAR_BEFORE_GOING_HOME = 3600;
     protected static final int MIN_ATTACK_DIST = 4;
     protected static final int MAX_CROPS_GROWABLE = 10;
-    protected static final int POISON_SECONDS_NORMAL = 10;
-    protected static final int POISON_SECONDS_HARD = 18;
     protected static final int TOO_FAR_DISTANCE = 64;
-    protected static final int HIVE_CLOSE_ENOUGH_DISTANCE = 2;
-    protected static final int PATHFIND_TO_HIVE_WHEN_CLOSER_THAN = 16;
-    protected static final int HIVE_SEARCH_DISTANCE = 20;
 
     protected float rollAmount;
     protected float rollAmountO;
@@ -227,6 +214,26 @@ public class SculkBeeHarvesterEntity extends Monster implements GeoEntity, Flyin
 
         return false;
     };
+
+    @Override
+    public boolean isParticipatingInRaid() {
+        return false;
+    }
+
+    @Override
+    public void setParticipatingInRaid(boolean isParticipatingInRaidIn) {
+
+    }
+
+    @Override
+    public TargetParameters getTargetParameters() {
+        return null;
+    }
+
+    @Override
+    public boolean isIdle() {
+        return false;
+    }
 
     public double getArrivalThreshold() {
         return 0.1D;
@@ -586,6 +593,7 @@ public class SculkBeeHarvesterEntity extends Monster implements GeoEntity, Flyin
     public boolean isFlying() {
         return true;
     }
+
 
     /* ~~~~~~~~ Classes ~~~~~~~~ */
 

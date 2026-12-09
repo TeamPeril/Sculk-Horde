@@ -47,7 +47,7 @@ public class BlowUpPriorityBlockGoal extends MoveToBlockGoal {
             searchCoolDownTicksRemaining = searchCoolDownTicks;
         }
 
-        if(!((ISculkSmartEntity)removerMob).isParticipatingInRaid())
+        if(!removerMob.isParticipatingInRaid())
         {
             return false;
         }

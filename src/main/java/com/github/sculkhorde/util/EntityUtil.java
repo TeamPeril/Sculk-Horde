@@ -4,7 +4,6 @@ import com.github.sculkhorde.common.effect.RootedEffect;
 import com.github.sculkhorde.common.effect.SculkBurrowedEffect;
 import com.github.sculkhorde.common.entity.ISculkSmartEntity;
 import com.github.sculkhorde.common.entity.InfestationPurifierEntity;
-import com.github.sculkhorde.common.entity.SculkBeeHarvesterEntity;
 import com.github.sculkhorde.common.entity.goal.LegacyCustomMeleeAttackGoal;
 import com.github.sculkhorde.core.*;
 import com.github.sculkhorde.misc.ModColaborationHelper;
@@ -316,30 +315,20 @@ public class EntityUtil {
      * Determines if an Entity belongs to the sculk based on rules
      * @return True if Valid, False otherwise
      */
-    public static Predicate<LivingEntity> isSculkLivingEntity = (e) ->
+    public static Predicate<LivingEntity> isISculkSmartEntity = (e) ->
     {
         if(e == null)
         {
             return false;
         }
-        boolean hasSculkEntityTag = e.getType().is(ModEntities.EntityTags.SCULK_ENTITY);
-        boolean implementsISculkSmartEntity = e instanceof ISculkSmartEntity;
 
-        // Making sure that the entity with this tag is an actual sculk horde entity.
-        if(hasSculkEntityTag && !implementsISculkSmartEntity && !(e instanceof SculkBeeHarvesterEntity))
-        {
-            SculkHorde.LOGGER.debug("ERROR | Do not give non-sculk horde entity " + e.getName().getString() + " the sculk_entity tag. This will crash your game. Mod author or modpack author, use sculk_horde_do_not_attack");
-            return false;
-        }
-
-        if(hasSculkEntityTag && implementsISculkSmartEntity)
-        {
-            return true;
-        }
-
-        return false;
+        return e instanceof ISculkSmartEntity;
     };
 
+    public static boolean hasSculkEntityTag(Entity e)
+    {
+        return e.getType().is(ModEntities.EntityTags.SCULK_ENTITY);
+    }
 
     /**
      * Determines if an Entity is Infected based on if it has a potion effect
@@ -425,6 +414,11 @@ public class EntityUtil {
     public static boolean isLivingEntityInvulnerable(LivingEntity entity)
     {
         return entity.isInvulnerable() || !entity.isAttackable();
+    }
+
+    public static boolean isLivingEntityOnOurTeam(LivingEntity e)
+    {
+        return TeamUtil.isOnSculkHordeTeam(e);
     }
 
     public static boolean isLivingEntityAllyToSculkHorde(LivingEntity entity)
@@ -523,6 +517,11 @@ public class EntityUtil {
         return false;
     }
 
+    public static boolean isLivingEntityOnOurTeamOrAlly(LivingEntity e)
+    {
+        return TeamUtil.isOnSculkHordeTeam(e) || isLivingEntityAllyToSculkHorde(e);
+    }
+
     public static boolean isEntityUntargetable(LivingEntity entity)
     {
         if(entity == null)
@@ -589,7 +588,7 @@ public class EntityUtil {
             return true;
         }
 
-        if(isSculkLivingEntity.test(entity))
+        if(EntityUtil.isLivingEntityOnOurTeam(entity))
         {
             return true;
         }
@@ -631,8 +630,7 @@ public class EntityUtil {
     {
         @Override
         public boolean test(LivingEntity livingEntity) {
-            return isSculkLivingEntity.test(livingEntity)
-                    || isLivingEntityAllyToSculkHorde(livingEntity)
+            return EntityUtil.isLivingEntityOnOurTeamOrAlly(livingEntity)
                     || ModColaborationHelper.doesEntityBelongToMIAllianceMod(livingEntity)
                     || ModColaborationHelper.doesEntityBelongToSwarmInfectionMod(livingEntity)
                     || ModColaborationHelper.doesEntityBelongToBulbusMod(livingEntity)
@@ -653,24 +651,11 @@ public class EntityUtil {
         }
     };
 
-    public static Predicate<LivingEntity> isNotSculkHordeLivingEntity = new Predicate<LivingEntity>()
+    public static Predicate<LivingEntity> isNotOnTeamOrAlly = new Predicate<LivingEntity>()
     {
         @Override
         public boolean test(LivingEntity livingEntity) {
-            return !isSculkLivingEntity.test(livingEntity);
-        }
-    };
-
-    public static Predicate<Entity> isNotSculkHordeEntity = new Predicate<Entity>()
-    {
-        @Override
-        public boolean test(Entity entity) {
-
-            if(entity instanceof LivingEntity livingEntity)
-            {
-                return !isSculkLivingEntity.test(livingEntity);
-            }
-            return true;
+            return !EntityUtil.isLivingEntityOnOurTeamOrAlly(livingEntity);
         }
     };
 
@@ -679,7 +664,7 @@ public class EntityUtil {
         @Override
         public boolean test(LivingEntity livingEntity) {
 
-            if(!isSculkLivingEntity.test(livingEntity) && !isLivingEntityAllyToSculkHorde(livingEntity))
+            if(!EntityUtil.isLivingEntityOnOurTeamOrAlly(livingEntity))
             {
                 return false;
             }
@@ -730,7 +715,7 @@ public class EntityUtil {
 
     public static List<LivingEntity> getSculkHordeEntitiesInBoundingBox(ServerLevel serverLevel, AABB boundingBox)
     {
-        List<LivingEntity> list = serverLevel.getEntitiesOfClass(LivingEntity.class, boundingBox, isSculkLivingEntity);
+        List<LivingEntity> list = serverLevel.getEntitiesOfClass(LivingEntity.class, boundingBox, EntityUtil::isLivingEntityOnOurTeamOrAlly);
         return list;
     }
 
@@ -742,7 +727,7 @@ public class EntityUtil {
 
     public static List<LivingEntity> getNonSculkUnitsInBoundingBox(Level serverLevel, AABB boundingBox)
     {
-        List<LivingEntity> entities = serverLevel.getEntitiesOfClass(LivingEntity.class, boundingBox, isNotSculkHordeLivingEntity);
+        List<LivingEntity> entities = serverLevel.getEntitiesOfClass(LivingEntity.class, boundingBox, isNotOnTeamOrAlly);
         return entities;
     }
 

@@ -75,7 +75,7 @@ public class RootedEffect extends MobEffect implements IPotionExpireEffect{
 
         LivingEntity entity = event.getEntity();
         // OR mob outside of world border
-        if(entity == null || EntityUtil.isSculkLivingEntity.test(entity))
+        if(entity == null || EntityUtil.isLivingEntityOnOurTeamOrAlly(entity))
         {
             return;
         }

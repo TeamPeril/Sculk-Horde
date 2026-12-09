@@ -520,7 +520,7 @@ public class TargetParameters
         boolean isFlier = isLivingEntityFlying(e);
         boolean isWalker = !isLivingEntityFlying(e) && !isSwimmer;
 
-        if(isSculkLivingEntity.test(e) && !isFilterEnabled(TargetFilter.SCULK_HORDE_ENTITY))
+        if(EntityUtil.isLivingEntityOnOurTeam(e) && !isFilterEnabled(TargetFilter.SCULK_HORDE_ENTITY))
         {
             debugPrint(e, "is sculk horde entity. Denied.");
             return false;
@@ -567,7 +567,7 @@ public class TargetParameters
             return false;
         }
 
-        if (!isHostile && !isSculkLivingEntity.test(e) && !EntityUtil.isLivingEntityAllyToSculkHorde(e) && !isFilterEnabled(TargetFilter.PASSIVE_TO_SCULK))
+        if (!isHostile && !EntityUtil.isLivingEntityOnOurTeamOrAlly(e) && !isFilterEnabled(TargetFilter.PASSIVE_TO_SCULK))
         {
             debugPrint(e, "is passive but we don't target passives. Denied.");
             return false;

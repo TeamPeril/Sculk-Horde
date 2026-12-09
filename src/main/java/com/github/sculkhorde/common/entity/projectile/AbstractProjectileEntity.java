@@ -171,7 +171,7 @@ public abstract class AbstractProjectileEntity extends Projectile {
         if (!this.level().isClientSide()) {
             Entity entity = entityHitResult.getEntity();
             if (entity instanceof LivingEntity livingEntity){
-                if(!EntityUtil.isSculkLivingEntity.test(livingEntity) || !reflectedProjectiles.isEmpty())
+                if(!EntityUtil.isLivingEntityOnOurTeam((LivingEntity) entity) || !reflectedProjectiles.isEmpty())
                 {
                     entity.hurt(damageSources().generic(),this.getDamage());
                     applyEffectToEntity(livingEntity);

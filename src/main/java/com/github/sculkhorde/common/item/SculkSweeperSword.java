@@ -56,7 +56,7 @@ public class SculkSweeperSword extends SwordItem {
         {
             if(possibleSpikeTargets != ownerEntity)
             {
-                boolean isSculkLivingEntity = EntityUtil.isSculkLivingEntity.test(possibleSpikeTargets);
+                boolean isSculkLivingEntity = EntityUtil.isLivingEntityOnOurTeamOrAlly(possibleSpikeTargets);
                 if(isSculkLivingEntity)
                 {
                     SculkSpineSpikeAttackEntity sculkSpineSpikeAttackEntity = new SculkSpineSpikeAttackEntity(ownerEntity, possibleSpikeTargets.getX(), possibleSpikeTargets.getY(), possibleSpikeTargets.getZ(), 0);

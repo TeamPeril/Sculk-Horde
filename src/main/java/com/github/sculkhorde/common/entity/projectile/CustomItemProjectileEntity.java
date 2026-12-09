@@ -134,7 +134,7 @@ public class CustomItemProjectileEntity extends ThrowableItemProjectile {
         }
 
         // If the entity is a sculk or if the entity it hit was the owner, do nothing.
-        if(EntityUtil.isSculkLivingEntity.test((LivingEntity) raytrace.getEntity()) || getOwner() == raytrace.getEntity())
+        if(EntityUtil.isLivingEntityOnOurTeam((LivingEntity) raytrace.getEntity()) || getOwner() == raytrace.getEntity())
         {
             return;
         }

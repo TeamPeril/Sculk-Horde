@@ -219,7 +219,7 @@ public class SculkGhastEntity extends FlyingMob implements GeoEntity, ISculkSmar
             return false;
         }
 
-        if(!EntityUtil.isSculkLivingEntity.test((entity)) && !EntityUtil.isLivingEntityAllyToSculkHorde(entity))
+        if(!EntityUtil.isLivingEntityOnOurTeamOrAlly(entity))
         {
             return false;
         }

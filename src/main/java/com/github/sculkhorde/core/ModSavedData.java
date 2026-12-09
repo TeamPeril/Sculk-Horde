@@ -694,7 +694,7 @@ public class ModSavedData extends SavedData {
 
     public void addHostileToMemory(LivingEntity entityIn)
     {
-        if (entityIn == null || EntityUtil.isSculkLivingEntity.test(entityIn) || entityIn instanceof Creeper)
+        if (entityIn == null || EntityUtil.isLivingEntityOnOurTeamOrAlly(entityIn) || entityIn instanceof Creeper)
         {
             return;
         }

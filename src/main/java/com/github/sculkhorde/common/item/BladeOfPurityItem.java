@@ -40,7 +40,7 @@ public class BladeOfPurityItem extends SwordItem {
             AABB hitbox = targetEntity.getBoundingBox().inflate(5);
             for(LivingEntity hitEntity: EntityUtil.getEntitiesExceptOwnerInBoundingBox(ownerEntity, (ServerLevel) ownerEntity.level(), hitbox))
             {
-                boolean isSculkLivingEntity = EntityUtil.isSculkLivingEntity.test(hitEntity);
+                boolean isSculkLivingEntity = EntityUtil.isLivingEntityOnOurTeamOrAlly(hitEntity);
                 if(isSculkLivingEntity)
                 {
                     // Purify
