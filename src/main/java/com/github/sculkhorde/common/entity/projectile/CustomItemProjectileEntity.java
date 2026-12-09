@@ -3,6 +3,8 @@ package com.github.sculkhorde.common.entity.projectile;
 import com.github.sculkhorde.core.ModEntities;
 import com.github.sculkhorde.core.ModItems;
 import com.github.sculkhorde.util.EntityUtil;
+import com.github.sculkhorde.util.ProjectileUtil;
+import com.github.sculkhorde.util.TeamUtil;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -116,6 +118,29 @@ public class CustomItemProjectileEntity extends ThrowableItemProjectile {
         }
     }
 
+    @Override
+    protected boolean canHitEntity(Entity entityIn) {
+        if (!entityIn.canBeHitByProjectile())
+        {
+            return false;
+        }
+        else if(entityIn instanceof LivingEntity livingEntity)
+        {
+            if(ProjectileUtil.isEntityBlockingProjectile(livingEntity, this))
+            {
+                return false;
+            }
+
+            // If target is on the same team as owner, or owner is the same as target
+            if(TeamUtil.areTheseEntitiesOnSameTeamOrAllies((LivingEntity) getOwner(), livingEntity) || getOwner().equals(livingEntity))
+            {
+                return false;
+            }
+        }
+        Entity entity = this.getOwner();
+        return entity == null || !entity.isPassengerOfSameVehicle(entityIn);
+    }
+
     /**
      * Gets called when this projectile hits an entity.
      * @param raytrace The resulting raytrace object that contains the context
@@ -133,12 +158,11 @@ public class CustomItemProjectileEntity extends ThrowableItemProjectile {
            return;
         }
 
-        // If the entity is a sculk or if the entity it hit was the owner, do nothing.
-        if(EntityUtil.isLivingEntityOnOurTeam((LivingEntity) raytrace.getEntity()) || getOwner() == raytrace.getEntity())
+        // If target is on the same team as owner, or owner is the same as target
+        if(TeamUtil.areTheseEntitiesOnSameTeamOrAllies((LivingEntity) getOwner(), (LivingEntity) raytrace.getEntity()) || getOwner().equals(raytrace.getEntity()))
         {
             return;
         }
-
 
         raytrace.getEntity().hurt(damageSources().thrown(this, getOwner()), damage);
         this.playSound(SoundEvents.HONEY_BLOCK_BREAK, 1.0F, 1.0F + random.nextFloat() * 0.2F);
@@ -169,9 +193,6 @@ public class CustomItemProjectileEntity extends ThrowableItemProjectile {
     /**
      * Do not know why I need this; comes from
      * https://github.com/skyjay1/GreekFantasy/blob/master/src/main/java/greekfantasy/entity/misc/DiscusEntity.java
-     * @param serverWorld The Server World
-     * @param iTeleporter The teleporter object
-     * @return ???
      */
     @Override
     public Entity changeDimension(net.minecraft.world.level.portal.DimensionTransition transition)

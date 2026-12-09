@@ -51,4 +51,17 @@ public final class TeamUtil {
     public static boolean isOnSculkHordeTeam(LivingEntity entity) {
         return entity.getTeam() != null && entity.getTeam().getName().equals(SCULK_HORDE_TEAM_ID);
     }
+
+    public static boolean areTheseEntitiesOnSameTeam(LivingEntity entity1, LivingEntity entity2)
+    {
+        if(entity1.getTeam() == null || entity2.getTeam() == null) return false;
+        return entity1.getTeam().equals(entity2.getTeam());
+    }
+
+    public static boolean areTheseEntitiesOnSameTeamOrAllies(LivingEntity entity1, LivingEntity entity2)
+    {
+        if(entity1 == null || entity2 == null) return false;
+        if(entity1.getTeam() == null || entity2.getTeam() == null) return false;
+        return entity1.getTeam().equals(entity2.getTeam()) || entity1.getTeam().isAlliedTo(entity2.getTeam());
+    }
 }
