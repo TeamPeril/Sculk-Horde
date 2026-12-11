@@ -1,9 +1,7 @@
 package com.github.sculkhorde.systems.path_builder_system;
 
-import com.github.sculkhorde.core.ModSavedData;
-import com.github.sculkhorde.core.SculkHorde;
+import com.github.sculkhorde.core.savedata.ModSavedData;
 import com.github.sculkhorde.systems.debugger_system.DebuggerSystem;
-import net.minecraft.nbt.CompoundTag;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
 import java.util.*;

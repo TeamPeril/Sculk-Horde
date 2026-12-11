@@ -4,7 +4,7 @@ import com.github.sculkhorde.common.entity.components.*;
 import com.github.sculkhorde.common.entity.entity_debugging.IDebuggableGoal;
 import com.github.sculkhorde.common.entity.goal.*;
 import com.github.sculkhorde.common.entity.projectile.FireBallProjectileEntity;
-import com.github.sculkhorde.core.ModSavedData;
+import com.github.sculkhorde.core.savedata.ModSavedData;
 import com.github.sculkhorde.core.ModSounds;
 import com.github.sculkhorde.core.SculkHorde;
 import com.github.sculkhorde.systems.path_builder_system.BuiltPath;

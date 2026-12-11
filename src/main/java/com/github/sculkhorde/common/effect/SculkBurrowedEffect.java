@@ -2,6 +2,7 @@ package com.github.sculkhorde.common.effect;
 
 import com.github.sculkhorde.common.block.SculkMassBlock;
 import com.github.sculkhorde.core.*;
+import com.github.sculkhorde.core.savedata.ModSavedData;
 import com.github.sculkhorde.util.EntityUtil;
 import com.github.sculkhorde.util.ParticleUtil;
 import com.github.sculkhorde.util.TickUnits;

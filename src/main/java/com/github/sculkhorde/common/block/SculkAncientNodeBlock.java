@@ -1,4 +1,5 @@
 package com.github.sculkhorde.common.block;
+import com.github.sculkhorde.core.savedata.ModSavedData;
 import com.mojang.serialization.MapCodec;
 
 import com.github.sculkhorde.common.blockentity.SculkAncientNodeBlockEntity;

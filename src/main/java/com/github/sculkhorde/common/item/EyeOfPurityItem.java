@@ -1,6 +1,6 @@
 package com.github.sculkhorde.common.item;
 
-import com.github.sculkhorde.core.ModSavedData;
+import com.github.sculkhorde.core.savedata.ModSavedData;
 import com.github.sculkhorde.util.NodeUtil;
 import com.github.sculkhorde.util.SoundUtil;
 import net.minecraft.core.BlockPos;

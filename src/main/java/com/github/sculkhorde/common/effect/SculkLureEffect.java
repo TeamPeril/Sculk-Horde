@@ -1,7 +1,7 @@
 package com.github.sculkhorde.common.effect;
 
 import com.github.sculkhorde.core.ModMobEffects;
-import com.github.sculkhorde.core.ModSavedData;
+import com.github.sculkhorde.core.savedata.ModSavedData;
 import com.github.sculkhorde.systems.event_system.events.GhastDeploymentEvent;
 import com.github.sculkhorde.util.DifficultyUtil;
 import com.github.sculkhorde.util.EntityUtil;

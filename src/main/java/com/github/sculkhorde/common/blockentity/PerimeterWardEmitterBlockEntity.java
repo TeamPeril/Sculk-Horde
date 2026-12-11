@@ -1,23 +1,10 @@
 package com.github.sculkhorde.common.blockentity;
 
-import com.github.sculkhorde.common.block.PerimeterWardEmitterBlock;
-import com.github.sculkhorde.common.block.PerimeterWardRelayBlock;
 import com.github.sculkhorde.core.ModBlockEntities;
-import com.github.sculkhorde.core.ModSavedData;
-import com.github.sculkhorde.systems.debugger_system.DebuggerSystem;
-import com.github.sculkhorde.util.ColorUtil;
-import com.github.sculkhorde.util.ParticleUtil;
-import com.github.sculkhorde.util.TickUnits;
-import com.github.sculkhorde.util.WardZoneUtil;
+import com.github.sculkhorde.core.savedata.ModSavedData;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import org.joml.Vector3f;
 
 import java.util.Optional;
 

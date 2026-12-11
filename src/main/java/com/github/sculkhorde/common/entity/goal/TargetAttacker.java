@@ -1,18 +1,14 @@
 package com.github.sculkhorde.common.entity.goal;
 
 import com.github.sculkhorde.common.entity.ISculkSmartEntity;
-import com.github.sculkhorde.core.ModSavedData;
-import com.github.sculkhorde.util.EntityUtil;
+import com.github.sculkhorde.core.savedata.ModSavedData;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.target.TargetGoal;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
-import net.minecraft.world.phys.AABB;
 
 import java.util.EnumSet;
-import java.util.Iterator;
-import java.util.List;
 
 public class TargetAttacker extends TargetGoal {
 

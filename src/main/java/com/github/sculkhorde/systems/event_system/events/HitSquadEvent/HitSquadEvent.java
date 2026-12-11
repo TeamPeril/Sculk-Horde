@@ -2,7 +2,8 @@ package com.github.sculkhorde.systems.event_system.events.HitSquadEvent;
 
 import com.github.sculkhorde.common.entity.boss.angel_of_reaping.AngelOfReapingEntity;
 import com.github.sculkhorde.core.ModConfig;
-import com.github.sculkhorde.core.ModSavedData;
+import com.github.sculkhorde.core.savedata.ModSavedData;
+import com.github.sculkhorde.core.savedata.PlayerProfileSavedData;
 import com.github.sculkhorde.core.SculkHorde;
 import com.github.sculkhorde.systems.debugger_system.DebuggerSystem;
 import com.github.sculkhorde.systems.event_system.Event;
@@ -318,7 +319,7 @@ public class HitSquadEvent extends Event {
         isEventOver = true;
     }
 
-    public ModSavedData.PlayerProfileEntry getTargetProfile()
+    public PlayerProfileSavedData.PlayerProfileEntry getTargetProfile()
     {
         return PlayerProfileHandler.getOrCreatePlayerProfile(target);
     }

@@ -2,7 +2,9 @@ package com.github.sculkhorde.systems.event_system.events;
 
 import com.github.sculkhorde.common.entity.SculkGhastEntity;
 import com.github.sculkhorde.core.ModConfig;
-import com.github.sculkhorde.core.ModSavedData;
+import com.github.sculkhorde.core.savedata.ModSavedData;
+import com.github.sculkhorde.core.savedata.MobProfileSavedData;
+import com.github.sculkhorde.core.savedata.PlayerProfileSavedData;
 import com.github.sculkhorde.core.SculkHorde;
 import com.github.sculkhorde.systems.debugger_system.DebuggerSystem;
 import com.github.sculkhorde.systems.event_system.Event;
@@ -62,7 +64,7 @@ public class GhastDeploymentEvent extends Event {
             }
 
 
-            ModSavedData.MobProfileEntry profile = MobProfileUtil.getOrCreateMobProfile(mob);
+            MobProfileSavedData.MobProfileEntry profile = MobProfileUtil.getOrCreateMobProfile(mob);
 
             long timeOfLastGhastDeployment = profile.getTimeofLastGhastDeployment();
             boolean hasEnoughTimePassed = TickUnits.hasTicksPassed(timeOfLastGhastDeployment, entity.level(), timeRequired);
@@ -86,7 +88,7 @@ public class GhastDeploymentEvent extends Event {
             }
 
 
-            ModSavedData.PlayerProfileEntry profile = PlayerProfileHandler.getOrCreatePlayerProfile(player);
+            PlayerProfileSavedData.PlayerProfileEntry profile = PlayerProfileHandler.getOrCreatePlayerProfile(player);
 
             long timeOfLastGhastDeployment = profile.getTimeofLastGhastDeployment();
             boolean hasEnoughTimePassed = TickUnits.hasTicksPassed(timeOfLastGhastDeployment, entity.level(), timeRequired);

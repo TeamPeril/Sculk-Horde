@@ -1,7 +1,7 @@
 package com.github.sculkhorde.common.command;
 
 import com.github.sculkhorde.core.ModItems;
-import com.github.sculkhorde.core.ModSavedData;
+import com.github.sculkhorde.core.savedata.PlayerProfileSavedData;
 import com.github.sculkhorde.util.PlayerProfileHandler;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
@@ -63,7 +63,7 @@ public class VesselCommand implements Command<CommandSourceStack> {
     private static int setPlayerVesselStatus(CommandSourceStack context, Collection<ServerPlayer> players, boolean value) throws CommandSyntaxException {
         for(ServerPlayer player : players)
         {
-            ModSavedData.PlayerProfileEntry playerProfile = PlayerProfileHandler.getOrCreatePlayerProfile(player);
+            PlayerProfileSavedData.PlayerProfileEntry playerProfile = PlayerProfileHandler.getOrCreatePlayerProfile(player);
             playerProfile.setVessel(value);
             playerProfile.setActiveVessel(true);
 
@@ -108,7 +108,7 @@ public class VesselCommand implements Command<CommandSourceStack> {
         }
 
         // Check if player has profile with gravemind
-        ModSavedData.PlayerProfileEntry playerProfile = PlayerProfileHandler.getOrCreatePlayerProfile(context.getPlayer());
+        PlayerProfileSavedData.PlayerProfileEntry playerProfile = PlayerProfileHandler.getOrCreatePlayerProfile(context.getPlayer());
 
         if(playerProfile.isVessel())
         {

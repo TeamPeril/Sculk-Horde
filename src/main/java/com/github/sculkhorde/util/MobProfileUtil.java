@@ -1,15 +1,15 @@
 package com.github.sculkhorde.util;
 
-import com.github.sculkhorde.core.ModSavedData;
+import com.github.sculkhorde.core.savedata.MobProfileSavedData;
 import net.minecraft.world.entity.Mob;
 
 import java.util.Optional;
 
 public class MobProfileUtil {
 
-    private static Optional<ModSavedData.MobProfileEntry> getMobProfile(Mob mob)
+    private static Optional<MobProfileSavedData.MobProfileEntry> getMobProfile(Mob mob)
     {
-        for(ModSavedData.MobProfileEntry entry: ModSavedData.getSaveData().getMobProfileEntries())
+        for(MobProfileSavedData.MobProfileEntry entry: MobProfileSavedData.getSaveData().getMobProfileEntries())
         {
             if(entry.getEntityType().equals(mob.getType()))
             {
@@ -20,9 +20,9 @@ public class MobProfileUtil {
     }
 
 
-    public static ModSavedData.MobProfileEntry getOrCreateMobProfile(Mob mob)
+    public static MobProfileSavedData.MobProfileEntry getOrCreateMobProfile(Mob mob)
     {
-        Optional<ModSavedData.MobProfileEntry> profile =  getMobProfile(mob);
+        Optional<MobProfileSavedData.MobProfileEntry> profile =  getMobProfile(mob);
 
         if(profile.isPresent())
         {
@@ -30,8 +30,8 @@ public class MobProfileUtil {
         }
         else
         {
-            ModSavedData.MobProfileEntry newEntry = new ModSavedData.MobProfileEntry(mob);
-            ModSavedData.getSaveData().getMobProfileEntries().add(newEntry);
+            MobProfileSavedData.MobProfileEntry newEntry = new MobProfileSavedData.MobProfileEntry(mob);
+            MobProfileSavedData.getSaveData().getMobProfileEntries().add(newEntry);
             return newEntry;
 
         }
@@ -44,6 +44,6 @@ public class MobProfileUtil {
 
     public static void cleanUpInvalidMobProfiles()
     {
-        ModSavedData.getSaveData().getMobProfileEntries().removeIf(entry -> !entry.isValid());
+        MobProfileSavedData.getSaveData().getMobProfileEntries().removeIf(entry -> !entry.isValid());
     }
 }

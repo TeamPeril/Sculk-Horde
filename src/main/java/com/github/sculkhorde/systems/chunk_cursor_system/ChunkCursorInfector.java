@@ -1,6 +1,6 @@
 package com.github.sculkhorde.systems.chunk_cursor_system;
 
-import com.github.sculkhorde.core.ModSavedData;
+import com.github.sculkhorde.core.savedata.ModSavedData;
 import com.github.sculkhorde.core.SculkHorde;
 import com.github.sculkhorde.systems.infestation_systems.block_infestation_system.BlockInfestationSystem;
 import com.github.sculkhorde.systems.cursor_system.VirtualCursor;

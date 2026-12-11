@@ -1,9 +1,10 @@
-package com.github.sculkhorde.core;
+package com.github.sculkhorde.core.savedata;
 
 import com.github.sculkhorde.common.block.SculkBeeNestBlock;
 import com.github.sculkhorde.common.blockentity.PerimeterWardEmitterBlockEntity;
 import com.github.sculkhorde.common.blockentity.PerimeterWardRelayBlockEntity;
 import com.github.sculkhorde.common.blockentity.SculkNodeBlockEntity;
+import com.github.sculkhorde.core.*;
 import com.github.sculkhorde.misc.StatisticsData;
 import com.github.sculkhorde.systems.AutoPerformanceSystem;
 import com.github.sculkhorde.systems.BeeNestActivitySystem;
@@ -23,7 +24,6 @@ import com.github.sculkhorde.util.ChunkLoading.BlockEntityChunkLoaderHelper;
 import com.github.sculkhorde.util.ChunkLoading.EntityChunkLoaderHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -31,11 +31,8 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.Creeper;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
@@ -69,8 +66,6 @@ public class ModSavedData extends SavedData {
     private final ArrayList<DeathAreaEntry> deathAreaEntries = new ArrayList<>();
     private final ArrayList<AreaOfInterestEntry> areasOfInterestEntries = new ArrayList<>();
     private final ArrayList<NoRaidZoneEntry> noRaidZoneEntries = new ArrayList<>();
-    private final ArrayList<PlayerProfileEntry> playerProfileEntries = new ArrayList<>();
-    private final ArrayList<MobProfileEntry> mobProfileEntries = new ArrayList<>();
     private final HashMap<BlockPos, PerimeterWardZoneEntry> perimeterInfestationWardZoneEntries = new HashMap<>();
 
     private int sculkAccumulatedMass = 0;
@@ -350,32 +345,6 @@ public class ModSavedData extends SavedData {
         }
         SculkHorde.LOGGER.info("ModSavedData | Loaded NoRaidZone Entries Successfully.");
 
-        SculkHorde.LOGGER.info("ModSavedData | Loading PlayerProfile Entries.");
-        if (nbt.contains("player_profile_entries", Tag.TAG_LIST)) {
-            ListTag playerProfileEntriesTag = nbt.getList("player_profile_entries", Tag.TAG_COMPOUND);
-            for (int i = 0; i < playerProfileEntriesTag.size(); i++) {
-                savedData.getPlayerProfileEntries().add(PlayerProfileEntry.load(playerProfileEntriesTag.getCompound(i)));
-            }
-        } else {
-            for (int i = 0; nbt.contains("player_profile_entry" + i); i++) {
-                savedData.getPlayerProfileEntries().add(PlayerProfileEntry.load(nbt.getCompound("player_profile_entry" + i)));
-            }
-        }
-        SculkHorde.LOGGER.info("ModSavedData | Loaded PlayerProfile Entries Successfully.");
-
-        SculkHorde.LOGGER.info("ModSavedData | Loading MobProfile Entries.");
-        if (nbt.contains("mob_profile_entries", Tag.TAG_LIST)) {
-            ListTag mobProfileEntriesTag = nbt.getList("mob_profile_entries", Tag.TAG_COMPOUND);
-            for (int i = 0; i < mobProfileEntriesTag.size(); i++) {
-                savedData.getMobProfileEntries().add(MobProfileEntry.load(mobProfileEntriesTag.getCompound(i)));
-            }
-        } else {
-            for (int i = 0; nbt.contains("mob_profile_entry" + i); i++) {
-                savedData.getMobProfileEntries().add(MobProfileEntry.load(nbt.getCompound("mob_profile_entry" + i)));
-            }
-        }
-        SculkHorde.LOGGER.info("ModSavedData | Loaded MobProfile Entries Successfully.");
-
         SculkHorde.LOGGER.info("ModSavedData | Loading PerimeterWardZone Entries.");
         savedData.getPerimeterWardZoneEntries().clear();
         if (nbt.contains("perimeter_ward_zone_entries", Tag.TAG_LIST)) {
@@ -463,18 +432,6 @@ public class ModSavedData extends SavedData {
             noRaidZoneEntriesTag.add(entry.save());
         }
         nbt.put("no_raid_zone_entries", noRaidZoneEntriesTag);
-
-        ListTag playerProfileEntriesTag = new ListTag();
-        for (PlayerProfileEntry entry : getPlayerProfileEntries()) {
-            playerProfileEntriesTag.add(entry.save());
-        }
-        nbt.put("player_profile_entries", playerProfileEntriesTag);
-
-        ListTag mobProfileEntriesTag = new ListTag();
-        for (MobProfileEntry entry : getMobProfileEntries()) {
-            mobProfileEntriesTag.add(entry.save());
-        }
-        nbt.put("mob_profile_entries", mobProfileEntriesTag);
 
         ListTag wardZoneEntriesTag = new ListTag();
         for (PerimeterWardZoneEntry entry : getPerimeterWardZoneEntries().values()) {
@@ -1834,443 +1791,6 @@ public class ModSavedData extends SavedData {
                 ? ResourceKey.create(Registries.DIMENSION, dimLoc)
                 : Level.OVERWORLD;
             return new NoRaidZoneEntry(dimensionResourceKey, BlockPos.of(nbt.getLong("position")), nbt.getInt("radius"), nbt.getLong("gameTimeStamp"), nbt.getLong("durationUntilExpiration"));
-        }
-    }
-
-    // ###### Player Profile Entries ######
-
-    public ArrayList<PlayerProfileEntry> getPlayerProfileEntries() {
-        return playerProfileEntries;
-    }
-
-    public static class PlayerProfileEntry
-    {
-        private final UUID playerUUID; // The Location
-        private int relationshipToTheHorde;
-
-        private boolean isVessel = false;
-        private boolean isActiveVessel = false;
-        private int nodesDestroyed = 0;
-        private long timeOfLastHit = 0;
-
-        private int difficultyOfNextHit = 1;
-
-        protected long timeUntilNextAmbientSound = 0;
-        protected long timeOfLastAmbientSound = 0;
-
-        private static final int MAX_RELATIONSHIP_VALUE = 1000;
-        private static final int MIN_RELATIONSHIP_VALUE = -1000;
-
-        protected long timeofLastGhastDeployment = 0;
-
-        public PlayerProfileEntry(Player playerIn)
-        {
-            this.playerUUID = playerIn.getUUID();
-        }
-
-        public PlayerProfileEntry(UUID uuid)
-        {
-            this.playerUUID = uuid;
-        }
-
-        public PlayerProfileEntry(UUID playerIn, int relationshipToTheHordeIn, boolean isVesselIn, boolean isActiveVesselIn, int nodesDestroyed, long timeOfLastHit, int difficultyOfNextHit,long timeOfLastAmbientSound, long timeUntilNextAmbientSound)
-        {
-            this.playerUUID = playerIn;
-            this.relationshipToTheHorde = relationshipToTheHordeIn;
-            this.isVessel = isVesselIn;
-            this.isActiveVessel = isActiveVesselIn;
-            this.nodesDestroyed = nodesDestroyed;
-            this.timeOfLastHit = timeOfLastHit;
-            this.difficultyOfNextHit = difficultyOfNextHit;
-            this.timeOfLastAmbientSound = timeOfLastAmbientSound;
-            this.timeUntilNextAmbientSound = timeUntilNextAmbientSound;
-        }
-
-        public Optional<Player> getPlayer()
-        {
-            return Optional.ofNullable(ServerLifecycleHooks.getCurrentServer().getPlayerList().getPlayer(playerUUID));
-        }
-
-        public UUID getPlayerUUID()
-        {
-            return playerUUID;
-        }
-
-        public boolean isPlayerOnline()
-        {
-            return ServerLifecycleHooks.getCurrentServer().getPlayerList().getPlayer(playerUUID) != null;
-        }
-
-        public void setTimeOfLastHit(long value)
-        {
-            timeOfLastHit = value;
-        }
-
-        public long getTimeOfLastHit()
-        {
-            return timeOfLastHit;
-        }
-
-        public boolean isHitCooldownOver()
-        {
-            // Cooldown for hits is twice as long as it takes a node to spawn.
-            return TickUnits.hasTicksPassed(getTimeOfLastHit(), ServerLifecycleHooks.getCurrentServer().overworld(), TickUnits.convertMinutesToTicks(ModConfig.SERVER.sculk_node_spawn_cooldown_minutes.get() * 2));
-        }
-
-        public int getRelationshipToTheHorde()
-        {
-            return relationshipToTheHorde;
-        }
-
-        public void setRelationshipToTheHorde(int value)
-        {
-            if(value < 0)
-            {
-                relationshipToTheHorde = Math.max(MIN_RELATIONSHIP_VALUE, value);
-            }
-            else
-            {
-                relationshipToTheHorde = Math.min(MAX_RELATIONSHIP_VALUE, value);
-            }
-        }
-
-        public void increaseOrDecreaseRelationshipToHorde(int value)
-        {
-            setRelationshipToTheHorde(getRelationshipToTheHorde() + value);
-        }
-
-        public void setVessel(boolean value)
-        {
-            isVessel = value;
-        }
-
-        public boolean isVessel()
-        {
-            return isVessel;
-        }
-
-        public void setActiveVessel(boolean value)
-        {
-            isActiveVessel = value;
-        }
-
-        public boolean isActiveVessel()
-        {
-            return isVessel && isActiveVessel;
-        }
-
-        public int getNodesDestroyed() { return nodesDestroyed; }
-
-        public void setNodesDestroyed(int value) { nodesDestroyed = value; }
-
-        public void incrementNodesDestroyed() { setNodesDestroyed(getNodesDestroyed() + 1);}
-
-        public int getDifficultyOfNextHit()
-        {
-            return difficultyOfNextHit;
-        }
-
-        public void increaseDifficultyOfNextHit()
-        {
-            difficultyOfNextHit = Math.min(254, difficultyOfNextHit + 1);
-        }
-
-        public void decreaseDifficultyOfNextHit()
-        {
-            difficultyOfNextHit = Math.max(1, difficultyOfNextHit - 1);
-        }
-
-        public long getTimeOfLastAmbientSound()
-        {
-            return timeOfLastAmbientSound;
-        }
-
-        public void setTimeOfLastAmbientSound(long time)
-        {
-            timeOfLastAmbientSound = time;
-        }
-
-        public long getTimeUntilNextAmbientSound()
-        {
-            return timeUntilNextAmbientSound;
-        }
-
-        public void setTimeUntilNextAmbientSound(long time)
-        {
-            timeUntilNextAmbientSound = time;
-        }
-
-        public long getTimeofLastGhastDeployment()
-        {
-            return timeofLastGhastDeployment;
-        }
-
-        public void setTimeofLastGhastDeployment(long value)
-        {
-            timeofLastGhastDeployment = value;
-        }
-
-                /**
-         * Making nbt to be stored in memory
-         * @return The nbt with our data
-         */
-        public CompoundTag save()
-        {
-            CompoundTag nbt = new CompoundTag();
-            nbt.putUUID("playerUUID", playerUUID);
-            nbt.putInt("relationshipToTheHorde", relationshipToTheHorde);
-            nbt.putBoolean("isVessel", isVessel);
-            nbt.putBoolean("isActiveVessel", isActiveVessel);
-            nbt.putInt("nodesDestroyed", nodesDestroyed);
-            nbt.putLong("timeOfLastHit", timeOfLastHit);
-            nbt.putInt("difficultyOfNextHit", difficultyOfNextHit);
-            nbt.putLong("timeUntilNextAmbientSound", timeUntilNextAmbientSound);
-            nbt.putLong("timeofLastGhastDeployment", timeofLastGhastDeployment);
-            return nbt;
-        }
-
-        /**
-         * Extracting our data from the nbt.
-         * @return The nbt with our data
-         */
-        public static PlayerProfileEntry load(CompoundTag nbt)
-        {
-            PlayerProfileEntry profile = new PlayerProfileEntry(
-                    nbt.getUUID("playerUUID"),
-                    nbt.getInt("relationshipToTheHorde"),
-                    nbt.getBoolean("isVessel"),
-                    nbt.getBoolean("isActiveVessel"),
-                    nbt.getInt("nodesDestroyed"),
-                    nbt.getLong("timeOfLastHit"),
-                    nbt.getInt("difficultyOfNextHit"),
-                    nbt.getLong("timeOfLastAmbientSound"),
-                    nbt.getLong("timeUntilNextAmbientSound")
-            );
-
-            if(nbt.contains("timeofLastGhastDeployment"))
-            {
-                profile.setTimeofLastGhastDeployment(nbt.getLong("timeofLastGhastDeployment"));
-            }
-
-            return profile;
-        }
-
-        @Override
-        public String toString() {
-            return "PlayerProfileEntry{" +
-                    "playerUUID=" + playerUUID +
-                    ", username=" + (getPlayer().isEmpty() ? "N/A" : getPlayer().get().getName().getString()) +
-                    ", relationshipToTheHorde=" + relationshipToTheHorde +
-                    ", isVessel=" + isVessel +
-                    ", isActiveVessel=" + isActiveVessel +
-                    ", nodesDestroyed=" + nodesDestroyed +
-                    ", timeOfLastHit=" + timeOfLastHit +
-                    ", difficultyOfNextHit=" + difficultyOfNextHit +
-                    ", timeofLastGhastDeployment=" + timeofLastGhastDeployment +
-                    ", timeOfLastAmbientSound=" + timeOfLastAmbientSound +
-                    ", timeUntilNextAmbientSound=" + timeUntilNextAmbientSound +
-                    '}';
-        }
-    }
-
-    // ###### MOBS Entries ######
-
-    public ArrayList<MobProfileEntry> getMobProfileEntries() {
-        return mobProfileEntries;
-    }
-
-    public static class MobProfileEntry
-    {
-        public final EntityType<?> entityType;
-        public int relationshipToTheHorde;
-        public int sculkHordeKills = 0;
-        public long timeOfLastHit = 0;
-        public int difficultyOfNextHit = 1;
-        protected long timeofLastGhastDeployment = 0;
-        public static final int MAX_RELATIONSHIP_VALUE = 1000;
-        public static final int MIN_RELATIONSHIP_VALUE = -1000;
-
-        public MobProfileEntry(Mob mob)
-        {
-            this.entityType = mob.getType();
-        }
-
-        public MobProfileEntry(EntityType<?> entityTypeIn)
-        {
-            this.entityType = entityTypeIn;
-        }
-
-        public boolean isValid()
-        {
-            if (entityType.equals(EntityType.PIG))
-            {
-                return false;
-            }
-            return BuiltInRegistries.ENTITY_TYPE.containsKey(BuiltInRegistries.ENTITY_TYPE.getKey(entityType));
-        }
-
-        public EntityType<?> getEntityType()
-        {
-            return entityType;
-        }
-
-        public void setSculkHordeKills(int amount)
-        {
-            sculkHordeKills = amount;
-        }
-
-        public void incrementSculkHordeKills()
-        {
-            sculkHordeKills += 1;
-        }
-
-        public int getSculkHordeKills()
-        {
-            return sculkHordeKills;
-        }
-
-        public boolean isHighPriorityTarget()
-        {
-            return getSculkHordeKills() >= 100;
-        }
-
-        public boolean isMediumPriorityTarget()
-        {
-            return !isHighPriorityTarget() && getSculkHordeKills() >= 50;
-        }
-
-        public boolean isLowPriorityTarget()
-        {
-            return getSculkHordeKills() < 50;
-        }
-
-        public void setTimeOfLastHit(long value)
-        {
-            timeOfLastHit = value;
-        }
-
-        public long getTimeOfLastHit()
-        {
-            return timeOfLastHit;
-        }
-
-        public boolean isHitCooldownOver()
-        {
-            // Cooldown for hits is twice as long as it takes a node to spawn.
-            return ServerLifecycleHooks.getCurrentServer().overworld().getGameTime() - getTimeOfLastHit() > TickUnits.convertMinutesToTicks(ModConfig.SERVER.sculk_node_spawn_cooldown_minutes.get() * 2);
-        }
-
-        public long getTimeofLastGhastDeployment()
-        {
-            return timeofLastGhastDeployment;
-        }
-
-        public void setTimeofLastGhastDeployment(long value)
-        {
-            timeofLastGhastDeployment = value;
-        }
-
-        public int getRelationshipToTheHorde()
-        {
-            return relationshipToTheHorde;
-        }
-
-        public void setRelationshipToTheHorde(int value)
-        {
-            if (value < 0)
-            {
-                relationshipToTheHorde = Math.max(MIN_RELATIONSHIP_VALUE, value);
-            }
-            else
-            {
-                relationshipToTheHorde = Math.min(MAX_RELATIONSHIP_VALUE, value);
-            }
-        }
-
-        public void increaseOrDecreaseRelationshipToHorde(int value)
-        {
-            setRelationshipToTheHorde(getRelationshipToTheHorde() + value);
-        }
-
-        public int getDifficultyOfNextHit()
-        {
-            return difficultyOfNextHit;
-        }
-
-        public void increaseDifficultyOfNextHit()
-        {
-            difficultyOfNextHit = Math.min(254, difficultyOfNextHit + 1);
-        }
-
-        public void decreaseDifficultyOfNextHit()
-        {
-            difficultyOfNextHit = Math.max(1, difficultyOfNextHit - 1);
-        }
-
-        public CompoundTag save()
-        {
-            CompoundTag nbt = new CompoundTag();
-
-            ResourceLocation key = BuiltInRegistries.ENTITY_TYPE.getKey(entityType);
-            nbt.putString("entityType", key.toString());
-            nbt.putInt("relationshipToTheHorde", relationshipToTheHorde);
-            nbt.putInt("sculkHordeKills", sculkHordeKills);
-            nbt.putLong("timeofLastGhastDeployment", timeofLastGhastDeployment);
-            nbt.putLong("timeOfLastHit", timeOfLastHit);
-            nbt.putInt("difficultyOfNextHit", difficultyOfNextHit);
-            return nbt;
-        }
-
-        public static MobProfileEntry load(CompoundTag nbt)
-        {
-            ResourceLocation id = ResourceLocation.tryParse(nbt.getString("entityType"));
-            EntityType<?> type = null;
-
-            if (id != null)
-            {
-                type = BuiltInRegistries.ENTITY_TYPE.getOptional(id).orElse(null);
-            }
-
-            if (type == null)
-            {
-                DebuggerSystem.eventDebuggerModule.logError("Failed to load MobProfileEntry. EntityType was null for id: " + id);
-                type = EntityType.PIG; // Default to pig if we fail to load the entity type so that we can at least load the rest of the data and not lose it.
-            }
-
-            MobProfileEntry entry = new MobProfileEntry(type);
-            if (nbt.contains("relationshipToTheHorde"))
-            {
-                entry.setRelationshipToTheHorde(nbt.getInt("relationshipToTheHorde"));
-            }
-            if (nbt.contains("sculkHordeKills"))
-            {
-                entry.setSculkHordeKills(nbt.getInt("sculkHordeKills"));
-            }
-            if (nbt.contains("timeofLastGhastDeployment"))
-            {
-                entry.setTimeofLastGhastDeployment(nbt.getLong("timeofLastGhastDeployment"));
-            }
-            if (nbt.contains("timeOfLastHit"))
-            {
-                entry.setTimeOfLastHit(nbt.getLong("timeOfLastHit"));
-            }
-            if (nbt.contains("difficultyOfNextHit"))
-            {
-                entry.difficultyOfNextHit = nbt.getInt("difficultyOfNextHit");
-            }
-            return entry;
-        }
-
-        @Override
-        public String toString() {
-            return "MobProfileEntry{" +
-                    "EntityType=" + entityType +
-                    ", relationshipToTheHorde=" + relationshipToTheHorde +
-                    ", timeOfLastHit=" + timeOfLastHit +
-                    ", difficultyOfNextHit=" + difficultyOfNextHit +
-                    ", timeofLastGhastDeployment=" + timeofLastGhastDeployment +
-                    ", sculkHordeKills=" + sculkHordeKills +
-                    '}';
         }
     }
 

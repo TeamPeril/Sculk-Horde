@@ -1,7 +1,8 @@
 package com.github.sculkhorde.systems.event_system.events.HitSquadEvent;
 
 import com.github.sculkhorde.core.ModConfig;
-import com.github.sculkhorde.core.ModSavedData;
+import com.github.sculkhorde.core.savedata.ModSavedData;
+import com.github.sculkhorde.core.savedata.PlayerProfileSavedData;
 import com.github.sculkhorde.core.SculkHorde;
 import com.github.sculkhorde.systems.debugger_system.DebuggerSystem;
 import com.github.sculkhorde.util.*;
@@ -31,7 +32,7 @@ public class HitSquadDispatcherSystem {
 
         for(Player player : ServerLifecycleHooks.getCurrentServer().getPlayerList().getPlayers())
         {
-            ModSavedData.PlayerProfileEntry profile = PlayerProfileHandler.getOrCreatePlayerProfile(player);
+            PlayerProfileSavedData.PlayerProfileEntry profile = PlayerProfileHandler.getOrCreatePlayerProfile(player);
 
             if(!profile.isPlayerOnline())
             {

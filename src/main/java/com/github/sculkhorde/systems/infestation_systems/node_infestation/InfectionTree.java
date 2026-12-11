@@ -1,6 +1,6 @@
 package com.github.sculkhorde.systems.infestation_systems.node_infestation;
 
-import com.github.sculkhorde.core.ModSavedData;
+import com.github.sculkhorde.core.savedata.ModSavedData;
 import com.github.sculkhorde.systems.cursor_system.CursorSystem;
 import com.github.sculkhorde.systems.cursor_system.VirtualProberInfestorCursor;
 import com.github.sculkhorde.systems.cursor_system.VirtualSurfaceInfestorCursor;

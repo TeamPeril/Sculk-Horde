@@ -1,6 +1,7 @@
 package com.github.sculkhorde.common.entity.infection;
 
 import com.github.sculkhorde.core.*;
+import com.github.sculkhorde.core.savedata.ModSavedData;
 import com.github.sculkhorde.util.BlockUtil;
 import com.github.sculkhorde.systems.infestation_systems.block_infestation_system.BlockInfestationSystem;
 import net.minecraft.core.BlockPos;

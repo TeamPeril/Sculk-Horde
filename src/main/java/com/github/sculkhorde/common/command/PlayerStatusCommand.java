@@ -1,7 +1,8 @@
 package com.github.sculkhorde.common.command;
 
 import com.github.sculkhorde.core.ModEntities;
-import com.github.sculkhorde.core.ModSavedData;
+import com.github.sculkhorde.core.savedata.ModSavedData;
+import com.github.sculkhorde.core.savedata.PlayerProfileSavedData;
 import com.github.sculkhorde.core.SculkHorde;
 import com.github.sculkhorde.util.PlayerProfileHandler;
 import com.github.sculkhorde.util.TickUnits;
@@ -55,7 +56,7 @@ public class PlayerStatusCommand implements Command<CommandSourceStack> {
     {
         for(ServerPlayer player : players)
         {
-            ModSavedData.PlayerProfileEntry playerProfile = PlayerProfileHandler.getOrCreatePlayerProfile(player);
+            PlayerProfileSavedData.PlayerProfileEntry playerProfile = PlayerProfileHandler.getOrCreatePlayerProfile(player);
 
             StringBuilder stringBuilder = new StringBuilder();
             stringBuilder.append(playerProfile.toString());
@@ -89,7 +90,7 @@ public class PlayerStatusCommand implements Command<CommandSourceStack> {
                 }
                 else if(value == 462)
                 {
-                    ModSavedData.PlayerProfileEntry profile = PlayerProfileHandler.getOrCreatePlayerProfile(player);
+                    PlayerProfileSavedData.PlayerProfileEntry profile = PlayerProfileHandler.getOrCreatePlayerProfile(player);
                     profile.setVessel(true);
 
                 }

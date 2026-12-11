@@ -6,6 +6,7 @@ import com.github.sculkhorde.common.entity.ISculkSmartEntity;
 import com.github.sculkhorde.common.entity.InfestationPurifierEntity;
 import com.github.sculkhorde.common.entity.goal.LegacyCustomMeleeAttackGoal;
 import com.github.sculkhorde.core.*;
+import com.github.sculkhorde.core.savedata.ModSavedData;
 import com.github.sculkhorde.misc.ModColaborationHelper;
 import com.github.sculkhorde.util.hitboxes.HitboxUtil;
 import com.google.common.base.Predicates;

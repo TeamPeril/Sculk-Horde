@@ -2,7 +2,7 @@ package com.github.sculkhorde.systems.gravemind_system.entity_factory;
 
 import com.github.sculkhorde.common.entity.*;
 import com.github.sculkhorde.core.ModEntities;
-import com.github.sculkhorde.core.ModSavedData;
+import com.github.sculkhorde.core.savedata.ModSavedData;
 import com.github.sculkhorde.core.SculkHorde;
 import com.github.sculkhorde.systems.gravemind_system.Gravemind;
 import com.github.sculkhorde.util.TeamUtil;

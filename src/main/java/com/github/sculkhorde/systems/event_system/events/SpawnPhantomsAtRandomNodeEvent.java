@@ -2,7 +2,7 @@ package com.github.sculkhorde.systems.event_system.events;
 
 
 import com.github.sculkhorde.core.ModConfig;
-import com.github.sculkhorde.core.ModSavedData;
+import com.github.sculkhorde.core.savedata.ModSavedData;
 import com.github.sculkhorde.core.SculkHorde;
 import com.github.sculkhorde.systems.SculkPopulationSystem;
 import com.github.sculkhorde.systems.event_system.Event;

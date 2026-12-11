@@ -1,7 +1,7 @@
 package com.github.sculkhorde.util;
 
 import com.github.sculkhorde.common.advancement.*;
-import com.github.sculkhorde.core.ModSavedData;
+import com.github.sculkhorde.core.savedata.ModSavedData;
 import com.github.sculkhorde.core.SculkHorde;
 import com.github.sculkhorde.systems.gravemind_system.Gravemind;
 import net.minecraft.advancements.AdvancementHolder;

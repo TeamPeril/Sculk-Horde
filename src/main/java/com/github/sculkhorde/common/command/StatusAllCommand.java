@@ -1,6 +1,8 @@
 package com.github.sculkhorde.common.command;
 
-import com.github.sculkhorde.core.ModSavedData;
+import com.github.sculkhorde.core.savedata.ModSavedData;
+import com.github.sculkhorde.core.savedata.MobProfileSavedData;
+import com.github.sculkhorde.core.savedata.PlayerProfileSavedData;
 import com.github.sculkhorde.core.SculkHorde;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
@@ -66,9 +68,9 @@ public class StatusAllCommand implements Command<CommandSourceStack> {
                         + "\n"
                         + "Scouting Phantom Population: " + SculkHorde.populationHandler.getScoutingPhantomsPopulation() + " / " + SculkHorde.populationHandler.getMaxScoutingPhantomsPopulation()
                         + "\n"
-                        + "Player Profiles: " + ModSavedData.getSaveData().getPlayerProfileEntries().size()
+                        + "Player Profiles: " + PlayerProfileSavedData.getSaveData().getPlayerProfileEntries().size()
                         + "\n"
-                        + "Mob Profiles: " + ModSavedData.getSaveData().getMobProfileEntries().size()
+                        + "Mob Profiles: " + MobProfileSavedData.getSaveData().getMobProfileEntries().size()
                 ), false);
         return 0;
     }

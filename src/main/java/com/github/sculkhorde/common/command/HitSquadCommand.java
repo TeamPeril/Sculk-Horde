@@ -1,6 +1,7 @@
 package com.github.sculkhorde.common.command;
 
-import com.github.sculkhorde.core.ModSavedData;
+import com.github.sculkhorde.core.savedata.ModSavedData;
+import com.github.sculkhorde.core.savedata.PlayerProfileSavedData;
 import com.github.sculkhorde.core.SculkHorde;
 import com.github.sculkhorde.systems.event_system.events.HitSquadEvent.HitSquadEvent;
 import com.github.sculkhorde.util.EntityUtil;
@@ -60,7 +61,7 @@ public class HitSquadCommand implements Command<CommandSourceStack> {
         {
             StringBuilder stringBuilder = new StringBuilder();
 
-            ModSavedData.PlayerProfileEntry playerProfile = PlayerProfileHandler.getOrCreatePlayerProfile(player);
+            PlayerProfileSavedData.PlayerProfileEntry playerProfile = PlayerProfileHandler.getOrCreatePlayerProfile(player);
 
             if(EntityUtil.isInvalidTargetForSculkHorde(playerProfile.getPlayer().get()))
             {

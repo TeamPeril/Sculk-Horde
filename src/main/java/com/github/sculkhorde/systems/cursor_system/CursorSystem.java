@@ -1,7 +1,7 @@
 package com.github.sculkhorde.systems.cursor_system;
 
 import com.github.sculkhorde.common.entity.infection.CursorEntity;
-import com.github.sculkhorde.core.ModSavedData;
+import com.github.sculkhorde.core.savedata.ModSavedData;
 import com.github.sculkhorde.core.SculkHorde;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;

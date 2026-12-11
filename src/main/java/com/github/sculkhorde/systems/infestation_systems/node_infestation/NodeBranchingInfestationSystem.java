@@ -1,7 +1,7 @@
 package com.github.sculkhorde.systems.infestation_systems.node_infestation;
 
 import com.github.sculkhorde.core.ModConfig;
-import com.github.sculkhorde.core.ModSavedData;
+import com.github.sculkhorde.core.savedata.ModSavedData;
 import com.github.sculkhorde.systems.debugger_system.DebuggerSystem;
 import com.github.sculkhorde.util.BlockUtil;
 import com.github.sculkhorde.util.TickUnits;

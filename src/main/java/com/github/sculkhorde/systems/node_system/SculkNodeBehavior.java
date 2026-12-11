@@ -1,7 +1,7 @@
 package com.github.sculkhorde.systems.node_system;
 
 import com.github.sculkhorde.common.blockentity.SculkNodeBlockEntity;
-import com.github.sculkhorde.core.ModSavedData;
+import com.github.sculkhorde.core.savedata.ModSavedData;
 import com.github.sculkhorde.util.NodeUtil;
 import com.github.sculkhorde.util.behavior_tree.BehaviorNode;
 

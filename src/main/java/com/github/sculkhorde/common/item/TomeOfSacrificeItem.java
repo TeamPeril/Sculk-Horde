@@ -4,7 +4,7 @@ import com.github.sculkhorde.common.block.SculkNodeBlock;
 import com.github.sculkhorde.common.entity.boss.sculk_enderman.SculkEndermanEntity;
 import com.github.sculkhorde.common.entity.infection.CursorSurfaceInfectorEntity;
 import com.github.sculkhorde.core.ModEntities;
-import com.github.sculkhorde.core.ModSavedData;
+import com.github.sculkhorde.core.savedata.PlayerProfileSavedData;
 import com.github.sculkhorde.util.PlayerProfileHandler;
 import com.github.sculkhorde.util.TickUnits;
 import net.minecraft.network.chat.Component;
@@ -70,7 +70,7 @@ public class TomeOfSacrificeItem extends TomeItem {
 	{
 		if(PlayerProfileHandler.isPlayerVessel(player))
 		{
-			ModSavedData.PlayerProfileEntry profile = PlayerProfileHandler.getOrCreatePlayerProfile(player);
+			PlayerProfileSavedData.PlayerProfileEntry profile = PlayerProfileHandler.getOrCreatePlayerProfile(player);
 			profile.setActiveVessel(false);
 			profile.setVessel(false);
 			explode(player);

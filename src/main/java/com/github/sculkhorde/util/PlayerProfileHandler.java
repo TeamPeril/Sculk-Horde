@@ -1,7 +1,7 @@
 package com.github.sculkhorde.util;
 
 import com.github.sculkhorde.core.ModConfig;
-import com.github.sculkhorde.core.ModSavedData;
+import com.github.sculkhorde.core.savedata.PlayerProfileSavedData;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
@@ -17,9 +17,9 @@ public class PlayerProfileHandler {
         return ServerLifecycleHooks.getCurrentServer().getPlayerCount() <= 0 && !ModConfig.SERVER.isHordeActiveWithNoPlayers.get();
     }
 
-    private static Optional<ModSavedData.PlayerProfileEntry> getPlayerProfile(Player player)
+    private static Optional<PlayerProfileSavedData.PlayerProfileEntry> getPlayerProfile(Player player)
     {
-        for(ModSavedData.PlayerProfileEntry entry: ModSavedData.getSaveData().getPlayerProfileEntries())
+        for(PlayerProfileSavedData.PlayerProfileEntry entry: PlayerProfileSavedData.getSaveData().getPlayerProfileEntries())
         {
             if(entry.getPlayerUUID().equals(player.getUUID()))
             {
@@ -29,9 +29,9 @@ public class PlayerProfileHandler {
         return Optional.empty();
     }
 
-    private static Optional<ModSavedData.PlayerProfileEntry> getPlayerProfile(UUID uuid)
+    private static Optional<PlayerProfileSavedData.PlayerProfileEntry> getPlayerProfile(UUID uuid)
     {
-        for(ModSavedData.PlayerProfileEntry entry: ModSavedData.getSaveData().getPlayerProfileEntries())
+        for(PlayerProfileSavedData.PlayerProfileEntry entry: PlayerProfileSavedData.getSaveData().getPlayerProfileEntries())
         {
             if(entry.getPlayerUUID().equals(uuid))
             {
@@ -41,9 +41,9 @@ public class PlayerProfileHandler {
         return Optional.empty();
     }
 
-    public static ModSavedData.PlayerProfileEntry getOrCreatePlayerProfile(Player player)
+    public static PlayerProfileSavedData.PlayerProfileEntry getOrCreatePlayerProfile(Player player)
     {
-        Optional<ModSavedData.PlayerProfileEntry> profile =  getPlayerProfile(player);
+        Optional<PlayerProfileSavedData.PlayerProfileEntry> profile =  getPlayerProfile(player);
 
         if(profile.isPresent())
         {
@@ -51,16 +51,16 @@ public class PlayerProfileHandler {
         }
         else
         {
-            ModSavedData.PlayerProfileEntry newEntry = new ModSavedData.PlayerProfileEntry(player);
-            ModSavedData.getSaveData().getPlayerProfileEntries().add(newEntry);
+            PlayerProfileSavedData.PlayerProfileEntry newEntry = new PlayerProfileSavedData.PlayerProfileEntry(player);
+            PlayerProfileSavedData.getSaveData().getPlayerProfileEntries().add(newEntry);
             return newEntry;
 
         }
     }
 
-    public static ModSavedData.PlayerProfileEntry getOrCreatePlayerProfile(UUID uuid)
+    public static PlayerProfileSavedData.PlayerProfileEntry getOrCreatePlayerProfile(UUID uuid)
     {
-        Optional<ModSavedData.PlayerProfileEntry> profile =  getPlayerProfile(uuid);
+        Optional<PlayerProfileSavedData.PlayerProfileEntry> profile =  getPlayerProfile(uuid);
 
         if(profile.isPresent())
         {
@@ -68,8 +68,8 @@ public class PlayerProfileHandler {
         }
         else
         {
-            ModSavedData.PlayerProfileEntry newEntry = new ModSavedData.PlayerProfileEntry(uuid);
-            ModSavedData.getSaveData().getPlayerProfileEntries().add(newEntry);
+            PlayerProfileSavedData.PlayerProfileEntry newEntry = new PlayerProfileSavedData.PlayerProfileEntry(uuid);
+            PlayerProfileSavedData.getSaveData().getPlayerProfileEntries().add(newEntry);
             return newEntry;
 
         }
@@ -78,7 +78,7 @@ public class PlayerProfileHandler {
     public static ArrayList<ServerPlayer> getVessels()
     {
         ArrayList<ServerPlayer> list = new ArrayList<>();
-        for(ModSavedData.PlayerProfileEntry entry: ModSavedData.getSaveData().getPlayerProfileEntries())
+        for(PlayerProfileSavedData.PlayerProfileEntry entry: PlayerProfileSavedData.getSaveData().getPlayerProfileEntries())
         {
             if(entry.isVessel() && entry.getPlayer().isPresent())
             {
@@ -90,7 +90,7 @@ public class PlayerProfileHandler {
 
     public static boolean isPlayerVessel(Player player)
     {
-        Optional<ModSavedData.PlayerProfileEntry> entry = getPlayerProfile(player);
+        Optional<PlayerProfileSavedData.PlayerProfileEntry> entry = getPlayerProfile(player);
 
         if(entry.isPresent())
         {
@@ -101,7 +101,7 @@ public class PlayerProfileHandler {
 
     public static boolean isPlayerActiveVessel(Player player)
     {
-        Optional<ModSavedData.PlayerProfileEntry> entry = getPlayerProfile(player);
+        Optional<PlayerProfileSavedData.PlayerProfileEntry> entry = getPlayerProfile(player);
 
         if(entry.isPresent())
         {
@@ -117,7 +117,7 @@ public class PlayerProfileHandler {
 
     public static long getTimeOfLastAmbientSound(Player player)
     {
-        Optional<ModSavedData.PlayerProfileEntry> entry = getPlayerProfile(player);
+        Optional<PlayerProfileSavedData.PlayerProfileEntry> entry = getPlayerProfile(player);
 
         if(entry.isPresent())
         {
@@ -128,7 +128,7 @@ public class PlayerProfileHandler {
 
     public static void setTimeOfLastAmbientSound(Player player, long value)
     {
-        Optional<ModSavedData.PlayerProfileEntry> entry = getPlayerProfile(player);
+        Optional<PlayerProfileSavedData.PlayerProfileEntry> entry = getPlayerProfile(player);
 
         if(entry.isPresent())
         {
@@ -138,7 +138,7 @@ public class PlayerProfileHandler {
 
     public static long getTimeUntilNextAmbientSound(Player player)
     {
-        Optional<ModSavedData.PlayerProfileEntry> entry = getPlayerProfile(player);
+        Optional<PlayerProfileSavedData.PlayerProfileEntry> entry = getPlayerProfile(player);
 
         if(entry.isPresent())
         {
@@ -149,7 +149,7 @@ public class PlayerProfileHandler {
 
     public static void setTimeUntilNextAmbientSound(Player player, long value)
     {
-        Optional<ModSavedData.PlayerProfileEntry> entry = getPlayerProfile(player);
+        Optional<PlayerProfileSavedData.PlayerProfileEntry> entry = getPlayerProfile(player);
 
         if(entry.isPresent())
         {

@@ -1,6 +1,6 @@
 package com.github.sculkhorde.systems;
 
-import com.github.sculkhorde.core.ModSavedData;
+import com.github.sculkhorde.core.savedata.ModSavedData;
 import com.github.sculkhorde.systems.debugger_system.DebuggerSystem;
 import com.github.sculkhorde.util.TickUnits;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;

@@ -4,6 +4,8 @@ import com.github.sculkhorde.common.advancement.ContributeTrigger;
 import com.github.sculkhorde.common.block.FleshyCompostBlock;
 import com.github.sculkhorde.common.effect.IPotionExpireEffect;
 import com.github.sculkhorde.core.*;
+import com.github.sculkhorde.core.savedata.MobProfileSavedData;
+import com.github.sculkhorde.core.savedata.ModSavedData;
 import com.github.sculkhorde.systems.debugger_system.DebuggerSystem;
 import com.github.sculkhorde.systems.event_system.events.GhastDeploymentEvent;
 import net.minecraft.core.Holder;
@@ -109,7 +111,7 @@ public class ForgeEventSubscriber {
 
             if(event.getEntity().getLastHurtByMob() instanceof Mob mob)
             {
-                ModSavedData.MobProfileEntry mobProfile = MobProfileUtil.getOrCreateMobProfile(mob);
+                MobProfileSavedData.MobProfileEntry mobProfile = MobProfileUtil.getOrCreateMobProfile(mob);
                 mobProfile.incrementSculkHordeKills();
                 // 25% chance to summon a ghast deployment
                 if(mob.getRandom().nextIntBetweenInclusive(1,4) == 1)

@@ -1,8 +1,7 @@
 package com.github.sculkhorde.common.command;
 
-import com.github.sculkhorde.core.ModSavedData;
+import com.github.sculkhorde.core.savedata.ModSavedData;
 import com.github.sculkhorde.core.SculkHorde;
-import com.github.sculkhorde.systems.node_system.SculkNodesSystem;
 import com.github.sculkhorde.util.NodeUtil;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
