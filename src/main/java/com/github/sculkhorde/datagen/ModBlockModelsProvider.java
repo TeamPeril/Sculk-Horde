@@ -7,7 +7,7 @@ import net.minecraft.world.level.block.*;
 import net.neoforged.neoforge.client.model.generators.BlockModelProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredHolder;
-import oshi.util.tuples.Pair;
+import com.github.sculkhorde.core.DatagenBlockEntry;
 
 public class ModBlockModelsProvider extends BlockModelProvider {
 
@@ -17,19 +17,19 @@ public class ModBlockModelsProvider extends BlockModelProvider {
 
     @Override
     protected void registerModels() {
-        for (Pair<DeferredHolder<Block, ? extends Block>, ResourceLocation> pair : ModBlocks.BLOCKS_TO_DATAGEN) {
-            if (pair.getA().get() instanceof StairBlock) {
-                stairsAll(pair.getA().getId().getPath(), pair.getB().withPrefix("block/"));
-            } else if (pair.getA().get() instanceof SlabBlock) {
-                slabAll(pair.getA().getId().getPath(), pair.getB().withPrefix("block/"));
-            } else if (pair.getA().get() instanceof WallBlock) {
-                wallAll(pair.getA().getId().getPath(), pair.getB().withPrefix("block/"));
-            } else if (pair.getA().get() instanceof FenceBlock) {
-                fenceAll(pair.getA().getId().getPath(), pair.getB().withPrefix("block/"));
-            } else if (pair.getA().get() instanceof FenceGateBlock) {
-                fenceGateAll(pair.getA().getId().getPath(), pair.getB().withPrefix("block/"));
+        for (DatagenBlockEntry entry : ModBlocks.BLOCKS_TO_DATAGEN) {
+            if (entry.block().get() instanceof StairBlock) {
+                stairsAll(entry.block().getId().getPath(), entry.textureId().withPrefix("block/"));
+            } else if (entry.block().get() instanceof SlabBlock) {
+                slabAll(entry.block().getId().getPath(), entry.textureId().withPrefix("block/"));
+            } else if (entry.block().get() instanceof WallBlock) {
+                wallAll(entry.block().getId().getPath(), entry.textureId().withPrefix("block/"));
+            } else if (entry.block().get() instanceof FenceBlock) {
+                fenceAll(entry.block().getId().getPath(), entry.textureId().withPrefix("block/"));
+            } else if (entry.block().get() instanceof FenceGateBlock) {
+                fenceGateAll(entry.block().getId().getPath(), entry.textureId().withPrefix("block/"));
             } else {
-                cubeAll(pair.getA().getId().getPath(), pair.getB().withPrefix("block/"));
+                cubeAll(entry.block().getId().getPath(), entry.textureId().withPrefix("block/"));
             }
         }
     }

@@ -19,7 +19,7 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
 
-@EventBusSubscriber(modid = SculkHorde.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = SculkHorde.MOD_ID)
 public class DataGenerators {
 
     @SubscribeEvent
@@ -37,7 +37,7 @@ public class DataGenerators {
         generator.addProvider(event.includeServer(), new ModGlobalLootModifiersProvider(packOutput, lookupProvider));
         generator.addProvider(event.includeServer(), (DataProvider.Factory<LootTableProvider>) output -> new LootTableProvider(
                 output,
-                ModBlocks.BLOCKS_TO_DATAGEN.stream().map(pair -> ResourceKey.create(Registries.LOOT_TABLE, pair.getA().getId().withPrefix("blocks/"))).collect(Collectors.toUnmodifiableSet()),
+                ModBlocks.BLOCKS_TO_DATAGEN.stream().map(entry -> ResourceKey.create(Registries.LOOT_TABLE, entry.block().getId().withPrefix("blocks/"))).collect(Collectors.toUnmodifiableSet()),
                 List.of(new LootTableProvider.SubProviderEntry(
                         ModBlockLootTableSubProvider::new,
                         LootContextParamSets.BLOCK

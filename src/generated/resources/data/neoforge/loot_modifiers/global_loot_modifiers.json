@@ -1,6 +1,8 @@
 {
   "entries": [
-    "sculkhorde:sculk_ancient_city_chest"
+    "sculkhorde:sculk_ancient_city_chest_resin",
+    "sculkhorde:sculk_ancient_city_chest_soulite",
+    "sculkhorde:sculk_ancient_city_chest_purity"
   ],
   "replace": false
 }

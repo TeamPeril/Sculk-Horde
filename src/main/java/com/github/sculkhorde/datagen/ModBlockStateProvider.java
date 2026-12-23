@@ -8,7 +8,7 @@ import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredHolder;
-import oshi.util.tuples.Pair;
+import com.github.sculkhorde.core.DatagenBlockEntry;
 
 public class ModBlockStateProvider extends BlockStateProvider {
 
@@ -18,10 +18,10 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     @Override
     protected void registerStatesAndModels() {
-        for (Pair<DeferredHolder<Block, ? extends Block>, ResourceLocation> pair : ModBlocks.BLOCKS_TO_DATAGEN) {
-            Block block = pair.getA().get();
-            String name = pair.getA().getId().getPath();
-            ResourceLocation texture = pair.getB().withPrefix("block/");
+        for (DatagenBlockEntry entry : ModBlocks.BLOCKS_TO_DATAGEN) {
+            Block block = entry.block().get();
+            String name = entry.block().getId().getPath();
+            ResourceLocation texture = entry.textureId().withPrefix("block/");
 
             if (block instanceof StairBlock stairs) {
                 stairsBlock(stairs, texture);

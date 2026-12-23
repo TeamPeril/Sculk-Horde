@@ -146,6 +146,7 @@ public class SculkBeeNestBlock extends BaseEntityBlock implements ISpecialStruct
      * @deprecated call via IBlockState#withRotation(Rotation) whenever possible. Implementing/overriding is
      * fine.
      */
+    @Deprecated
     public BlockState rotate(BlockState pState, Rotation pRotation) {
         return pState.setValue(FACING, pRotation.rotate(pState.getValue(FACING)));
     }
@@ -156,6 +157,7 @@ public class SculkBeeNestBlock extends BaseEntityBlock implements ISpecialStruct
      * blockstate.
      * @deprecated call via IBlockState#withMirror(Mirror) whenever possible. Implementing/overriding is fine.
      */
+    @Deprecated
     public BlockState mirror(BlockState pState, Mirror pMirror) {
         return pState.rotate(pMirror.getRotation(pState.getValue(FACING)));
     }
