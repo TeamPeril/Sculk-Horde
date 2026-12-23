@@ -20,7 +20,7 @@ import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.neoforged.neoforge.registries.DeferredHolder;
-import oshi.util.tuples.Pair;
+import com.github.sculkhorde.core.DatagenBlockEntry;
 
 import java.util.Set;
 
@@ -32,9 +32,9 @@ public class ModBlockLootTableSubProvider extends BlockLootSubProvider {
 
     @Override
     protected void generate() {
-        ModBlocks.BLOCKS_TO_DATAGEN.forEach(pair -> {
-            Block block = pair.getA().get();
-            Item dropItem = BuiltInRegistries.ITEM.get(pair.getB());
+        ModBlocks.BLOCKS_TO_DATAGEN.forEach(entry -> {
+            Block block = entry.block().get();
+            Item dropItem = BuiltInRegistries.ITEM.get(entry.textureId());
 
             if (block instanceof SlabBlock slab) {
                 this.add(slab, createSlabDrop(slab, dropItem));
@@ -59,20 +59,8 @@ public class ModBlockLootTableSubProvider extends BlockLootSubProvider {
 
     @Override
     protected Iterable<Block> getKnownBlocks() {
-        return ModBlocks.BLOCKS_TO_DATAGEN.stream().map(pair -> (Block) pair.getA().get()).toList();
+        return ModBlocks.BLOCKS_TO_DATAGEN.stream().map(entry -> (Block) entry.block().get()).toList();
     }
 
-    // original sculk horde loot tables do not have explosion decay. i maintained this for datagen
-    protected LootTable.Builder createSingleItemTableWithNoExplosionDecay(Block block) {
-        return LootTable.lootTable()
-                .withPool(LootPool.lootPool()
-                        .add(LootItem.lootTableItem(block.asItem())));
-    }
 
-    protected LootTable.Builder createSlabItemTableWithNoExplosionDecay(Block block) {
-        return LootTable.lootTable()
-                .withPool(LootPool.lootPool()
-                        .add(LootItem.lootTableItem(block.asItem()))
-                        .apply(SetItemCountFunction.setCount(ConstantValue.exactly(2.0F)).when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(SlabBlock.TYPE, SlabType.DOUBLE))))); //stole from BlockLootSubProvider
-    }
 }

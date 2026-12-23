@@ -20,7 +20,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.minecraft.core.registries.Registries;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import org.lwjgl.glfw.GLFW;
-import oshi.util.tuples.Pair;
+import com.github.sculkhorde.core.DatagenBlockEntry;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -29,7 +29,7 @@ import java.util.function.Supplier;
 
 public class ModBlocks {
 	public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, SculkHorde.MOD_ID);
-	public static final List<Pair<DeferredHolder<Block, ? extends Block>, ResourceLocation>> BLOCKS_TO_DATAGEN = new ArrayList<>();
+	public static final ArrayList<DatagenBlockEntry> BLOCKS_TO_DATAGEN = new ArrayList<>();
 
 	//Method to Register Blocks & Register them as items
 	private static <T extends Block> DeferredHolder<Block, T> registerBlock(String name, Supplier<T> block)
@@ -89,7 +89,7 @@ public class ModBlocks {
 
 	//methods to add blocks to datagen
 	private static void datagen(DeferredHolder<Block, ? extends Block> block, ResourceLocation textureId) {
-		BLOCKS_TO_DATAGEN.add(new Pair<>(block, textureId));
+		BLOCKS_TO_DATAGEN.add(new DatagenBlockEntry(block, textureId));
 	}
 
 	private static void datagen(DeferredHolder<Block, ? extends Block> block, String textureId) {

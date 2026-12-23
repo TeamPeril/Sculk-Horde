@@ -88,7 +88,7 @@ configurations {
 
 dependencies {
     implementation "software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
-    compileOnly 'mezz.jei:jei-1.21.1-neoforge-api:19.57.0.450'
+    compileOnly "mezz.jei:jei-1.21.1-neoforge-api:${jei_version}"
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
