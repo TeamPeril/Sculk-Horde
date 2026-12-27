@@ -7,6 +7,7 @@ import com.github.sculkhorde.client.renderer.SculkFogRenderer;
 import com.github.sculkhorde.client.renderer.block.SculkSummonerBlockRenderer;
 import com.github.sculkhorde.client.renderer.block.SoulHarvesterBlockRenderer;
 import com.github.sculkhorde.client.renderer.entity.*;
+import com.github.sculkhorde.common.screen.PerimeterWardEmitterScreen;
 import com.github.sculkhorde.common.screen.SoulHarvesterScreen;
 import com.github.sculkhorde.core.*;
 import com.google.common.collect.Maps;
@@ -131,6 +132,7 @@ public class ClientModEventSubscriber {
         public static void onClientSetup(FMLClientSetupEvent event) {
 
             MenuScreens.register(ModMenuTypes.SOUL_HARVESTER_MENU.get(), SoulHarvesterScreen::new);
+            MenuScreens.register(ModMenuTypes.PERIMETER_WARD_EMITTER_MENU.get(), PerimeterWardEmitterScreen::new);
         }
     }
 }

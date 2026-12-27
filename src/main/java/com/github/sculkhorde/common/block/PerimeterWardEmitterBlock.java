@@ -8,6 +8,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -28,6 +29,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.common.extensions.IForgeBlock;
+import net.minecraftforge.network.NetworkHooks;
 import org.lwjgl.glfw.GLFW;
 
 import javax.annotation.Nullable;
@@ -132,8 +134,19 @@ public class PerimeterWardEmitterBlock extends BaseEntityBlock implements IForge
 
 
     public InteractionResult use(BlockState blockState, Level level, BlockPos pos, Player playerIn, InteractionHand hand, BlockHitResult hitResult) {
+        if (level.isClientSide())
+        {
+            return InteractionResult.sidedSuccess(level.isClientSide());
+        }
 
-        return InteractionResult.FAIL;
+        BlockEntity entity = level.getBlockEntity(pos);
+        if(entity instanceof PerimeterWardEmitterBlockEntity) {
+            NetworkHooks.openScreen(((ServerPlayer)playerIn), (PerimeterWardEmitterBlockEntity)entity, pos);
+        } else {
+            throw new IllegalStateException("Our Container provider is missing!");
+        }
+
+        return InteractionResult.sidedSuccess(level.isClientSide());
     }
 
     // Block Entity Related
