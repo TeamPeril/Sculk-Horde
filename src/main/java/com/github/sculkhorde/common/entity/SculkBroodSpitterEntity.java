@@ -278,10 +278,12 @@ public class SculkBroodSpitterEntity extends Monster implements GeoEntity, IScul
         return 1.1F;
     }
 
-    private static final RawAnimation ATTACK_ANIMATION = RawAnimation.begin().thenPlay("attack");
+    private static final String ATTACK_ANIMATION_ID = "attack";
+    private static final RawAnimation ATTACK_ANIMATION = RawAnimation.begin().thenPlay(ATTACK_ANIMATION_ID);
 
-    private final AnimationController ATTACK_ANIMATION_CONTROLLER = new AnimationController<>(this, "attack_controller", state -> PlayState.STOP)
-            .triggerableAnim("attack", ATTACK_ANIMATION).transitionLength(5);
+    private static final String ATTACK_ANIMATION_CONTROLLER_ID = "attack_controller";
+    private final AnimationController ATTACK_ANIMATION_CONTROLLER = new AnimationController<>(this, ATTACK_ANIMATION_CONTROLLER_ID, state -> PlayState.STOP)
+            .triggerableAnim(ATTACK_ANIMATION_ID, ATTACK_ANIMATION).transitionLength(5);
 
     protected static final String FLIGHT_ANIMATION_ID = "move.fly";
     private static final RawAnimation FLIGHT_ANIMATION = RawAnimation.begin().thenLoop(FLIGHT_ANIMATION_ID);
@@ -484,7 +486,7 @@ public class SculkBroodSpitterEntity extends Monster implements GeoEntity, IScul
         @Override
         protected void playPreAttackAnimation()
         {
-            triggerAnim(ATTACK_ANIMATION_CONTROLLER, "attack");
+            triggerAnim(ATTACK_ANIMATION_CONTROLLER_ID, ATTACK_ANIMATION_ID);
         }
 
         @Override
