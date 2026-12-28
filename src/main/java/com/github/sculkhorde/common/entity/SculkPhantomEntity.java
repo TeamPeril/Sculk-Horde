@@ -291,13 +291,36 @@ public class SculkPhantomEntity extends FlyingMob implements GeoEntity, ISculkSm
         return this.getId() * 3;
     }
 
+    // S3: Flight direction vector caching. The computed flight direction vector is
+    // reused for FLIGHT_DIRECTION_CACHE_TICKS ticks instead of being recomputed every
+    // tick, smoothing per-tick vector churn during flight. It is invalidated
+    // immediately on obstacle collision so the phantom stays responsive to blocks.
+    private static final int FLIGHT_DIRECTION_CACHE_TICKS = 4;
+    private Vec3 cachedFlightDirection = null;
+    private int cachedFlightDirectionTick = Integer.MIN_VALUE;
+
     // This method allows the entity to travel in a given direction
     @Override
     public void travel(@NotNull Vec3 direction) {
-        // If the entity is controlled by the local player
+        // If the entity is controlled by the local instance
         if (this.isControlledByLocalInstance()) {
+            // S3: resolve the effective flight direction vector. Reuse the cached
+            // vector while it is fresh; refresh it once the cache expires or an
+            // obstacle collision forces immediate invalidation.
+            Vec3 effectiveDirection = direction;
+            if (this.horizontalCollision) {
+                this.cachedFlightDirection = null;
+                this.cachedFlightDirectionTick = Integer.MIN_VALUE;
+            } else if (this.cachedFlightDirection != null
+                    && this.tickCount - this.cachedFlightDirectionTick < FLIGHT_DIRECTION_CACHE_TICKS) {
+                effectiveDirection = this.cachedFlightDirection;
+            } else {
+                this.cachedFlightDirection = direction;
+                this.cachedFlightDirectionTick = this.tickCount;
+            }
+
             // Move the entity relative to its orientation and the direction vector
-            this.moveRelative(getTarget() == null ? 0.04F : 0.05F, direction);
+            this.moveRelative(getTarget() == null ? 0.04F : 0.05F, effectiveDirection);
 
             // Move the entity according to its current velocity
             this.move(MoverType.SELF, this.getDeltaMovement());
@@ -590,6 +613,19 @@ public class SculkPhantomEntity extends FlyingMob implements GeoEntity, ISculkSm
 
         private long lastTimeOfAttack = 0;
         private final int COOLDOWN = TickUnits.convertSecondsToTicks(0);
+        // S2: throttle navigation plan updates. The chase path is recomputed at most
+        // every NAV_UPDATE_INTERVAL ticks, or immediately when the target moves more
+        // than TARGET_MOVE_THRESHOLD_SQR blocks from the last recorded position.
+        private int tickCount = 0;
+        private Vec3 lastTargetPos = null;
+        private static final int NAV_UPDATE_INTERVAL = 10;
+        private static final double TARGET_MOVE_THRESHOLD_SQR = 4.0;
+
+        @Override
+        public void start() {
+            tickCount = 0;
+            lastTargetPos = null;
+        }
 
         public boolean canUse() {
 
@@ -630,7 +666,19 @@ public class SculkPhantomEntity extends FlyingMob implements GeoEntity, ISculkSm
                 return;
             }
 
-            if(tickCount % 10 == 0) SculkPhantomEntity.this.getNavigation().moveTo(target, 2.0D);
+            // S2: throttle navigation plan updates — re-path at most every
+            // NAV_UPDATE_INTERVAL ticks, or immediately when the target has moved
+            // more than TARGET_MOVE_THRESHOLD_SQR blocks from the last recorded
+            // position. This removes the per-tick pathfinder churn while keeping
+            // the chase responsive to large target movements.
+            tickCount++;
+            Vec3 currentTargetPos = target.position();
+            boolean targetMovedSignificantly = lastTargetPos == null
+                    || currentTargetPos.distanceToSqr(lastTargetPos) > TARGET_MOVE_THRESHOLD_SQR;
+            if (tickCount % NAV_UPDATE_INTERVAL == 0 || targetMovedSignificantly) {
+                lastTargetPos = currentTargetPos;
+                SculkPhantomEntity.this.getNavigation().moveTo(target, 2.0D);
+            }
             float attackReach = (getBbWidth()/2) + 2;
             boolean doesPhantomIntersectTarget = SculkPhantomEntity.this.distanceTo(target) <= attackReach;
 

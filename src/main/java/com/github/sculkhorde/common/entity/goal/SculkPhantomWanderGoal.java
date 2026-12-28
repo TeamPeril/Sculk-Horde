@@ -25,6 +25,12 @@ public class SculkPhantomWanderGoal extends Goal {
     private Vec3 targetPosition;
     private boolean forceTrigger;
 
+    // S2: throttle path recalculation. The wander path is recomputed at most every
+    // NAV_UPDATE_INTERVAL ticks instead of every tick, removing per-tick A* churn
+    // while the phantom keeps following the existing path in between.
+    private int tickCount;
+    private static final int NAV_UPDATE_INTERVAL = 10;
+
     protected int maxHeightOffGround;
 
     // Constructor
@@ -77,6 +83,7 @@ public class SculkPhantomWanderGoal extends Goal {
     @Override
     public void start() {
         lastTimeExecuted = mob.level().getGameTime();
+        tickCount = 0;
         navigateToTarget();
     }
 
@@ -88,10 +95,12 @@ public class SculkPhantomWanderGoal extends Goal {
 
     @Override
     public void tick() {
+        tickCount++;
+        // S2: only recompute the wander path every NAV_UPDATE_INTERVAL ticks.
         if (targetPosition != null && !mob.getNavigation().isDone() && !mob.isVehicle()) {
-
-            navigateToTarget();
-
+            if (tickCount % NAV_UPDATE_INTERVAL == 0) {
+                navigateToTarget();
+            }
         }
     }
 
