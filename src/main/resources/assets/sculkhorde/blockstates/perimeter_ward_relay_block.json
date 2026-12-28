@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "is_relaying_ward=0": { "model": "sculkhorde:block/perimeter_ward_relay_block_deactivated" },
+    "is_relaying_ward=1": { "model": "sculkhorde:block/perimeter_ward_relay_block_activated" }
+  }
+}
