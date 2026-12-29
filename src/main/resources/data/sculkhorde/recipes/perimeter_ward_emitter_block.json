@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+
+  "pattern":
+  [
+    "WEW",
+    "EBS",
+    "WEW"
+  ],
+
+  "key":
+  {
+    "B":
+    {
+      "item": "minecraft:beacon"
+    },
+    "E":
+    {
+      "item": "sculkhorde:essence_of_purity"
+    },
+    "W":
+    {
+      "item": "sculkhorde:infestation_ward_block"
+    },
+    "S":
+    {
+      "item": "sculkhorde:soulite_shard"
+    }
+  },
+
+  "result":
+  {
+    "item": "sculkhorde:perimeter_ward_emitter_block",
+    "count": 1
+  }
+}

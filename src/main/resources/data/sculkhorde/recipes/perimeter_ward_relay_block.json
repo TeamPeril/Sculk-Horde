@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+
+  "pattern":
+  [
+    "WEW",
+    "ESE",
+    "WEW"
+  ],
+
+  "key":
+  {
+    "E":
+    {
+      "item": "sculkhorde:essence_of_purity"
+    },
+    "W":
+    {
+      "item": "sculkhorde:infestation_ward_block"
+    },
+    "S":
+    {
+      "item": "sculkhorde:soulite_shard"
+    }
+  },
+
+  "result":
+  {
+    "item": "sculkhorde:perimeter_ward_relay_block",
+    "count": 1
+  }
+}
