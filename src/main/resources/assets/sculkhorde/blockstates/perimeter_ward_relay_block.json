@@ -1,6 +1,12 @@
 {
   "variants": {
-    "is_relaying_ward=0": { "model": "sculkhorde:block/perimeter_ward_relay_block_deactivated" },
-    "is_relaying_ward=1": { "model": "sculkhorde:block/perimeter_ward_relay_block_activated" }
+    "facing=north,is_relaying_ward=false": { "model": "sculkhorde:block/perimeter_ward_relay_block_deactivated" },
+    "facing=east,is_relaying_ward=false":  { "model": "sculkhorde:block/perimeter_ward_relay_block_deactivated", "y": 90 },
+    "facing=south,is_relaying_ward=false": { "model": "sculkhorde:block/perimeter_ward_relay_block_deactivated", "y": 180 },
+    "facing=west,is_relaying_ward=false":  { "model": "sculkhorde:block/perimeter_ward_relay_block_deactivated", "y": 270 },
+    "facing=north,is_relaying_ward=true":  { "model": "sculkhorde:block/perimeter_ward_relay_block_activated" },
+    "facing=east,is_relaying_ward=true":   { "model": "sculkhorde:block/perimeter_ward_relay_block_activated", "y": 90 },
+    "facing=south,is_relaying_ward=true":  { "model": "sculkhorde:block/perimeter_ward_relay_block_activated", "y": 180 },
+    "facing=west,is_relaying_ward=true":   { "model": "sculkhorde:block/perimeter_ward_relay_block_activated", "y": 270 }
   }
 }
